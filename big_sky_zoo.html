@@ -197,6 +197,11 @@ const KEY='bigSkyZoo.v1';
 const fresh=()=>({coins:60,jar:0,last:Date.now(),zoo:[],found:{},up:{dig:0,bed:0,shop:0,glit:0,jar:0},unlocked:{prairie:true},awake:{},disco:0,released:{},sound:true,nid:1});
 let S=fresh();
 try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S=Object.assign(fresh(),o);S.up=Object.assign(fresh().up,o.up||{});}}catch(e){}
+// Drop saved animals from older versions whose species no longer exist
+S.zoo=(S.zoo||[]).filter(a=>a&&SP[a.sp]);
+['found','awake','released'].forEach(k=>{S[k]=S[k]||{};Object.keys(S[k]).forEach(id=>{if(!SP[id])delete S[k][id];});});
+HAB.forEach(h=>{S.unlocked[h.id]=!!S.unlocked[h.id];});S.unlocked.prairie=true;
+S.disco=S.disco||0;
 let saveTimer=0;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 let tab='hunt', hunt=null;
