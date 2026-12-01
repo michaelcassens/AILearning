@@ -61,12 +61,46 @@ h3{margin:18px 0 8px;font-size:1.15rem}
 .legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .banner{background:var(--panel2);border:3px solid var(--gold);border-radius:16px;padding:12px;text-align:center;margin:10px 0}
 /* zoo */
-.stage{min-height:130px;background:linear-gradient(180deg,#4fc3f7 0,#b3e5fc 55%,#7cd35a 55%,#46a832 100%);border-radius:20px;border:4px solid #fff;padding:10px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:flex-end;justify-content:center;overflow:hidden;margin-bottom:12px}
-.stage span{font-size:2rem;display:inline-block;animation:hop 1.6s ease-in-out infinite}
-@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.aurora{animation:hop 1.6s ease-in-out infinite,hue 3s linear infinite!important;filter:drop-shadow(0 0 6px #fff)}
+.stage{position:relative;height:280px;background:linear-gradient(180deg,#4fc3f7 0,#b3e5fc 52%,#7cd35a 52%,#46a832 100%);border-radius:20px;border:4px solid #fff;overflow:hidden;margin-bottom:12px;transition:background .6s}
+.stage::before{content:"";position:absolute;inset:0;background:#1a0f3a;opacity:0;transition:opacity .8s;z-index:1;pointer-events:none}
+.stage.disco::before{opacity:.72}
+.pet{position:absolute;font-size:2.1rem;line-height:1;z-index:2;animation:wander var(--t,10s) ease-in-out var(--d,0s) infinite}
+.pet i{font-style:normal;display:inline-block;animation:hop 1.1s ease-in-out infinite}
+@keyframes wander{
+ 0%{transform:translate(0,0) scaleX(var(--f))}
+ 42%{transform:translate(var(--dx),var(--dy)) scaleX(var(--f))}
+ 50%{transform:translate(var(--dx),var(--dy)) scaleX(calc(var(--f)*-1))}
+ 92%{transform:translate(0,0) scaleX(calc(var(--f)*-1))}
+ 100%{transform:translate(0,0) scaleX(var(--f))}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes dance{0%,100%{transform:translateY(0) rotate(-14deg)}25%{transform:translateY(-16px) rotate(0)}50%{transform:translateY(0) rotate(14deg)}75%{transform:translateY(-16px) rotate(0)}}
+.stage.disco .pet{animation-duration:calc(var(--t,10s)*.45)}
+.stage.disco .pet i{animation:dance .6s ease-in-out infinite}
+.aurora{filter:drop-shadow(0 0 6px #fff);animation:hue 3s linear infinite}
+.pet i.aurora{animation:hop 1.1s ease-in-out infinite,hue 3s linear infinite}
+.stage.disco .pet i.aurora{animation:dance .6s ease-in-out infinite,hue 3s linear infinite}
 @keyframes hue{to{filter:hue-rotate(360deg) drop-shadow(0 0 6px #fff)}}
-.stage{position:relative}.stage.disco{animation:disco 2s linear infinite}@keyframes disco{to{filter:hue-rotate(360deg)}}
+/* disco ball */
+.ballwrap{position:absolute;left:50%;top:0;width:0;z-index:4;transform-origin:50% 0;animation:swing 4s ease-in-out infinite}
+.ballwrap .cord{position:absolute;left:-1px;top:0;width:2px;height:26px;background:#d9d9e6}
+.ball{position:absolute;left:-30px;top:24px;width:60px;height:60px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 35% 30%,#fff 0,#cfd3e6 30%,#7b809c 70%,#3a3d57 100%);box-shadow:0 0 0 2px #9aa0c0}
+.ball::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(20,20,50,.45) 0 1px,transparent 1px 9px),repeating-linear-gradient(0deg,rgba(20,20,50,.45) 0 1px,transparent 1px 9px);background-position:0 0;animation:ballspin 1.6s linear infinite paused}
+.ball::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.95) 0 6%,transparent 14%),radial-gradient(circle at 70% 60%,rgba(255,255,255,.8) 0 4%,transparent 10%);animation:glint .8s ease-in-out infinite alternate paused}
+.stage.disco .ball{animation:ballglow 1.2s linear infinite}
+.stage.disco .ball::before,.stage.disco .ball::after{animation-play-state:running}
+@keyframes ballspin{to{background-position:54px 0}}
+@keyframes glint{to{opacity:.35}}
+@keyframes ballglow{0%{box-shadow:0 0 18px 6px #ff5fa2}33%{box-shadow:0 0 18px 6px #ffd23f}66%{box-shadow:0 0 18px 6px #3de0ff}100%{box-shadow:0 0 18px 6px #ff5fa2}}
+@keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.beams,.beams::after{position:absolute;left:50%;top:54px;width:640px;height:640px;margin:-320px 0 0 -320px;border-radius:50%;z-index:3;pointer-events:none;opacity:0;transition:opacity .8s;
+ -webkit-mask-image:radial-gradient(circle,#000 8%,transparent 68%);mask-image:radial-gradient(circle,#000 8%,transparent 68%)}
+.beams{background:repeating-conic-gradient(from 0deg,rgba(255,95,162,.75) 0 7deg,transparent 7deg 40deg,rgba(61,224,255,.75) 40deg 47deg,transparent 47deg 80deg);animation:spin 7s linear infinite,hue 5s linear infinite}
+.beams::after{content:"";margin:0;left:0;top:0;opacity:1;background:repeating-conic-gradient(from 20deg,rgba(255,210,63,.7) 0 6deg,transparent 6deg 60deg);animation:spin 11s linear infinite reverse}
+.stage.disco .beams{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sparks b{position:absolute;left:50%;top:54px;z-index:5;font-size:1rem;opacity:0;color:var(--c);animation:burst var(--t) ease-out var(--dl) infinite;animation-play-state:paused;pointer-events:none}
+.stage.disco .sparks b{animation-play-state:running}
+@keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}12%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--ax)),calc(-50% + var(--ay))) scale(1.3) rotate(180deg)}}
 .jar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .sp{display:flex;gap:12px;align-items:center}
 .sp .big{font-size:2.6rem;line-height:1}
@@ -277,6 +311,7 @@ function live(){
   const now=Date.now();
   const j=$('#jarAmt');if(j)j.textContent='🪙 '+fmt(S.jar);
   const jb=$('#jarBtn');if(jb)jb.disabled=S.jar<1;
+  const stg=$('.stage');if(stg&&tab==='zoo'&&stg.classList.contains('disco')!==(S.disco>now))render();
   const dl=$('#discoLeft');if(dl)dl.textContent=S.disco>now?'Disco party! Double coins for '+fmtT(S.disco-now):'No party right now.';
   document.querySelectorAll('[data-st]').forEach(el=>{
     const sp=el.dataset.st,end=S.awake[sp]||0;
@@ -429,7 +464,13 @@ function vZoo(){
   const owned={};S.zoo.forEach(a=>{(owned[a.sp]=owned[a.sp]||[]).push(a);});
   const on=S.disco>Date.now();
   let h=`<h2>My Zoo</h2>`;
-  h+=`<div class="stage ${on?'disco':''}" aria-hidden="true">${on?'<span style="position:absolute;top:0;right:12px;font-size:2.4rem">🪩</span>':''}${S.zoo.slice(0,48).map((a,i)=>`<span class="${a.shiny?'aurora':''}" style="animation-delay:${(i*.37%1.6).toFixed(2)}s">${SP[a.sp].em}</span>`).join('')||'<span>🌱</span>'}</div>`;
+  const rr=(id,k)=>{const x=Math.sin(id*12.9898+k*78.233)*43758.5453;return x-Math.floor(x);};
+  const pets=S.zoo.slice(0,48).map(a=>{
+    const dx=Math.round((rr(a.id,1)-.5)*2*(70+rr(a.id,2)*80)),dy=Math.round((rr(a.id,3)-.5)*50);
+    return `<span class="pet" style="left:${(10+rr(a.id,4)*68).toFixed(1)}%;top:${(48+rr(a.id,5)*38).toFixed(1)}%;--dx:${dx}px;--dy:${dy}px;--f:${dx>=0?1:-1};--t:${(7+rr(a.id,6)*8).toFixed(1)}s;--d:${(-rr(a.id,7)*10).toFixed(1)}s"><i class="${a.shiny?'aurora':''}" style="animation-delay:${(-rr(a.id,8)).toFixed(2)}s">${SP[a.sp].em}</i></span>`;}).join('')||'<span class="pet" style="left:45%;top:70%;--dx:0px;--dy:0px;--f:1"><i>🌱</i></span>';
+  const cols=['#ff5fa2','#ffd23f','#8bf05a','#3de0ff','#b58cff','#ff8a3d'];
+  const sparks=Array.from({length:18},(_,i)=>{const ang=i/18*Math.PI*2+rr(i,9)*.4,d=110+rr(i,10)*150;return `<b style="--c:${cols[i%6]};--ax:${Math.round(Math.cos(ang)*d)}px;--ay:${Math.round(Math.abs(Math.sin(ang))*d*.9+10)}px;--t:${(1.6+rr(i,11)*1.6).toFixed(1)}s;--dl:${(rr(i,12)*2).toFixed(1)}s">✦</b>`;}).join('');
+  h+=`<div class="stage ${on?'disco':''}" aria-hidden="true"><div class="beams"></div><div class="ballwrap"><span class="cord"></span><div class="ball"></div></div><div class="sparks">${sparks}</div>${pets}</div>`;
   h+=`<div class="card jar"><div><strong>Tip jar</strong><br><span class="small">Awake animals earn 🪙 ${totalInc().toFixed(1)} per second at most (bonus ×${mult().toFixed(2)}). Sleeping animals earn nothing.</span></div>
    <div><strong id="jarAmt" style="font-size:1.3rem">🪙 ${fmt(S.jar)}</strong> <button class="btn" id="jarBtn" data-act="collect">Collect</button></div></div>`;
   h+=`<div class="card"><strong>🪩 Disco party</strong> <span class="small" id="discoLeft"></span><p class="small">A party keeps every animal awake and doubles the coins they earn.</p><div class="bar">`
