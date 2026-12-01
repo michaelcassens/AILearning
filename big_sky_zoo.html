@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Sky Zoo — A Montana Animal Rescue Game</title>
+<style>
+:root{
+  --bg:#1a0f3a; --bg2:#2a1659; --panel:#2f1d66; --panel2:#3b2680; --ink:#ffffff; --muted:#d9cff7;
+  --gold:#ffd23f; --pink:#ff5fa2; --cyan:#3de0ff; --lime:#8bf05a; --dark:#1a0f3a;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:radial-gradient(circle at 20% 0%,#4a2399 0,transparent 45%),radial-gradient(circle at 90% 20%,#0f5c8f 0,transparent 40%),var(--bg);
+  background-attachment:fixed;
+  color:var(--ink);font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.4;
+  min-height:100vh;padding-bottom:84px;
+}
+.skip-link{position:absolute;top:-60px;left:0;background:#70002E;color:#fff;padding:10px 16px;z-index:200;text-decoration:none;font-weight:bold}
+.skip-link:focus{top:0}
+:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;background:rgba(20,10,50,.85);position:sticky;top:0;z-index:50;border-bottom:4px solid;border-image:linear-gradient(90deg,#ff5fa2,#ffd23f,#8bf05a,#3de0ff,#b58cff) 1}
+h1{margin:0;font-size:1.55rem;letter-spacing:.5px}
+h1 .sub{display:block;font-size:.8rem;font-weight:normal;color:var(--muted)}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{background:var(--panel2);border:2px solid #6c4fd0;border-radius:999px;padding:5px 12px;font-weight:bold;white-space:nowrap}
+main{max-width:860px;margin:0 auto;padding:16px}
+h2{margin:6px 0 12px;font-size:1.4rem}
+h3{margin:18px 0 8px;font-size:1.15rem}
+.btn{font:inherit;font-weight:bold;border:0;border-radius:14px;padding:10px 16px;cursor:pointer;background:var(--gold);color:var(--dark);box-shadow:0 4px 0 #b88a00;min-height:44px}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b88a00}
+.btn.alt{background:var(--cyan);box-shadow:0 4px 0 #0e8fae}
+.btn.pink{background:var(--pink);box-shadow:0 4px 0 #b02a67;color:#1a0f3a}
+.btn[disabled]{background:#8b81b3;color:#1a0f3a;box-shadow:none;cursor:not-allowed}
+.card{background:var(--panel);border:3px solid #5b3fc4;border-radius:18px;padding:14px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.hab{display:flex;flex-direction:column;gap:6px}
+.hab .em{font-size:2.4rem;line-height:1}
+.hab .nm{font-weight:bold;font-size:1.15rem}
+.small{font-size:.9rem;color:var(--muted)}
+.tag{display:inline-block;background:#fff;color:var(--dark);border-radius:8px;padding:1px 8px;font-size:.8rem;font-weight:bold}
+/* hunt */
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.board{display:grid;gap:6px;max-width:520px;margin:10px auto;padding:10px;border-radius:20px;background:var(--hab,#2c8a3f);border:4px solid rgba(255,255,255,.7)}
+.tile{aspect-ratio:1;border:0;border-radius:12px;font:inherit;font-weight:bold;font-size:clamp(1rem,5vw,1.6rem);cursor:pointer;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.28);color:var(--dark);box-shadow:inset 0 -5px 0 rgba(0,0,0,.25);padding:0}
+.tile:hover{background:rgba(255,255,255,.45)}
+.tile.rev{cursor:default;box-shadow:none}
+.tile.hint{background:#fff7d6}
+.tile.n0{background:#e8e2ff}
+.tile.hit{box-shadow:inset 0 0 0 3px #fff}
+.tile.missed{opacity:.6;border:3px dashed #fff;background:rgba(0,0,0,.35);box-shadow:none}
+.tile .e{font-size:clamp(1.2rem,6vw,2rem)}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(.4) rotate(-12deg)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+.found-all{animation:flash .7s 2}
+@keyframes flash{50%{filter:brightness(1.6) saturate(1.5)}}
+.pat{display:inline-grid;gap:2px;vertical-align:middle}
+.pat i{width:14px;height:14px;border-radius:4px;display:block;border:1px solid rgba(0,0,0,.35)}
+.pat i.off{background:transparent;border-color:transparent}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.banner{background:var(--panel2);border:3px solid var(--gold);border-radius:16px;padding:12px;text-align:center;margin:10px 0}
+/* zoo */
+.stage{min-height:130px;background:linear-gradient(180deg,#4fc3f7 0,#b3e5fc 55%,#7cd35a 55%,#46a832 100%);border-radius:20px;border:4px solid #fff;padding:10px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:flex-end;justify-content:center;overflow:hidden;margin-bottom:12px}
+.stage span{font-size:2rem;display:inline-block;animation:hop 1.6s ease-in-out infinite}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.aurora{animation:hop 1.6s ease-in-out infinite,hue 3s linear infinite!important;filter:drop-shadow(0 0 6px #fff)}
+@keyframes hue{to{filter:hue-rotate(360deg) drop-shadow(0 0 6px #fff)}}
+.jar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sp{display:flex;gap:12px;align-items:center}
+.sp .big{font-size:2.6rem;line-height:1}
+.sp .info{flex:1;min-width:0}
+progress{width:100%;height:14px;accent-color:#8bf05a}
+.pips{letter-spacing:3px}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#150b33;border-top:4px solid #6c4fd0;z-index:60}
+nav.tabs button{flex:1;font:inherit;font-weight:bold;background:transparent;color:#fff;border:0;padding:10px 4px 8px;min-height:64px;cursor:pointer;font-size:.95rem}
+nav.tabs button .ic{display:block;font-size:1.5rem}
+nav.tabs button[aria-current="page"]{background:var(--panel2);box-shadow:inset 0 4px 0 var(--gold)}
+#modal{position:fixed;inset:0;background:rgba(10,5,30,.8);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
+#modal[hidden]{display:none}
+.dlg{background:var(--panel);border:5px solid var(--gold);border-radius:24px;padding:20px;max-width:420px;width:100%;text-align:center}
+.dlg .huge{font-size:5rem;line-height:1.1;animation:pop .5s ease-out}
+.dlg h2{margin:6px 0}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:90}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#view">Skip to game</a>
+<header class="top">
+  <h1>🦬 Big Sky Zoo <span class="sub">Rescue wild animals. Build your zoo.</span></h1>
+  <div class="hud" aria-label="Your stats">
+    <span class="chip" id="coins" aria-label="Coins">🪙 0</span>
+    <span class="chip" id="pens" aria-label="Zoo space">🏠 0/12</span>
+    <button class="btn alt" id="snd" aria-pressed="true" style="padding:6px 12px;min-height:40px">🔊 Sound on</button>
+  </div>
+</header>
+<main id="view" tabindex="-1"></main>
+<nav class="tabs" aria-label="Game sections">
+  <button data-tab="hunt"><span class="ic" aria-hidden="true">🔍</span>Hunt</button>
+  <button data-tab="zoo"><span class="ic" aria-hidden="true">🦌</span>My Zoo</button>
+  <button data-tab="guide"><span class="ic" aria-hidden="true">📖</span>Field Guide</button>
+  <button data-tab="shop"><span class="ic" aria-hidden="true">🛒</span>Upgrades</button>
+</nav>
+<div id="modal" hidden></div>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+'use strict';
+/* ================= DATA ================= */
+// Shapes are the hidden tile patterns. Each hunt places them at a random rotation/flip.
+const PAT={
+  dot:[[0,0]], dom:[[0,0],[0,1]], gap:[[0,0],[0,2]], diag:[[0,0],[1,1]],
+  line3:[[0,0],[0,1],[0,2]], bend:[[0,0],[1,0],[1,1]], d3:[[0,0],[1,1],[2,2]], vee:[[0,0],[1,1],[0,2]],
+  sq:[[0,0],[0,1],[1,0],[1,1]], tee:[[0,0],[0,1],[0,2],[1,1]], line4:[[0,0],[0,1],[0,2],[0,3]],
+  el:[[0,0],[1,0],[2,0],[2,1]], ess:[[0,1],[0,2],[1,0],[1,1]], tri:[[0,0],[0,2],[2,1]],
+  plus:[[0,1],[1,0],[1,1],[1,2],[2,1]]
+};
+// weight = how often it shows up, inc = coins/sec in the zoo, br = seconds to breed, sell = coins
+const RAR={
+  c:{n:'Common',w:10,inc:.1,br:60,sell:10},
+  u:{n:'Uncommon',w:5,inc:.25,br:120,sell:25},
+  r:{n:'Rare',w:2,inc:.6,br:240,sell:60},
+  l:{n:'Legendary',w:.7,inc:1.5,br:480,sell:150}
+};
+// [id, name, emoji, hue, rarity, pattern, fun fact]
+const SPDATA=[
+ // Prairie
+ ['mead','Western Meadowlark','🐦',50,'c','dot',"Montana's state bird. Its song sounds like a flute solo."],
+ ['pdog','Prairie Dog','🐿️',30,'c','dom','They greet each other with a "kiss" and have a surprisingly detailed alarm-call language.'],
+ ['pron','Pronghorn','🦌',20,'u','line3','The fastest land animal in North America, sprinting around 55 mph.'],
+ ['coyo','Coyote','🐺',35,'u','bend','Can run 40 mph and sings in group yip-howls.'],
+ ['bowl','Burrowing Owl','🦉',45,'u','diag','Moves into old prairie dog burrows and bobs when nervous.'],
+ ['bison','Bison','🦬',25,'r','sq','Bulls top 2,000 pounds yet can sprint 35 mph.'],
+ ['grouse','Sage Grouse','🐔',65,'r','tee','Males puff air sacs and strut at dawn in a group dance called a lek.'],
+ ['ferret','Black-footed Ferret','🦡',10,'l','gap','Once thought extinct, found again in 1981 and now bred back from a few survivors.'],
+ // Rocky Mountain forest
+ ['beav','Beaver','🦫',28,'c','dom','Orange teeth never stop growing; the color comes from iron.'],
+ ['owl','Great Horned Owl','🦉',40,'c','dot','Can turn its head about 270 degrees.'],
+ ['elk','Elk','🦌',15,'u','line4','Bulls regrow giant antlers every year, sometimes an inch a day.'],
+ ['bear','Black Bear','🐻',280,'u','el','Despite the name, they can be brown, cinnamon or even blond.'],
+ ['moose','Moose','🫎',140,'r','ess','The largest deer in the world and a strong swimmer.'],
+ ['wolf','Gray Wolf','🐺',215,'r','vee','Wolves returned to the Yellowstone region in 1995.'],
+ ['lynx','Canada Lynx','🐱',190,'r','tri','Huge furry paws work like built-in snowshoes.'],
+ ['lion','Mountain Lion','🐈',32,'l','d3','Silent, solitary, and able to leap about 15 feet straight up.'],
+ // Rivers and wetlands
+ ['frog','Spotted Frog','🐸',110,'c','dot',"Sings from marshy ponds the moment the snow melts."],
+ ['turt','Painted Turtle','🐢',150,'c','dom','Stacks up on sunny logs to bask in big turtle piles.'],
+ ['otter','River Otter','🦦',24,'u','bend','Loves sliding down muddy and snowy banks just for fun.'],
+ ['osprey','Osprey','🦅',205,'u','line3','Dives feet-first to grab fish from the river.'],
+ ['trout','Cutthroat Trout','🐟',350,'r','tee','Montana\'s state fish, named for the red slash under its jaw.'],
+ ['swan','Trumpeter Swan','🦢',200,'r','el','The largest waterfowl in North America, with a horn-like call.'],
+ ['peli','White Pelican','🦢',330,'r','gap','Pelicans team up and herd fish together.'],
+ ['paddle','Paddlefish','🐟',255,'l','plus','A living fossil: this filter-feeder looks prehistoric and can live decades.'],
+ // Glacier alpine
+ ['pika','American Pika','🐭',20,'c','dot','Piles up little "haypiles" of flowers to survive winter.'],
+ ['marm','Hoary Marmot','🐿️',38,'c','dom','Whistles a warning across the rocky slopes.'],
+ ['ptar','White-tailed Ptarmigan','🐔',195,'u','diag','Turns snowy white in winter for perfect camouflage.'],
+ ['duck','Harlequin Duck','🦆',270,'u','bend','Paddles through whitewater rapids in mountain streams.'],
+ ['goat','Mountain Goat','🐐',185,'r','line4','Rubbery hoof pads let them cling to sheer cliffs.'],
+ ['sheep','Bighorn Sheep','🐏',30,'r','sq','Rams charge head-first into each other with a loud crack.'],
+ ['eagle','Bald Eagle','🦅',55,'r','vee','Their nests can weigh over a ton.'],
+ ['griz','Grizzly Bear','🐻',18,'l','plus',"Montana's state animal, with a shoulder hump made of digging muscle."],
+ // Alaska (expansion)
+ ['akfox','Arctic Fox','🦊',210,'c','dot','Its coat turns white in winter and brown in summer.'],
+ ['snowy','Snowy Owl','🦉',220,'c','dom','Hunts in daylight during the endless Arctic summer.'],
+ ['cari','Caribou','🦌',30,'u','line3','Herds migrate farther than any other land mammal.'],
+ ['sotter','Sea Otter','🦦',35,'u','bend','Wraps itself in kelp so it does not drift away while sleeping.'],
+ ['musk','Musk Ox','🐂',25,'r','sq','Its soft underwool, qiviut, is warmer than sheep wool.'],
+ ['kodiak','Kodiak Bear','🐻',22,'r','tee','Among the largest bears on Earth.'],
+ ['humpb','Humpback Whale','🐳',215,'r','ess','Sings long, changing songs and blows bubble nets to trap fish.'],
+ ['polar','Polar Bear','🐻‍❄️',200,'l','plus','Its skin is black and its fur is see-through hollow hair.'],
+ // Hawaii (expansion)
+ ['iiwi',"'I'iwi",'🐦',5,'c','dot','A scarlet honeycreeper with a curved beak for sipping nectar.'],
+ ['nene','Nene','🪿',40,'c','dom',"Hawaii's state bird, a goose that lives on lava rock."],
+ ['honu','Green Sea Turtle (Honu)','🐢',140,'u','line3','A symbol of good luck and long life in Hawaii.'],
+ ['dolph','Spinner Dolphin','🐬',200,'u','bend','Leaps and spins in the air up to seven times.'],
+ ['hume','Humuhumunukunukuapuaʻa','🐠',330,'r','diag','Hawaii\'s state fish, with the longest name in the reef.'],
+ ['pueo','Pueo','🦉',45,'r','tee','A Hawaiian owl that hunts in the daytime.'],
+ ['hee','Heʻe (Octopus)','🐙',340,'r','vee','Can squeeze through any gap larger than its beak.'],
+ ['monk','Hawaiian Monk Seal','🦭',230,'l','plus','One of the rarest seals in the world, found only in Hawaii.']
+];
+const SP={};
+SPDATA.forEach(([id,name,em,hue,r,pat,fact])=>SP[id]={id,name,em,hue,r,pat,fact});
+const HAB=[
+ {id:'prairie',name:'Eastern Prairie',em:'🌾',cost:10,unlock:0,size:5,tier:1,bg:'#3e9b3a',sp:['mead','pdog','pron','coyo','bowl','bison','grouse','ferret']},
+ {id:'forest',name:'Rocky Mountain Forest',em:'🌲',cost:25,unlock:150,size:5,tier:2,bg:'#1f7a4d',sp:['beav','owl','elk','bear','moose','wolf','lynx','lion']},
+ {id:'river',name:'Rivers & Wetlands',em:'🏞️',cost:40,unlock:450,size:5,tier:3,bg:'#1b88b5',sp:['frog','turt','otter','osprey','trout','swan','peli','paddle']},
+ {id:'alpine',name:'Glacier Alpine',em:'🏔️',cost:60,unlock:1200,size:5,tier:4,bg:'#6a7fb5',sp:['pika','marm','ptar','duck','goat','sheep','eagle','griz']},
+ {id:'alaska',name:'Alaska (Expansion)',em:'🧊',cost:150,unlock:6000,size:6,tier:6,bg:'#4aa3c9',sp:['akfox','snowy','cari','sotter','musk','kodiak','humpb','polar']},
+ {id:'hawaii',name:'Hawaii (Expansion)',em:'🌺',cost:150,unlock:6000,size:6,tier:6,bg:'#c4602d',sp:['iiwi','nene','honu','dolph','hume','pueo','hee','monk']}
+];
+const UP={
+ dig:{n:'Extra Dig',em:'⛏️',d:'+1 dig on every hunt.',max:5,cost:l=>120*2**l},
+ pens:{n:'Zoo Expansion',em:'🏠',d:'+4 pens so you can keep more animals.',max:12,cost:l=>Math.round(200*1.7**l)},
+ shop:{n:'Gift Shop',em:'🧸',d:'+25% coins from every animal.',max:8,cost:l=>250*2**l},
+ glit:{n:'Lucky Glitter',em:'✨',d:'More chance to find a rainbow Aurora animal (worth 3x).',max:5,cost:l=>400*2**l},
+ jar:{n:'Bigger Tip Jar',em:'🫙',d:'Tip jar holds one more hour of coins.',max:6,cost:l=>150*2**l},
+ bino:{n:'Binoculars',em:'🔭',d:'See which animals are hiding before you dig.',max:1,cost:()=>500}
+};
+
+/* ================= STATE ================= */
+const KEY='bigSkyZoo.v1';
+const fresh=()=>({coins:60,jar:0,last:Date.now(),zoo:[],found:{},up:{dig:0,pens:0,shop:0,glit:0,jar:0,bino:0},unlocked:{prairie:true},breed:{},sound:true,nid:1});
+let S=fresh();
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S=Object.assign(fresh(),o);S.up=Object.assign(fresh().up,o.up||{});}}catch(e){}
+let saveTimer=0;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+let tab='hunt', hunt=null;
+
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s);
+const rnd=n=>Math.floor(Math.random()*n);
+const fmt=n=>Math.floor(n).toLocaleString();
+const cap=()=>12+4*S.up.pens;
+const habDone=h=>h.sp.every(id=>S.found[id]);
+const mult=()=>(1+.25*S.up.shop)*(1+.1*HAB.filter(habDone).length);
+const incOf=a=>RAR[SP[a.sp].r].inc*(a.shiny?3:1)*mult();
+const totalInc=()=>S.zoo.reduce((t,a)=>t+incOf(a),0);
+const jarCap=()=>Math.max(30,totalInc()*3600*(1+S.up.jar));
+const sellOf=a=>Math.round(RAR[SP[a.sp].r].sell*(a.shiny?3:1));
+function say(m){const l=$('#live');l.textContent='';setTimeout(()=>l.textContent=m,30);}
+function wpick(list){let t=list.reduce((s,x)=>s+RAR[x.r].w,0),r=Math.random()*t;for(const x of list){r-=RAR[x.r].w;if(r<=0)return x;}return list[0];}
+
+/* ================= SOUND & CONFETTI ================= */
+let actx;
+function beep(f,d=.1,type='square',delay=0,vol=.06){
+  if(!S.sound)return;
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;
+    g.gain.setValueAtTime(vol,actx.currentTime+delay);g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+delay+d);
+    o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+delay);o.stop(actx.currentTime+delay+d);}catch(e){}
+}
+const noMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+function fit(){cv.width=innerWidth;cv.height=innerHeight;}fit();addEventListener('resize',fit);
+function confetti(n=120){
+  if(noMotion)return;
+  const cols=['#ff5fa2','#ffd23f','#8bf05a','#3de0ff','#b58cff','#ff8a3d'];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight*.4,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,s:5+Math.random()*7,c:cols[rnd(cols.length)],a:Math.random()*6,life:90+rnd(50)});
+  if(!raf)raf=requestAnimationFrame(stepFx);
+}
+function stepFx(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.life-->0);
+  parts.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.fillStyle=p.c;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore();});
+  raf=parts.length?requestAnimationFrame(stepFx):0;
+  if(!raf)cx.clearRect(0,0,cv.width,cv.height);
+}
+
+/* ================= ZOO LOGIC ================= */
+function shinyChance(){return .03+.02*S.up.glit;}
+function addAnimal(sp,shiny){S.zoo.push({id:S.nid++,sp,shiny:!!shiny});S.found[sp]=(S.found[sp]||0)+1;}
+function breedTick(now){
+  let changed=false;const by={};
+  S.zoo.forEach(a=>by[a.sp]=(by[a.sp]||0)+1);
+  for(const id in by){
+    if(by[id]>=2){
+      const dur=RAR[SP[id].r].br*1000;
+      if(!S.breed[id])S.breed[id]=now+dur;
+      if(now>=S.breed[id]){
+        const space=cap()-S.zoo.length;
+        if(space<=0){S.breed[id]=now;}
+        else{
+          const n=Math.min(10,space,1+Math.floor((now-S.breed[id])/dur));
+          for(let i=0;i<n;i++)addAnimal(id,Math.random()<shinyChance()/2);
+          S.breed[id]=now+dur;changed=true;
+          if(tab==='zoo'||document.visibilityState==='visible')say(SP[id].name+' had a baby!');
+        }
+      }
+    }
+  }
+  for(const id in S.breed)if(!by[id]||by[id]<2)delete S.breed[id];
+  return changed;
+}
+function tick(){
+  const now=Date.now(),dt=Math.max(0,(now-S.last)/1000);S.last=now;
+  S.jar=Math.min(jarCap(),S.jar+totalInc()*dt);
+  const ch=breedTick(now);
+  if(ch){hud();if(tab==='zoo')render();}
+  live();
+}
+function live(){
+  const j=$('#jarAmt');if(j)j.textContent='🪙 '+fmt(S.jar);
+  const jb=$('#jarBtn');if(jb)jb.disabled=S.jar<1;
+  const now=Date.now();
+  document.querySelectorAll('progress[data-sp]').forEach(p=>{
+    const id=p.dataset.sp,dur=RAR[SP[id].r].br*1000,end=S.breed[id];
+    if(end)p.value=Math.max(0,Math.min(1,1-(end-now)/dur));
+  });
+  hud();
+}
+function hud(){
+  $('#coins').textContent='🪙 '+fmt(S.coins);
+  $('#coins').setAttribute('aria-label',fmt(S.coins)+' coins');
+  $('#pens').textContent='🏠 '+S.zoo.length+'/'+cap();
+  $('#pens').setAttribute('aria-label','Zoo space: '+S.zoo.length+' of '+cap()+' pens used');
+}
+
+/* ================= HUNT LOGIC ================= */
+function xform(p){
+  let c=p.map(a=>a.slice());const k=rnd(4),f=Math.random()<.5;
+  for(let i=0;i<k;i++)c=c.map(([r,q])=>[q,-r]);
+  if(f)c=c.map(([r,q])=>[r,-q]);
+  const mr=Math.min(...c.map(a=>a[0])),mc=Math.min(...c.map(a=>a[1]));
+  return c.map(([r,q])=>[r-mr,q-mc]);
+}
+function startHunt(id){
+  const h=HAB.find(x=>x.id===id);
+  let cost=h.cost;
+  if(S.coins<cost&&id==='prairie')cost=0; // never get stuck with no coins
+  if(S.coins<cost){say('Not enough coins.');return;}
+  S.coins-=cost;
+  const n=h.size,occ={},animals=[],chosen=new Set();
+  const want=3+(Math.random()<.45?1:0)+(n>5?1:0);
+  for(let i=0;i<want;i++){
+    const sp=wpick(h.sp.map(x=>SP[x]).filter(s=>!chosen.has(s.id)));
+    for(let t=0;t<80;t++){
+      const cells=xform(PAT[sp.pat]);
+      const H=Math.max(...cells.map(a=>a[0]))+1,W=Math.max(...cells.map(a=>a[1]))+1;
+      if(H>n||W>n)continue;
+      const or=rnd(n-H+1),oc=rnd(n-W+1);
+      const abs=cells.map(([r,c])=>[r+or,c+oc]);
+      if(abs.some(([r,c])=>occ[r+','+c]))continue;
+      const an={sp:sp.id,cells:abs,got:0,done:false};
+      abs.forEach(([r,c])=>occ[r+','+c]=an);
+      animals.push(an);chosen.add(sp.id);break;
+    }
+  }
+  hunt={hab:h,n,occ,animals,rev:{},digs:7+S.up.dig,over:false,last:null,msg:'',paid:cost};
+  S.last=Date.now();save();hud();render();say('Hunt started. '+hunt.digs+' digs. '+animals.length+' animals are hiding.');
+}
+function neighbors(r,c){
+  let k=0;
+  for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++){if(dr||dc){if(hunt.occ[(r+dr)+','+(c+dc)])k++;}}
+  return k;
+}
+function dig(r,c){
+  if(!hunt||hunt.over||hunt.rev[r+','+c])return;
+  const key=r+','+c;hunt.rev[key]=true;hunt.digs--;hunt.last=key;
+  const an=hunt.occ[key];
+  let rescued=null;
+  if(an){
+    an.got++;beep(520+an.got*80,.12,'triangle');
+    say('Found a piece of an animal!');
+    if(an.got===an.cells.length){an.done=true;rescued=an;}
+  }else{
+    const k=neighbors(r,c);beep(200+k*40,.08,'sine');
+    say(k===0?'Nothing nearby.':k+' animal tile'+(k>1?'s':'')+' touching this spot.');
+  }
+  const all=hunt.animals.every(a=>a.done);
+  if(all||hunt.digs<=0)endHunt(all);
+  render();
+  if(rescued)rescue(rescued);
+}
+function endHunt(all){
+  hunt.over=true;
+  const t=hunt.hab.tier;let bonus=0;
+  if(all){bonus=t*15+hunt.digs*t*2;S.coins+=bonus;}
+  hunt.msg=all?`Perfect hunt! Every animal found. Bonus: 🪙 ${fmt(bonus)}.`:'Out of digs. The animals that got away are shown with dashed borders.';
+  hunt.bonus=bonus;
+  if(all){confetti(200);beep(784,.3,'triangle',.1);beep(988,.3,'triangle',.25);beep(1175,.5,'triangle',.4);}
+  hud();save();
+}
+function rescue(an){
+  const sp=SP[an.sp],shiny=Math.random()<shinyChance();
+  const isNew=!S.found[sp.id];
+  let note='';
+  if(S.zoo.length<cap()){addAnimal(sp.id,shiny);note=`${shiny?'It joined your zoo as a rainbow Aurora! ':'It joined your zoo.'}`;}
+  else{const v=Math.round(RAR[sp.r].sell*(shiny?3:1));S.coins+=v;S.found[sp.id]=(S.found[sp.id]||0)+1;note=`Your zoo is full, so it was released into the wild for 🪙 ${v} in thanks. Buy more pens in Upgrades.`;}
+  save();hud();confetti(shiny?260:100);
+  [660,880,1100,1320].forEach((f,i)=>beep(f,.18,'triangle',i*.09));
+  say('Rescued '+sp.name+'!');
+  modal(`<div class="huge ${shiny?'aurora':''}" aria-hidden="true">${sp.em}</div>
+    <h2 id="mt">${isNew?'New animal! ':''}${shiny?'Aurora ':''}${sp.name}</h2>
+    <p><span class="tag">${RAR[sp.r].n}</span></p>
+    <p>${sp.fact}</p><p>${note}</p>
+    <button class="btn" data-act="closeModal">Yay!</button>`);
+}
+function modal(html){
+  const m=$('#modal');m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="mt">${html}</div>`;m.hidden=false;
+  const b=m.querySelector('button');if(b)b.focus();
+}
+
+/* ================= RENDER ================= */
+function patHTML(key,hue){
+  const p=PAT[key],W=Math.max(...p.map(a=>a[1]))+1,H=Math.max(...p.map(a=>a[0]))+1;
+  let h=`<span class="pat" style="grid-template-columns:repeat(${W},14px)" aria-hidden="true">`;
+  for(let r=0;r<H;r++)for(let c=0;c<W;c++)h+=p.some(a=>a[0]===r&&a[1]===c)?`<i style="background:hsl(${hue} 85% 62%)"></i>`:'<i class="off"></i>';
+  return h+'</span>';
+}
+const col=hue=>`hsl(${hue} 85% 62%)`;
+function render(){
+  const ae=document.activeElement,focusKey=ae&&ae.dataset&&ae.dataset.r!==undefined?ae.dataset.r+','+ae.dataset.c:null;
+  document.querySelectorAll('nav.tabs button').forEach(b=>{b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');});
+  const v=$('#view');
+  v.innerHTML=({hunt:vHunt,zoo:vZoo,guide:vGuide,shop:vShop})[tab]();
+  if(focusKey){const t=v.querySelector(`[data-r="${focusKey.split(',')[0]}"][data-c="${focusKey.split(',')[1]}"]`);if(t)t.focus();}
+  live();
+}
+function vHunt(){
+  if(!hunt){
+    let h=`<h2>Choose a habitat</h2><p class="small">Animals hide in secret shapes. Each dig shows a number: how many hidden animal tiles touch that square (including corners). Use the numbers and the Field Guide shapes to find every animal.</p><div class="grid2">`;
+    HAB.forEach(x=>{
+      const open=S.unlocked[x.id],got=x.sp.filter(i=>S.found[i]).length;
+      const free=x.id==='prairie'&&S.coins<x.cost;
+      h+=`<div class="card hab" style="border-color:${x.bg}"><span class="em" aria-hidden="true">${x.em}</span><span class="nm">${x.name}</span>
+      <span class="small">Animals found: ${got} of ${x.sp.length}${habDone(x)?' ⭐ Complete (+10% income)':''}</span>`;
+      h+=open?`<button class="btn" data-act="hunt" data-id="${x.id}">Hunt for ${free?'free (low on coins)':'🪙 '+x.cost}</button>`
+             :`<button class="btn pink" data-act="unlock" data-id="${x.id}" ${S.coins<x.unlock?'disabled':''}>Unlock for 🪙 ${fmt(x.unlock)}</button>`;
+      h+='</div>';
+    });
+    return h+'</div>';
+  }
+  const H=hunt;
+  let h=`<h2>${H.hab.em} ${H.hab.name}</h2><div class="bar">
+    <span class="chip">⛏️ Digs left: ${H.digs}</span>
+    <span class="chip">🐾 Rescued: ${H.animals.filter(a=>a.done).length} of ${H.animals.length}</span>
+    ${H.over?'':'<button class="btn alt" data-act="leave">Give up</button>'}</div>`;
+  if(S.up.bino&&!H.over)h+=`<p class="small">Binoculars: hiding here are ${H.animals.filter(a=>!a.done).map(a=>`<span aria-label="${SP[a.sp].name}">${SP[a.sp].em} ${SP[a.sp].name}</span>`).join(', ')||'nothing else'}.</p>`;
+  h+=`<div class="board" style="grid-template-columns:repeat(${H.n},1fr);--hab:${H.hab.bg}" role="group" aria-label="Hunting field, ${H.n} by ${H.n} squares">`;
+  for(let r=0;r<H.n;r++)for(let c=0;c<H.n;c++){
+    const k=r+','+c,an=H.occ[k],rev=H.rev[k];
+    const pos=`Row ${r+1}, column ${c+1}`;
+    let cls='tile',inner='',label=pos+', not dug yet';
+    if(rev){
+      cls+=' rev'+(H.last===k?' pop':'');
+      if(an){const sp=SP[an.sp];cls+=' hit'+(an.done&&H.last===k?' found-all':'');inner=`<span class="e" aria-hidden="true">${sp.em}</span>`;label=pos+', part of a '+sp.name+(an.done?', fully rescued':'');}
+      else{const n=neighbors(r,c);cls+=n?' hint':' n0';inner=n;label=pos+', '+n+' animal tiles touching';}
+    }else if(H.over&&an){
+      cls+=' rev missed';inner=`<span class="e" aria-hidden="true">${SP[an.sp].em}</span>`;label=pos+', missed '+SP[an.sp].name;
+    }
+    const style=(rev&&an)||(H.over&&an&&!rev)?`style="background:${col(SP[an.sp].hue)}"`:'';
+    h+=`<button class="${cls}" ${style} data-act="dig" data-r="${r}" data-c="${c}" aria-label="${label}" ${rev||H.over?'aria-disabled="true"':''}>${inner}</button>`;
+  }
+  h+='</div>';
+  h+=`<div class="legend small" aria-label="Animals hiding in this field">${H.animals.map(a=>`<span>${patHTML(SP[a.sp].pat,SP[a.sp].hue)} ${a.done?SP[a.sp].em+' '+SP[a.sp].name:'?'}</span>`).join('')}</div>`;
+  if(H.over)h+=`<div class="banner"><p>${H.msg}</p><button class="btn" data-act="again">Hunt again 🪙 ${H.hab.cost}</button> <button class="btn alt" data-act="leave">Back to habitats</button></div>`;
+  return h;
+}
+function vZoo(){
+  const owned={};S.zoo.forEach(a=>{(owned[a.sp]=owned[a.sp]||[]).push(a);});
+  let h=`<h2>My Zoo</h2>`;
+  h+=`<div class="stage" aria-hidden="true">${S.zoo.slice(0,48).map((a,i)=>`<span class="${a.shiny?'aurora':''}" style="animation-delay:${(i*.37%1.6).toFixed(2)}s">${SP[a.sp].em}</span>`).join('')||'<span>🌱</span>'}</div>`;
+  h+=`<div class="card jar"><div><strong>Tip jar</strong><br><span class="small">Visitors earn 🪙 ${totalInc().toFixed(1)} per second (bonus ×${mult().toFixed(2)})</span></div>
+   <div><strong id="jarAmt" style="font-size:1.3rem">🪙 ${fmt(S.jar)}</strong> <button class="btn" id="jarBtn" data-act="collect">Collect</button></div></div>`;
+  if(!S.zoo.length)return h+`<div class="card">Your zoo is empty. Go on a hunt and rescue some animals!</div>`;
+  h+=`<p class="small">Two of the same animal will breed and make babies for free over time. Keep a pair of everything!</p>`;
+  const ids=Object.keys(owned).sort((a,b)=>'lrucv'.indexOf(SP[a].r)-'lrucv'.indexOf(SP[b].r));
+  ids.forEach(id=>{
+    const list=owned[id],sp=SP[id],au=list.filter(a=>a.shiny).length;
+    h+=`<div class="card sp"><span class="big" aria-hidden="true">${sp.em}</span><div class="info"><strong>${sp.name}</strong> <span class="tag">${RAR[sp.r].n}</span><br>
+      <span class="small">You have ${list.length}${au?' (including '+au+' rainbow Aurora)':''}. Earns 🪙 ${(RAR[sp.r].inc*mult()).toFixed(2)} per second each.</span>
+      ${list.length>=2?`<label class="small">Next baby: <progress data-sp="${id}" max="1" value="0"></progress></label>`:'<div class="small">Needs a partner to breed.</div>'}
+      </div><button class="btn pink" data-act="sell" data-id="${id}" aria-label="Release one ${sp.name} for coins">Release 🪙 ${sellOf(list.slice().sort((a,b)=>sellOf(a)-sellOf(b))[0])}</button></div>`;
+  });
+  return h;
+}
+function vGuide(){
+  const total=SPDATA.length,got=Object.keys(S.found).length;
+  let h=`<h2>Field Guide</h2><p>You have found <strong>${got} of ${total}</strong> species. The shape beside each animal shows how its tiles hide in the field (it can be rotated or flipped).</p>`;
+  HAB.forEach(x=>{
+    h+=`<h3>${x.em} ${x.name}${S.unlocked[x.id]?'':' (locked)'}</h3><div class="grid2">`;
+    x.sp.forEach(id=>{
+      const sp=SP[id],f=S.found[id];
+      h+=`<div class="card sp"><span class="big" aria-hidden="true">${f?sp.em:'❔'}</span><div class="info"><strong>${f?sp.name:'Mystery animal'}</strong><br>
+        <span class="tag">${RAR[sp.r].n}</span> ${patHTML(sp.pat,sp.hue)} <span class="small">${PAT[sp.pat].length} tile${PAT[sp.pat].length>1?'s':''}</span><br>
+        <span class="small">${f?sp.fact:'Rescue it to learn about it.'}</span></div></div>`;
+    });
+    h+='</div>';
+  });
+  return h;
+}
+function vShop(){
+  let h=`<h2>Upgrades</h2><div class="grid2">`;
+  for(const k in UP){
+    const u=UP[k],l=S.up[k],maxed=l>=u.max,c=maxed?0:u.cost(l);
+    h+=`<div class="card"><strong>${u.em} ${u.n}</strong> <span class="pips" aria-label="Level ${l} of ${u.max}">${'●'.repeat(l)}${'○'.repeat(u.max-l)}</span><p class="small">${u.d}</p>
+      <button class="btn" data-act="buy" data-id="${k}" ${maxed||S.coins<c?'disabled':''}>${maxed?'Maxed out':'Buy 🪙 '+fmt(c)}</button></div>`;
+  }
+  h+=`</div><h3>More habitats</h3><p class="small">Rivers, Glacier, Alaska and Hawaii unlock from the Hunt screen. Finish every animal in a habitat for a permanent +10% income bonus.</p>
+   <button class="btn pink" data-act="reset">Erase my save and start over</button>`;
+  return h;
+}
+
+/* ================= EVENTS ================= */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act],[data-tab],#snd');if(!t)return;
+  if(t.id==='snd'){S.sound=!S.sound;t.setAttribute('aria-pressed',S.sound);t.textContent=S.sound?'🔊 Sound on':'🔇 Sound off';save();return;}
+  if(t.dataset.tab){tab=t.dataset.tab;render();$('#view').focus({preventScroll:true});scrollTo(0,0);return;}
+  const a=t.dataset.act,id=t.dataset.id;
+  if(a==='dig'){if(t.getAttribute('aria-disabled')!=='true')dig(+t.dataset.r,+t.dataset.c);}
+  else if(a==='hunt')startHunt(id);
+  else if(a==='again')startHunt(hunt.hab.id);
+  else if(a==='leave'){hunt=null;render();}
+  else if(a==='unlock'){const h=HAB.find(x=>x.id===id);if(S.coins>=h.unlock){S.coins-=h.unlock;S.unlocked[id]=true;save();hud();confetti(80);say(h.name+' unlocked.');render();}}
+  else if(a==='collect'){const g=Math.floor(S.jar);S.coins+=g;S.jar-=g;beep(900,.1,'triangle');beep(1200,.15,'triangle',.08);save();say('Collected '+g+' coins.');render();}
+  else if(a==='sell'){
+    const list=S.zoo.filter(x=>x.sp===id).sort((x,y)=>sellOf(x)-sellOf(y)),an=list[0];
+    if(!an)return;
+    if(an.shiny&&!confirm('This is your rainbow Aurora animal. Release it anyway?'))return;
+    S.zoo=S.zoo.filter(x=>x.id!==an.id);S.coins+=sellOf(an);save();render();
+  }
+  else if(a==='buy'){const u=UP[id],l=S.up[id];if(l<u.max&&S.coins>=u.cost(l)){S.coins-=u.cost(l);S.up[id]++;save();beep(700,.1,'triangle');beep(1000,.15,'triangle',.08);say(u.n+' upgraded.');render();}}
+  else if(a==='closeModal'){$('#modal').hidden=true;$('#view').focus({preventScroll:true});}
+  else if(a==='reset'){if(confirm('Erase all your animals and coins?')){S=fresh();hunt=null;save();tab='hunt';render();}}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden){$('#modal').hidden=true;}});
+
+/* ================= START ================= */
+$('#snd').setAttribute('aria-pressed',S.sound);$('#snd').textContent=S.sound?'🔊 Sound on':'🔇 Sound off';
+tick();render();
+setInterval(tick,1000);setInterval(save,5000);
+addEventListener('beforeunload',save);
+</script>
+</body>
+</html>
