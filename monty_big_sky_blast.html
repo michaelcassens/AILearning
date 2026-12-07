@@ -228,6 +228,8 @@ const MONTY = sprite(drawMonty), MONTY_CAP = tinted(MONTY, 'rgba(255,40,40,.5)')
 let state = 'title', paused = false, stage = 1, score = 0, lives = 3, nextLife = 20000, time = 0;
 let hi = 0; try { hi = +localStorage.getItem('bsb_hi') || 0; } catch (e) {}
 let player, pbul = [], ebul = [], enemies = [], parts = [], pops = [], freed = null, capAnim = null;
+const BONUS_EVERY = 5; // every 5th stage is a bonus stage
+let challenge = false, chHits = 0, swayK = .8;
 let phase = 'intro', phaseT = 0, diveT = 2, overT = 0, toast = null, toastT = 0;
 const stars = Array.from({ length: 70 }, () => ({ x: Math.random() * W, y: Math.random() * H, z: .3 + Math.random() * .9 }));
 const ATTACK = new Set(['dive', 'tractor', 'exit']);
@@ -265,6 +267,8 @@ function startGame() {
 }
 function startStage() {
   enemies = []; ebul = []; phase = 'intro'; phaseT = 2.6; diveT = 2.5;
+  challenge = stage % BONUS_EVERY === 0; chHits = 0; swayK = Math.min(1.8, .8 + stage * .05);
+  const gGap = challenge ? 2 : Math.max(.7, 1.4 - .05 * stage), kGap = challenge ? Math.max(.14, .22 - .005 * stage) : Math.max(.09, .15 - .003 * stage);
   const layout = [[3, 4, 5, 6], [1, 2, 3, 4, 5, 6, 7, 8], [1, 2, 3, 4, 5, 6, 7, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]];
   const list = [];
   layout.forEach((cols, row) => cols.forEach(col => list.push({ row, col })));
@@ -273,15 +277,15 @@ function startStage() {
     enemies.push({
       row: c.row, col: c.col, kind: c.row === 0 ? 'boss' : c.row < 3 ? 'mid' : 'small',
       mi: (1 + (stage - 1) * 3 + c.row * 2) % MASCOTS.length,
-      hp: c.row === 0 ? 2 : 1, state: 'wait', mode: 'enter', delay: g * 1.4 + k * .15, side: g % 2 ? 1 : -1,
+      hp: c.row === 0 && !challenge ? 2 : 1, state: 'wait', mode: 'enter', delay: g * gGap + k * kGap, side: g % 2 ? 1 : -1, wave: g,
       x: -50, y: -50, vx: 0, flash: 0, captive: false, shotCd: 0, dead: false, t: 0, dur: 1, p: null, next: 'form', toHome: false, bt: 0, gt: 0, snd: 0,
     });
   });
-  hud(); sfx.start(); announce('Stage ' + stage);
+  hud(); sfx.start(); announce(challenge ? 'Bonus stage! Hit every mascot for a perfect bonus.' : 'Stage ' + stage);
 }
 function home(e) {
   const gap = 34, x0 = (W - 9 * gap) / 2;
-  return { x: x0 + e.col * gap + Math.sin(time * .8) * 18, y: 86 + e.row * 32 };
+  return { x: x0 + e.col * gap + Math.sin(time * swayK) * 18, y: 86 + e.row * 32 };
 }
 const bez = (p, t) => {
   const u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
@@ -290,9 +294,17 @@ const bez = (p, t) => {
 function startPath(e, mode) {
   const hp = home(e), P = (x, y) => ({ x, y });
   e.state = 'path'; e.mode = mode; e.t = 0; e.toHome = false; e.ease = false;
-  const speedK = Math.max(1.5, 2.7 - .07 * stage);
+  const speedK = Math.max(.95, 2.7 * Math.pow(.93, stage - 1));
   if (mode === 'enter') {
-    const s = e.side; e.p = [P(W / 2 + s * 150, -40), P(W / 2 + s * 170, 360), P(W / 2 - s * 170, 330), hp]; e.dur = 2.3; e.next = 'form'; e.toHome = true;
+    const s = e.side; e.p = [P(W / 2 + s * 150, -40), P(W / 2 + s * 170, 360), P(W / 2 - s * 170, 330), hp]; e.dur = Math.max(1.4, 2.3 - .06 * stage); e.next = 'form'; e.toHome = true;
+  } else if (mode === 'bonus') {
+    const w = W, PATHS = [
+      [P(-30, 120), P(w, 60), P(0, 420), P(w + 30, 300)],
+      [P(w + 30, 120), P(0, 60), P(w, 420), P(-30, 300)],
+      [P(w * .3, -30), P(w * .3, 520), P(w * .8, -120), P(w * .8, H + 40)],
+      [P(w * .7, -30), P(w * .7, 520), P(w * .2, -120), P(w * .2, H + 40)],
+      [P(w / 2, -30), P(-110, 260), P(w + 110, 260), P(w / 2, H + 40)]];
+    e.p = PATHS[e.wave % 5].map(q => ({ x: q.x, y: q.y })); e.dur = Math.max(2.2, 3.4 - .1 * stage); e.next = 'gone';
   } else if (mode === 'dive') {
     const dir = e.x < W / 2 ? 1 : -1;
     e.p = [P(e.x, e.y), P(e.x + dir * 120, e.y + 150), P(player.x + rnd(-70, 70), H * .55), P(rnd(.1, .9) * W, H + 50)];
@@ -309,7 +321,8 @@ function startPath(e, mode) {
   }
 }
 function finishPath(e) {
-  if (e.next === 'return') startPath(e, 'return');
+  if (e.next === 'gone') e.dead = true;
+  else if (e.next === 'return') startPath(e, 'return');
   else if (e.next === 'beam') { e.state = 'beam'; e.bt = 0; e.snd = 0; e.mode = 'tractor'; }
   else { e.state = 'form'; e.mode = 'form'; }
 }
@@ -328,15 +341,17 @@ function shipXs() { return player.dual ? [player.x - 14, player.x + 14] : [playe
 function killEnemy(e) {
   e.dead = true;
   const atk = ATTACK.has(e.mode) || e.state === 'beam' || e.state === 'grab';
-  const pts = SCORE[e.kind][atk ? 1 : 0]; addScore(pts); pop(e.x, e.y, pts);
+  if (challenge) chHits++;
+  const pts = challenge ? 100 : SCORE[e.kind][atk ? 1 : 0]; addScore(pts); pop(e.x, e.y, pts);
   explode(e.x, e.y, MASCOTS[e.mi].c1, 18); sfx.boom();
   if (e.state === 'grab' && capAnim) { freed = { x: capAnim.x, y: capAnim.y }; capAnim = null; say('Fighter freed! Catch it!'); }
   else if (e.captive) { e.captive = false; freed = { x: e.x, y: e.y - 24 }; say('Fighter freed! Catch it!'); }
 }
-function fireEnemy(e, aimed) {
-  const sp = Math.min(280, 170 + stage * 9);
+function fireEnemy(e, aimed, rot = 0) {
+  const sp = Math.min(340, 170 + stage * 13);
   let vx = 0, vy = sp;
   if (aimed) { const dx = player.x - e.x, dy = Math.max(60, player.y - e.y), d = Math.hypot(dx, dy); vx = dx / d * sp * .9; vy = dy / d * sp * .9 + sp * .1; }
+  if (rot) { const c = Math.cos(rot), sn = Math.sin(rot); [vx, vy] = [vx * c - vy * sn, vx * sn + vy * c]; }
   ebul.push({ x: e.x, y: e.y + 10, vx, vy });
 }
 
@@ -379,27 +394,35 @@ function update(dt) {
     phaseT -= dt; if (phaseT <= 0) { stage++; startStage(); return; }
   }
   if ((phase === 'enter' || phase === 'fight') && enemies.length === 0) {
-    phase = 'clear'; phaseT = 2.6; ebul = []; say('Stage ' + stage + ' clear!', 2.4); sfx.dock();
+    phase = 'clear'; phaseT = 2.6; ebul = []; sfx.dock();
+    if (challenge) { const perfect = chHits >= 40; if (perfect) addScore(10000); say(perfect ? 'PERFECT! +10000' : 'Bonus: ' + chHits + '/40 hit', 3); phaseT = 3.2; }
+    else say('Stage ' + stage + ' clear!', 2.4);
   }
 
   /* dive scheduling */
   if (phase === 'fight') {
     diveT -= dt;
     if (diveT <= 0) {
-      diveT = Math.max(.45, 1.5 - stage * .09) * rnd(.6, 1.4);
+      diveT = Math.max(.25, 1.5 * Math.pow(.88, stage - 1)) * rnd(.6, 1.4);
       const idle = enemies.filter(e => e.state === 'form');
       const busy = enemies.filter(e => (e.state === 'path' && ATTACK.has(e.mode)) || e.state === 'beam' || e.state === 'grab').length;
-      const maxDivers = Math.min(2 + Math.floor((stage - 1) / 1.5), 7);
+      const maxDivers = Math.min(2 + Math.floor((stage - 1) * .8), 12);
       if (idle.length && busy < maxDivers) {
         const bosses = idle.filter(b => b.kind === 'boss' && !b.captive);
         const tractorOK = p.alive && !p.dual && !capAnim && !freed && !enemies.some(b => b.captive || b.state === 'beam' || b.state === 'grab' || (b.state === 'path' && b.mode === 'tractor'));
         if (tractorOK && bosses.length && Math.random() < .22 + Math.min(.2, stage * .03)) startPath(bosses[Math.floor(Math.random() * bosses.length)], 'tractor');
-        else startPath(idle[Math.floor(Math.random() * idle.length)], 'dive');
+        else {
+          const lead = idle[Math.floor(Math.random() * idle.length)]; startPath(lead, 'dive');
+          if (stage >= 4 && Math.random() < .5) {
+            const n = Math.min(Math.floor(stage / 4), 3);
+            idle.filter(o => o !== lead && o.row === lead.row && Math.abs(o.col - lead.col) <= n).slice(0, n).forEach(o => startPath(o, 'dive'));
+          }
+        }
       }
     }
-    if (stage >= 3 && Math.random() < dt * .12 * (stage - 2)) {
+    if (stage >= 2 && Math.random() < dt * Math.min(.9, .1 * (stage - 1))) {
       const idle = enemies.filter(e => e.state === 'form');
-      if (idle.length && ebul.length < 8 + stage) fireEnemy(idle[Math.floor(Math.random() * idle.length)], false);
+      if (idle.length && ebul.length < Math.min(30, 8 + stage * 1.5)) fireEnemy(idle[Math.floor(Math.random() * idle.length)], false);
     }
   }
 
@@ -408,7 +431,7 @@ function update(dt) {
     e.flash = Math.max(0, e.flash - dt);
     const hp = home(e);
     if (e.state === 'wait') {
-      if (phase !== 'intro') { e.delay -= dt; if (e.delay <= 0) startPath(e, 'enter'); }
+      if (phase !== 'intro') { e.delay -= dt; if (e.delay <= 0) startPath(e, challenge ? 'bonus' : 'enter'); }
     } else if (e.state === 'form') { e.x = hp.x; e.y = hp.y; e.vx = 0; }
     else if (e.state === 'path') {
       e.t += dt / e.dur;
@@ -417,7 +440,10 @@ function update(dt) {
       const pt = bez(e.p, t); e.vx = (pt.x - e.x) / Math.max(dt, .001); e.x = pt.x; e.y = pt.y;
       if (e.mode === 'dive') {
         e.shotCd -= dt;
-        if (e.shotCd <= 0 && e.y > 60 && e.y < H * .62 && ebul.length < 8 + stage) { fireEnemy(e, true); e.shotCd = rnd(.8, 1.7); }
+        if (e.shotCd <= 0 && e.y > 60 && e.y < H * .62 && ebul.length < Math.min(30, 8 + stage * 1.5)) {
+          if (stage >= 7) { for (const r of [-.28, 0, .28]) fireEnemy(e, true, r); } else fireEnemy(e, true);
+          e.shotCd = rnd(.8, 1.7) * Math.max(.45, 1 - stage * .04);
+        }
       }
       if (e.t >= 1) finishPath(e);
     } else if (e.state === 'beam') {
@@ -462,7 +488,7 @@ function update(dt) {
   /* enemy body collisions */
   if (p.alive && p.inv <= 0) {
     for (const e of enemies) {
-      if (e.state === 'wait' || e.state === 'form') continue;
+      if (e.state === 'wait' || e.state === 'form' || e.mode === 'bonus') continue;
       for (const sx of shipXs()) {
         if (Math.hypot(e.x - sx, e.y - p.y) < RAD[e.kind] + 9) { e.hp = 0; killEnemy(e); hitPlayer(sx); break; }
       }
@@ -546,9 +572,9 @@ function draw() {
   ctx.globalAlpha = 1;
 
   if (phase === 'intro') {
-    txt('STAGE ' + stage, W / 2, H * .5, 38, '#ffd23f');
+    txt(challenge ? 'BONUS STAGE' : 'STAGE ' + stage, W / 2, H * .5, challenge ? 32 : 38, '#ffd23f');
     const names = [0, 1, 2, 3, 4].map(r => MASCOTS[(1 + (stage - 1) * 3 + r * 2) % MASCOTS.length].nick).join(' · ');
-    txt(names, W / 2, H * .5 + 30, 13, '#fff');
+    txt(challenge ? 'Hit all 40 for a perfect bonus! No shots back.' : names, W / 2, H * .5 + 30, 13, '#fff');
   }
   if (toastT > 0 && toast) { ctx.globalAlpha = Math.min(1, toastT * 2); txt(toast, W / 2, H * .62, 22, '#fff'); ctx.globalAlpha = 1; }
   if (paused) { ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(0, 0, W, H); }
@@ -626,7 +652,7 @@ function frame(ts) {
 }
 resize(); hud(); requestAnimationFrame(frame);
 // test hook (harmless in production)
-window.__bsb = { get state() { return { state, stage, score, lives, phase, enemies: enemies.length, dual: player && player.dual, beam: enemies.filter(e=>e.state==='beam').length, grab: enemies.filter(e=>e.state==='grab').length, captive: enemies.filter(e=>e.captive).length, freed: !!freed }; } };
+window.__bsb = { jump(n) { stage = n; startStage(); }, get state() { return { state, stage, score, lives, phase, enemies: enemies.length, dual: player && player.dual, beam: enemies.filter(e=>e.state==='beam').length, grab: enemies.filter(e=>e.state==='grab').length, captive: enemies.filter(e=>e.captive).length, freed: !!freed }; } };
 })();
 </script>
 </body>
