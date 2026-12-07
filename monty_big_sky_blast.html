@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b0713">
+<title>Monty's Big Sky Blast</title>
+<style>
+:root{--maroon:#7a0019;--silver:#c9ced6;--bg:#0b0713;--gold:#ffd23f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;max-width:640px;margin:0 auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+#hud{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 2px 6px;font:700 13px/1.2 ui-monospace,Menlo,Consolas,monospace;flex-wrap:wrap}
+#hud span b{color:var(--gold);font-weight:800}
+#hud .btns{display:flex;gap:6px}
+button{font:inherit;color:#fff;background:#2a1020;border:2px solid var(--silver);border-radius:10px;cursor:pointer;touch-action:none}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:hover{background:#3b1730}
+.sm{padding:6px 10px;font-size:13px;font-weight:700;min-height:36px}
+#stage{position:relative;flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
+#wrap{position:relative;width:300px;height:450px}
+canvas{display:block;width:100%;height:100%;border:2px solid var(--silver);border-radius:10px;background:#07050d;touch-action:none}
+#ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;padding:18px;background:rgba(7,5,13,.9);border-radius:10px;overflow:auto}
+#ov[hidden]{display:none}
+#ov h1,#ov h2{margin:0;font-size:clamp(22px,6vw,32px);color:var(--gold);line-height:1.1;text-shadow:0 2px 0 var(--maroon)}
+#ov p,#ov li{margin:0;font-size:14px;line-height:1.45;color:#eee}
+#ov ul{margin:0;padding-left:18px;text-align:left}
+#ov .go{background:var(--maroon);border-color:var(--gold);font-size:18px;font-weight:800;padding:12px 28px;min-height:48px}
+#ov small{color:#c4c4cc;font-size:11px}
+#controls{display:none;gap:10px;padding-top:8px;justify-content:space-between;align-items:stretch}
+#controls button{min-height:64px;font-size:26px;font-weight:800;background:#2a1020;flex:1}
+#controls #bf{flex:1.6;background:var(--maroon);font-size:18px;border-color:var(--gold)}
+@media (pointer:coarse){#controls{display:flex}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud" role="group" aria-label="Game status">
+    <span>SCORE <b id="hScore">0</b></span>
+    <span>HI <b id="hHi">0</b></span>
+    <span>STAGE <b id="hStage">1</b></span>
+    <span>SHIPS <b id="hLives">3</b></span>
+    <span class="btns">
+      <button class="sm" id="bPause" type="button" aria-label="Pause game">Pause</button>
+      <button class="sm" id="bMute" type="button" aria-label="Mute sound" aria-pressed="false">Sound on</button>
+    </span>
+  </div>
+  <div id="stage">
+    <div id="wrap">
+      <canvas id="game" width="400" height="600" role="img" aria-label="Game area: Monty the Grizzly bear's ship shoots Big Sky Conference mascots."></canvas>
+      <div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+        <h1 id="ovTitle">Monty's Big Sky Blast</h1>
+        <p>Monty the Grizzly is defending the Big Sky! Blast every rival mascot out of the sky.</p>
+        <ul>
+          <li><b>Move:</b> arrow keys / A D, or drag on the screen, or use the on-screen buttons.</li>
+          <li><b>Fire:</b> hold Space (or touch). Shooting is automatic while you hold.</li>
+          <li><b>Beware the bosses:</b> their tractor beam captures Monty!</li>
+          <li><b>Rescue:</b> shoot the boss holding him (2 hits) to get a <b>dual fighter</b> with double firepower.</li>
+          <li><b>Keys:</b> P = pause, M = mute.</li>
+        </ul>
+        <button class="go" id="bGo" type="button">Start game</button>
+        <small>Unofficial fan game. Mascots are simple cartoon sketches.</small>
+      </div>
+    </div>
+  </div>
+  <div id="controls" aria-label="Touch controls">
+    <button id="bl" type="button" aria-label="Move left">◀</button>
+    <button id="br" type="button" aria-label="Move right">▶</button>
+    <button id="bf" type="button" aria-label="Fire">FIRE</button>
+  </div>
+  <div class="sr" id="live" aria-live="polite" role="status"></div>
+</div>
+
+<script>
+(() => {
+'use strict';
+const W = 400, H = 600;
+const cv = document.getElementById('game'), ctx = cv.getContext('2d');
+const wrap = document.getElementById('wrap'), stageEl = document.getElementById('stage');
+const $ = id => document.getElementById(id);
+const hScore = $('hScore'), hHi = $('hHi'), hStage = $('hStage'), hLives = $('hLives');
+const ov = $('ov'), ovTitle = $('ovTitle'), live = $('live');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- sizing ---------- */
+let dpr = 1;
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const cw = stageEl.clientWidth, ch = stageEl.clientHeight;
+  const w = Math.max(200, Math.min(cw, ch * W / H));
+  wrap.style.width = w + 'px'; wrap.style.height = (w * H / W) + 'px';
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+}
+addEventListener('resize', resize);
+addEventListener('orientationchange', () => setTimeout(resize, 150));
+document.addEventListener('gesturestart', e => e.preventDefault());
+
+/* ---------- audio ---------- */
+let ac = null, muted = false;
+function aud() {
+  if (!ac) { try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {} }
+  if (ac && ac.state === 'suspended') ac.resume();
+  return ac;
+}
+function tone(f, d, type = 'square', v = .04, slide = 0, delay = 0) {
+  if (muted) return;
+  const a = aud(); if (!a) return;
+  const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(f, t);
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), t + d);
+  g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .02);
+}
+const sfx = {
+  shoot: () => tone(900, .08, 'square', .025, -550),
+  boom: () => { tone(180, .28, 'sawtooth', .05, -140); tone(90, .3, 'square', .03, -40); },
+  hit: () => tone(320, .07, 'triangle', .05, -80),
+  beam: () => tone(520, .14, 'sine', .03, -260),
+  dock: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .14, 'square', .04, 0, i * .09)),
+  start: () => [392, 523, 659, 784].forEach((f, i) => tone(f, .12, 'square', .035, 0, i * .08)),
+  capture: () => [600, 450, 300, 180].forEach((f, i) => tone(f, .18, 'sawtooth', .04, -60, i * .12)),
+};
+sfx.over = () => [440, 392, 330, 262].forEach((f, i) => tone(f, .25, 'triangle', .06, 0, i * .22));
+
+/* ---------- sprite drawing ---------- */
+const SS = 3; // sprite supersample
+function sprite(fn) {
+  const c = document.createElement('canvas'); c.width = c.height = 32 * SS;
+  const g = c.getContext('2d'); g.scale(SS, SS); fn(g); return c;
+}
+function tinted(src, color) {
+  const c = document.createElement('canvas'); c.width = src.width; c.height = src.height;
+  const g = c.getContext('2d'); g.drawImage(src, 0, 0);
+  g.globalCompositeOperation = 'source-atop'; g.fillStyle = color; g.fillRect(0, 0, c.width, c.height); return c;
+}
+const circ = (g, x, y, r, f, s) => { g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fillStyle = f; g.fill(); if (s) { g.strokeStyle = s; g.lineWidth = .8; g.stroke(); } };
+const ell = (g, x, y, rx, ry, f, s) => { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 6.2832); g.fillStyle = f; g.fill(); if (s) { g.strokeStyle = s; g.lineWidth = .8; g.stroke(); } };
+const poly = (g, p, f) => { g.beginPath(); g.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); g.closePath(); g.fillStyle = f; g.fill(); };
+const eyes = (g, y, dx, r) => { for (const s of [-1, 1]) { circ(g, 16 + s * dx, y, r, '#fff'); circ(g, 16 + s * dx, y + .6, r * .5, '#111'); } };
+const brows = (g, y) => { g.strokeStyle = '#111'; g.lineWidth = 1.3; g.lineCap = 'round'; g.beginPath(); g.moveTo(8.5, y - 4.5); g.lineTo(13.5, y - 2.4); g.moveTo(23.5, y - 4.5); g.lineTo(18.5, y - 2.4); g.stroke(); };
+
+const KINDS = {
+  cat(g, m) {
+    poly(g, [5, 14, 7, 1, 15, 8], m.c1); poly(g, [27, 14, 25, 1, 17, 8], m.c1);
+    poly(g, [8, 12, 8.5, 5, 12, 9], m.c3); poly(g, [24, 12, 23.5, 5, 20, 9], m.c3);
+    ell(g, 16, 18, 12, 10.5, m.c1, '#0006');
+    if (m.stripes) { g.strokeStyle = m.c2; g.lineWidth = 1.6; for (const dx of [-4, 0, 4]) { g.beginPath(); g.moveTo(16 + dx, 8.5); g.lineTo(16 + dx, 12); g.stroke(); } }
+    ell(g, 16, 23, 5.5, 3.6, m.c3);
+    eyes(g, 16.5, 5, 2.5); brows(g, 16.5);
+    poly(g, [14, 20.2, 18, 20.2, 16, 22.4], '#e86a8a');
+    g.strokeStyle = '#fff'; g.lineWidth = .6;
+    for (const s of [-1, 1]) for (const dy of [0, 1.6]) { g.beginPath(); g.moveTo(16 + s * 5, 22.5 + dy * .3); g.lineTo(16 + s * 13, 21.5 + dy); g.stroke(); }
+  },
+  bird(g, m) {
+    poly(g, [1, 8, 9, 13, 5, 23], m.c3); poly(g, [31, 8, 23, 13, 27, 23], m.c3);
+    poly(g, [10, 6, 16, 0, 22, 6], m.c3);
+    circ(g, 16, 15, 11, m.c1, '#0006');
+    eyes(g, 13, 4.5, 2.6); brows(g, 13);
+    poly(g, [10.5, 17.5, 21.5, 17.5, 16, 29], m.c2);
+    g.strokeStyle = '#0006'; g.lineWidth = .7; g.beginPath(); g.moveTo(11.5, 19.5); g.lineTo(20.5, 19.5); g.stroke();
+  },
+  bear(g, m) {
+    circ(g, 6.5, 7, 5, m.c1); circ(g, 25.5, 7, 5, m.c1); circ(g, 6.5, 7, 2.5, m.c3); circ(g, 25.5, 7, 2.5, m.c3);
+    circ(g, 16, 17, 12.5, m.c1, '#0006');
+    g.fillStyle = m.c2; g.fillRect(5, 7.5, 22, 2);
+    ell(g, 16, 22.5, 6.5, 5, m.c3); circ(g, 16, 20.5, 2, '#111');
+    eyes(g, 15, 5, 2.5); brows(g, 15);
+  },
+  horse(g, m) {
+    poly(g, [8, 10, 9, 0, 15, 7], m.c1); poly(g, [24, 10, 23, 0, 17, 7], m.c1);
+    poly(g, [8, 5, 16, 1, 24, 5, 26, 17, 22, 12, 16, 9, 10, 12, 6, 17], m.c2);
+    ell(g, 16, 17, 9.5, 12.5, m.c1, '#0006'); ell(g, 16, 26, 6.5, 4.5, m.c3);
+    circ(g, 13.5, 26.5, .9, '#222'); circ(g, 18.5, 26.5, .9, '#222');
+    poly(g, [12, 5, 20, 5, 16, 13], m.c2);
+    eyes(g, 15, 4.5, 2.3); brows(g, 15);
+  },
+  bug(g, m) {
+    ell(g, 5, 12, 6, 3.2, 'rgba(207,232,255,.65)'); ell(g, 27, 12, 6, 3.2, 'rgba(207,232,255,.65)');
+    ell(g, 16, 23, 7, 8, m.c2, '#0006');
+    g.save(); g.beginPath(); g.ellipse(16, 23, 7, 8, 0, 0, 6.2832); g.clip(); g.fillStyle = '#111'; g.fillRect(8, 20.5, 16, 2.2); g.fillRect(8, 25.5, 16, 2.2); g.restore();
+    poly(g, [14, 30, 18, 30, 16, 32], '#111');
+    g.strokeStyle = '#111'; g.lineWidth = 1; g.beginPath(); g.moveTo(12, 6); g.lineTo(8, 0.5); g.moveTo(20, 6); g.lineTo(24, 0.5); g.stroke();
+    circ(g, 16, 12, 8.5, m.c1, '#0006');
+    eyes(g, 12, 3.8, 3); brows(g, 12);
+  },
+  human(g, m) {
+    if (m.beard) poly(g, [7, 19, 25, 19, 22.5, 30, 16, 32, 9.5, 30], m.beard);
+    ell(g, 16, 19, 9, 9.5, '#f2c9a0', '#0006');
+    if (m.beard) poly(g, [10, 23, 22, 23, 16, 26.5], m.beard);
+    eyes(g, 18, 4, 2.2); brows(g, 18);
+    g.beginPath(); g.arc(16, 15, 10.5, Math.PI, 0); g.closePath(); g.fillStyle = m.c1; g.fill(); g.strokeStyle = '#0006'; g.lineWidth = .8; g.stroke();
+    g.fillStyle = m.c2; g.fillRect(5.5, 12, 21, 2.2);
+    if (m.horns) { poly(g, [5, 13, 0, 3, 8, 8], '#fff'); poly(g, [27, 13, 32, 3, 24, 8], '#fff'); }
+  },
+};
+
+const MASCOTS = [
+  { team: 'Eastern Washington Eagles', nick: 'Eagles', name: 'Swoop', kind: 'bird', c1: '#d6283f', c2: '#ffd23f', c3: '#f2f2f2' },
+  { team: 'Montana State Bobcats', nick: 'Bobcats', name: 'Champ', kind: 'cat', c1: '#c9a063', c2: '#1d4ea8', c3: '#f3d9a8', stripes: true },
+  { team: 'Idaho Vandals', nick: 'Vandals', name: 'Joe Vandal', kind: 'human', c1: '#f1b82d', c2: '#111' },
+  { team: 'Idaho State Bengals', nick: 'Bengals', name: 'Buzz', kind: 'cat', c1: '#f08a1c', c2: '#111', c3: '#ffe3b8', stripes: true },
+  { team: 'Northern Arizona Lumberjacks', nick: 'Lumberjacks', name: 'Louie', kind: 'human', c1: '#1e5ab4', c2: '#f2b705', beard: '#6b3f1d' },
+  { team: 'Northern Colorado Bears', nick: 'Bears', name: 'Klawz', kind: 'bear', c1: '#1f4fa0', c2: '#f2b705', c3: '#d9c28f' },
+  { team: 'Portland State Vikings', nick: 'Vikings', name: 'Victor E. Viking', kind: 'human', c1: '#2e7d32', c2: '#d8d8d8', beard: '#e0a82e', horns: true },
+  { team: 'Sacramento State Hornets', nick: 'Hornets', name: 'Herky', kind: 'bug', c1: '#1b8a4a', c2: '#ffcc00' },
+  { team: 'Weber State Wildcats', nick: 'Wildcats', name: 'Waldo', kind: 'cat', c1: '#6a2fa0', c2: '#fff', c3: '#d8c0f0' },
+  { team: 'Cal Poly Mustangs', nick: 'Mustangs', name: 'Musty', kind: 'horse', c1: '#8a5a2b', c2: '#14833f', c3: '#d9b27c' },
+  { team: 'UC Davis Aggies', nick: 'Aggies', name: 'Gunrock', kind: 'horse', c1: '#2f58b8', c2: '#f2c200', c3: '#b9c8ea' },
+  { team: 'Southern Utah Thunderbirds', nick: 'Thunderbirds', name: 'Thor', kind: 'bird', c1: '#eeeeee', c2: '#f2a900', c3: '#c8102e' },
+];
+MASCOTS.forEach(m => { m.sp = sprite(g => KINDS[m.kind](g, m)); m.flash = tinted(m.sp, 'rgba(255,255,255,.7)'); });
+
+function drawMonty(g) {
+  poly(g, [11, 19, 1, 31, 11, 29], '#c9ced6'); poly(g, [21, 19, 31, 31, 21, 29], '#c9ced6');
+  poly(g, [11, 17, 21, 17, 23.5, 31, 8.5, 31], '#7a0019');
+  g.fillStyle = '#c9ced6'; g.fillRect(14.6, 20, 2.8, 11);
+  circ(g, 9.5, 7, 3.6, '#6b4423'); circ(g, 22.5, 7, 3.6, '#6b4423'); circ(g, 9.5, 7, 1.7, '#d9a066'); circ(g, 22.5, 7, 1.7, '#d9a066');
+  circ(g, 16, 12, 8.6, '#6b4423', '#000a');
+  ell(g, 16, 15, 4.6, 3.4, '#d9a066'); circ(g, 16, 13.6, 1.5, '#111');
+  for (const s of [-1, 1]) { circ(g, 16 + s * 3.8, 9.6, 1.5, '#111'); circ(g, 16 + s * 3.8 + .4, 9.1, .5, '#fff'); }
+}
+const MONTY = sprite(drawMonty), MONTY_CAP = tinted(MONTY, 'rgba(255,40,40,.5)');
+
+/* ---------- state ---------- */
+let state = 'title', paused = false, stage = 1, score = 0, lives = 3, nextLife = 20000, time = 0;
+let hi = 0; try { hi = +localStorage.getItem('bsb_hi') || 0; } catch (e) {}
+let player, pbul = [], ebul = [], enemies = [], parts = [], pops = [], freed = null, capAnim = null;
+let phase = 'intro', phaseT = 0, diveT = 2, overT = 0, toast = null, toastT = 0;
+const stars = Array.from({ length: 70 }, () => ({ x: Math.random() * W, y: Math.random() * H, z: .3 + Math.random() * .9 }));
+const ATTACK = new Set(['dive', 'tractor', 'exit']);
+const SCORE = { boss: [150, 400], mid: [80, 160], small: [50, 100] };
+const RAD = { boss: 15, mid: 13, small: 12 }, SIZE = { boss: 38, mid: 31, small: 27 };
+const keys = { l: false, r: false, f: false }, ctl = { l: false, r: false, f: false };
+let drag = null, dragX = 0;
+const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+function announce(s) { live.textContent = ''; setTimeout(() => live.textContent = s, 30); }
+function say(s, t = 1.8) { toast = s; toastT = t; announce(s); }
+function hud() {
+  hScore.textContent = score; hHi.textContent = hi; hStage.textContent = stage; hLives.textContent = Math.max(0, lives);
+}
+function addScore(n) {
+  score += n;
+  if (score >= nextLife) { lives++; nextLife = nextLife === 20000 ? 70000 : nextLife + 70000; say('Extra ship!'); sfx.dock(); }
+  if (score > hi) { hi = score; try { localStorage.setItem('bsb_hi', hi); } catch (e) {} }
+  hud();
+}
+function pop(x, y, txt) { pops.push({ x, y, txt, t: 0 }); }
+function explode(x, y, color, n = 14) {
+  for (let i = 0; i < n; i++) {
+    const a = rnd(0, 6.28), s = rnd(40, 200);
+    parts.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, life: rnd(.35, .8), max: .8, c: i % 3 ? color : '#fff', r: rnd(1.5, 3.5) });
+  }
+}
+
+/* ---------- stage setup ---------- */
+function newPlayer() { return { x: W / 2, y: H - 44, alive: true, dual: false, inv: 0, cool: 0, respawn: 0 }; }
+function startGame() {
+  stage = 1; score = 0; lives = 3; nextLife = 20000; player = newPlayer();
+  pbul = []; parts = []; pops = []; freed = null; capAnim = null; toast = null;
+  state = 'play'; paused = false; startStage(); hud();
+}
+function startStage() {
+  enemies = []; ebul = []; phase = 'intro'; phaseT = 2.6; diveT = 2.5;
+  const layout = [[3, 4, 5, 6], [1, 2, 3, 4, 5, 6, 7, 8], [1, 2, 3, 4, 5, 6, 7, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]];
+  const list = [];
+  layout.forEach((cols, row) => cols.forEach(col => list.push({ row, col })));
+  list.forEach((c, i) => {
+    const g = Math.floor(i / 8), k = i % 8;
+    enemies.push({
+      row: c.row, col: c.col, kind: c.row === 0 ? 'boss' : c.row < 3 ? 'mid' : 'small',
+      mi: (1 + (stage - 1) * 3 + c.row * 2) % MASCOTS.length,
+      hp: c.row === 0 ? 2 : 1, state: 'wait', mode: 'enter', delay: g * 1.4 + k * .15, side: g % 2 ? 1 : -1,
+      x: -50, y: -50, vx: 0, flash: 0, captive: false, shotCd: 0, dead: false, t: 0, dur: 1, p: null, next: 'form', toHome: false, bt: 0, gt: 0, snd: 0,
+    });
+  });
+  hud(); sfx.start(); announce('Stage ' + stage);
+}
+function home(e) {
+  const gap = 34, x0 = (W - 9 * gap) / 2;
+  return { x: x0 + e.col * gap + Math.sin(time * .8) * 18, y: 86 + e.row * 32 };
+}
+const bez = (p, t) => {
+  const u = 1 - t, a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
+  return { x: a * p[0].x + b * p[1].x + c * p[2].x + d * p[3].x, y: a * p[0].y + b * p[1].y + c * p[2].y + d * p[3].y };
+};
+function startPath(e, mode) {
+  const hp = home(e), P = (x, y) => ({ x, y });
+  e.state = 'path'; e.mode = mode; e.t = 0; e.toHome = false; e.ease = false;
+  const speedK = Math.max(1.5, 2.7 - .07 * stage);
+  if (mode === 'enter') {
+    const s = e.side; e.p = [P(W / 2 + s * 150, -40), P(W / 2 + s * 170, 360), P(W / 2 - s * 170, 330), hp]; e.dur = 2.3; e.next = 'form'; e.toHome = true;
+  } else if (mode === 'dive') {
+    const dir = e.x < W / 2 ? 1 : -1;
+    e.p = [P(e.x, e.y), P(e.x + dir * 120, e.y + 150), P(player.x + rnd(-70, 70), H * .55), P(rnd(.1, .9) * W, H + 50)];
+    e.dur = speedK; e.next = 'return'; e.shotCd = rnd(.3, .8);
+  } else if (mode === 'return') {
+    e.x = hp.x; e.y = -40; e.p = [P(hp.x, -40), P(hp.x, 0), P(hp.x, hp.y - 60), hp]; e.dur = 1.1; e.next = 'form'; e.toHome = true; e.ease = true;
+  } else if (mode === 'tractor') {
+    const tx = clamp(player.x, 60, W - 60);
+    e.p = [P(e.x, e.y), P(e.x + (e.x < W / 2 ? 110 : -110), e.y + 80), P(tx, H - 330), P(tx, H - 215)]; e.dur = 1.9; e.next = 'beam'; e.ease = true;
+  } else if (mode === 'carry') {
+    e.p = [P(e.x, e.y), P(e.x, e.y - 60), P(hp.x, hp.y + 100), hp]; e.dur = 2.2; e.next = 'form'; e.toHome = true; e.ease = true;
+  } else if (mode === 'exit') {
+    e.p = [P(e.x, e.y), P(e.x + 100, e.y + 60), P(e.x - 100, H - 100), P(e.x, H + 50)]; e.dur = 1.3; e.next = 'return';
+  }
+}
+function finishPath(e) {
+  if (e.next === 'return') startPath(e, 'return');
+  else if (e.next === 'beam') { e.state = 'beam'; e.bt = 0; e.snd = 0; e.mode = 'tractor'; }
+  else { e.state = 'form'; e.mode = 'form'; }
+}
+
+/* ---------- player ---------- */
+function hitPlayer(sx) {
+  if (!player.alive || player.inv > 0) return;
+  explode(sx, player.y, '#c9ced6', 22); explode(sx, player.y, '#7a0019', 12); sfx.boom();
+  if (player.dual) { player.dual = false; player.inv = 1.5; say('Lost a fighter!'); return; }
+  player.alive = false; lives--; hud();
+  if (lives <= 0) overT = 2.4; else player.respawn = 1.8;
+}
+function shipXs() { return player.dual ? [player.x - 14, player.x + 14] : [player.x]; }
+
+/* ---------- enemies ---------- */
+function killEnemy(e) {
+  e.dead = true;
+  const atk = ATTACK.has(e.mode) || e.state === 'beam' || e.state === 'grab';
+  const pts = SCORE[e.kind][atk ? 1 : 0]; addScore(pts); pop(e.x, e.y, pts);
+  explode(e.x, e.y, MASCOTS[e.mi].c1, 18); sfx.boom();
+  if (e.state === 'grab' && capAnim) { freed = { x: capAnim.x, y: capAnim.y }; capAnim = null; say('Fighter freed! Catch it!'); }
+  else if (e.captive) { e.captive = false; freed = { x: e.x, y: e.y - 24 }; say('Fighter freed! Catch it!'); }
+}
+function fireEnemy(e, aimed) {
+  const sp = Math.min(280, 170 + stage * 9);
+  let vx = 0, vy = sp;
+  if (aimed) { const dx = player.x - e.x, dy = Math.max(60, player.y - e.y), d = Math.hypot(dx, dy); vx = dx / d * sp * .9; vy = dy / d * sp * .9 + sp * .1; }
+  ebul.push({ x: e.x, y: e.y + 10, vx, vy });
+}
+
+/* ---------- update ---------- */
+function update(dt) {
+  time += dt;
+  for (const s of stars) { s.y += s.z * (reduceMotion ? 8 : 55) * dt; if (s.y > H) { s.y = 0; s.x = Math.random() * W; } }
+  if (state !== 'play') return;
+  const p = player;
+  p.inv = Math.max(0, p.inv - dt); p.cool -= dt;
+
+  /* player movement / firing */
+  if (p.alive) {
+    const m = p.dual ? 32 : 18, spd = 300;
+    if (keys.l || ctl.l) p.x -= spd * dt;
+    if (keys.r || ctl.r) p.x += spd * dt;
+    if (drag) p.x += clamp(dragX - p.x, -760 * dt, 760 * dt);
+    p.x = clamp(p.x, m, W - m);
+    const fire = keys.f || ctl.f || !!drag;
+    if (fire && p.cool <= 0) {
+      if (!p.dual && pbul.length < 2) { pbul.push({ x: p.x, y: p.y - 16 }); p.cool = .13; sfx.shoot(); }
+      else if (p.dual && pbul.length <= 2) { pbul.push({ x: p.x - 14, y: p.y - 16 }, { x: p.x + 14, y: p.y - 16 }); p.cool = .13; sfx.shoot(); }
+    }
+  } else if (lives <= 0) {
+    overT -= dt; if (overT <= 0) { gameOver(); return; }
+  } else {
+    p.respawn -= dt;
+    if (p.respawn <= 0) { const keepFree = freed; Object.assign(p, newPlayer(), { inv: 2.2 }); freed = keepFree; }
+  }
+
+  /* player bullets */
+  for (const b of pbul) b.y -= 560 * dt;
+  pbul = pbul.filter(b => b.y > -10);
+
+  /* phases */
+  if (phase === 'intro') { phaseT -= dt; if (phaseT <= 0) phase = 'enter'; }
+  else if (phase === 'enter') {
+    if (!enemies.some(e => e.state === 'wait' || (e.state === 'path' && e.mode === 'enter'))) phase = 'fight';
+  } else if (phase === 'clear') {
+    phaseT -= dt; if (phaseT <= 0) { stage++; startStage(); return; }
+  }
+  if ((phase === 'enter' || phase === 'fight') && enemies.length === 0) {
+    phase = 'clear'; phaseT = 2.6; ebul = []; say('Stage ' + stage + ' clear!', 2.4); sfx.dock();
+  }
+
+  /* dive scheduling */
+  if (phase === 'fight') {
+    diveT -= dt;
+    if (diveT <= 0) {
+      diveT = Math.max(.45, 1.5 - stage * .09) * rnd(.6, 1.4);
+      const idle = enemies.filter(e => e.state === 'form');
+      const busy = enemies.filter(e => (e.state === 'path' && ATTACK.has(e.mode)) || e.state === 'beam' || e.state === 'grab').length;
+      const maxDivers = Math.min(2 + Math.floor((stage - 1) / 1.5), 7);
+      if (idle.length && busy < maxDivers) {
+        const bosses = idle.filter(b => b.kind === 'boss' && !b.captive);
+        const tractorOK = p.alive && !p.dual && !capAnim && !freed && !enemies.some(b => b.captive || b.state === 'beam' || b.state === 'grab' || (b.state === 'path' && b.mode === 'tractor'));
+        if (tractorOK && bosses.length && Math.random() < .22 + Math.min(.2, stage * .03)) startPath(bosses[Math.floor(Math.random() * bosses.length)], 'tractor');
+        else startPath(idle[Math.floor(Math.random() * idle.length)], 'dive');
+      }
+    }
+    if (stage >= 3 && Math.random() < dt * .12 * (stage - 2)) {
+      const idle = enemies.filter(e => e.state === 'form');
+      if (idle.length && ebul.length < 8 + stage) fireEnemy(idle[Math.floor(Math.random() * idle.length)], false);
+    }
+  }
+
+  /* enemies */
+  for (const e of enemies) {
+    e.flash = Math.max(0, e.flash - dt);
+    const hp = home(e);
+    if (e.state === 'wait') {
+      if (phase !== 'intro') { e.delay -= dt; if (e.delay <= 0) startPath(e, 'enter'); }
+    } else if (e.state === 'form') { e.x = hp.x; e.y = hp.y; e.vx = 0; }
+    else if (e.state === 'path') {
+      e.t += dt / e.dur;
+      if (e.toHome) e.p[3] = hp;
+      let t = Math.min(e.t, 1); if (e.ease) t = t * t * (3 - 2 * t);
+      const pt = bez(e.p, t); e.vx = (pt.x - e.x) / Math.max(dt, .001); e.x = pt.x; e.y = pt.y;
+      if (e.mode === 'dive') {
+        e.shotCd -= dt;
+        if (e.shotCd <= 0 && e.y > 60 && e.y < H * .62 && ebul.length < 8 + stage) { fireEnemy(e, true); e.shotCd = rnd(.8, 1.7); }
+      }
+      if (e.t >= 1) finishPath(e);
+    } else if (e.state === 'beam') {
+      e.bt += dt; e.vx = 0; e.snd -= dt; if (e.snd <= 0) { sfx.beam(); e.snd = .14; }
+      const L = Math.min(1, e.bt / .8) * (H - 30 - e.y);
+      const captured = p.alive && !p.dual && p.inv <= 0 && p.y - e.y < L && Math.abs(p.x - e.x) < beamHW(p.y - e.y);
+      if (captured) {
+        p.alive = false; lives--; hud(); sfx.capture(); say('Monty was captured!', 2.2);
+        capAnim = { x: p.x, y: p.y, sx: p.x, sy: p.y, t: 0, boss: e };
+        e.state = 'grab'; e.gt = 0;
+        if (lives <= 0) overT = 3; else p.respawn = 2.4;
+      } else if (e.bt >= 2.8 || p.dual || !p.alive) startPath(e, 'exit');
+    } else if (e.state === 'grab') {
+      e.gt += dt;
+      if (capAnim) { capAnim.t = Math.min(1, e.gt / .9); capAnim.x = capAnim.sx + (e.x - capAnim.sx) * capAnim.t; capAnim.y = capAnim.sy + (e.y - 26 - capAnim.sy) * capAnim.t; }
+      if (e.gt >= .9) { e.captive = true; capAnim = null; startPath(e, 'carry'); }
+    }
+  }
+
+  /* player bullets vs enemies */
+  for (const b of pbul) {
+    for (const e of enemies) {
+      if (e.dead || e.state === 'wait') continue;
+      if (Math.abs(b.x - e.x) < RAD[e.kind] + 3 && Math.abs(b.y - e.y) < RAD[e.kind] + 5) {
+        b.y = -99; e.hp--; e.flash = .1;
+        if (e.hp <= 0) killEnemy(e); else { sfx.hit(); }
+        break;
+      }
+    }
+  }
+  enemies = enemies.filter(e => !e.dead);
+
+  /* enemy bullets */
+  for (const b of ebul) {
+    b.x += b.vx * dt; b.y += b.vy * dt;
+    if (p.alive) for (const sx of shipXs()) {
+      if (Math.abs(b.x - sx) < 9 && Math.abs(b.y - p.y) < 11) { b.y = H + 99; hitPlayer(sx); break; }
+    }
+  }
+  ebul = ebul.filter(b => b.y < H + 10 && b.x > -10 && b.x < W + 10);
+
+  /* enemy body collisions */
+  if (p.alive && p.inv <= 0) {
+    for (const e of enemies) {
+      if (e.state === 'wait' || e.state === 'form') continue;
+      for (const sx of shipXs()) {
+        if (Math.hypot(e.x - sx, e.y - p.y) < RAD[e.kind] + 9) { e.hp = 0; killEnemy(e); hitPlayer(sx); break; }
+      }
+      if (!p.alive) break;
+    }
+    enemies = enemies.filter(e => !e.dead);
+  }
+
+  /* freed fighter */
+  if (freed) {
+    freed.y += 85 * dt; freed.x += (p.x - freed.x) * Math.min(1, dt * 1.6);
+    const ty = p.y;
+    if (freed.y >= ty) freed.y = ty;
+    if (p.alive && !p.dual && Math.abs(freed.x - p.x) < 20 && Math.abs(freed.y - p.y) < 20) {
+      p.dual = true; freed = null; addScore(1000); pop(p.x, p.y - 30, '1000'); say('DUAL FIGHTER!', 2.2); sfx.dock();
+    } else if (p.alive && p.dual) { freed = null; }
+    else if (!p.alive && lives <= 0) freed = null;
+  }
+
+  /* particles / popups */
+  for (const q of parts) { q.x += q.vx * dt; q.y += q.vy * dt; q.vx *= .98; q.vy *= .98; q.life -= dt; }
+  parts = parts.filter(q => q.life > 0);
+  for (const q of pops) { q.t += dt; q.y -= 22 * dt; }
+  pops = pops.filter(q => q.t < 1.1);
+  if (toastT > 0) toastT -= dt;
+}
+const beamHW = d => 12 + .24 * Math.max(0, d);
+
+function gameOver() {
+  state = 'over';
+  sfx.over(); announce('Game over. Score ' + score);
+  showOverlay('Game over', `<p>Final score: <b style="color:#ffd23f">${score}</b> &nbsp;·&nbsp; Reached stage <b style="color:#ffd23f">${stage}</b></p><p>${score >= hi && score > 0 ? '🏆 New high score!' : 'High score: ' + hi}</p>`, 'Play again');
+}
+
+/* ---------- drawing ---------- */
+function txt(s, x, y, size, color = '#fff') {
+  ctx.font = `800 ${size}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(s, x, y); ctx.fillStyle = color; ctx.fillText(s, x, y);
+}
+function img(sp, x, y, s, rot = 0) {
+  ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot); ctx.drawImage(sp, -s / 2, -s / 2, s, s); ctx.restore();
+}
+function drawBeam(e) {
+  const L = Math.min(1, e.bt / .8) * (H - 30 - e.y), y0 = e.y + 14;
+  ctx.save();
+  const g = ctx.createLinearGradient(0, y0, 0, y0 + L);
+  g.addColorStop(0, 'rgba(140,210,255,.65)'); g.addColorStop(1, 'rgba(140,210,255,.18)');
+  ctx.beginPath(); ctx.moveTo(e.x - 8, y0); ctx.lineTo(e.x + 8, y0); ctx.lineTo(e.x + beamHW(L) + 4, y0 + L); ctx.lineTo(e.x - beamHW(L) - 4, y0 + L); ctx.closePath();
+  ctx.fillStyle = g; ctx.fill(); ctx.clip();
+  ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.lineWidth = 2;
+  for (let d = (time * 110) % 22; d < L; d += 22) { const w = beamHW(d) + 4; ctx.beginPath(); ctx.moveTo(e.x - w, y0 + d); ctx.lineTo(e.x + w, y0 + d); ctx.stroke(); }
+  ctx.restore();
+}
+function draw() {
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const bg = ctx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#07050d'); bg.addColorStop(1, '#1d0813');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+  for (const s of stars) { ctx.globalAlpha = .35 + s.z * .5; ctx.fillStyle = s.z > .9 ? '#ffd23f' : '#dfe4ee'; ctx.fillRect(s.x, s.y, s.z * 2, s.z * 2); }
+  ctx.globalAlpha = 1;
+  if (state === 'title') return;
+
+  for (const e of enemies) if (e.state === 'beam') drawBeam(e);
+  for (const e of enemies) {
+    if (e.state === 'wait') continue;
+    const m = MASCOTS[e.mi], s = SIZE[e.kind];
+    if (e.kind === 'boss' && e.hp > 1) { ctx.strokeStyle = 'rgba(255,210,63,.85)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(e.x, e.y, s / 2 + 2, 0, 6.2832); ctx.stroke(); }
+    img(e.flash > 0 ? m.flash : m.sp, e.x, e.y, s, clamp(e.vx / 400, -.45, .45));
+    if (e.captive) img(MONTY_CAP, e.x, e.y - 26, 26);
+  }
+  if (capAnim) img(MONTY_CAP, capAnim.x, capAnim.y, 28, capAnim.t * 12);
+  if (freed) img(MONTY, freed.x, freed.y, 28, time * 9);
+
+  const p = player;
+  if (p.alive && (p.inv <= 0 || Math.floor(time * 14) % 2)) for (const sx of shipXs()) img(MONTY, sx, p.y, 31);
+
+  for (const b of pbul) { ctx.save(); ctx.translate(b.x, b.y); ctx.fillStyle = '#9b5b2b'; ctx.beginPath(); ctx.ellipse(0, 0, 2.8, 6, 0, 0, 6.2832); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillRect(-.5, -3, 1, 6); ctx.restore(); }
+  for (const b of ebul) { circ(ctx, b.x, b.y, 4.5, '#ffd23f', '#000'); circ(ctx, b.x, b.y, 1.8, '#ff5a36'); }
+  for (const q of parts) { ctx.globalAlpha = clamp(q.life / q.max, 0, 1); circ(ctx, q.x, q.y, q.r, q.c); }
+  ctx.globalAlpha = 1;
+  for (const q of pops) { ctx.globalAlpha = 1 - q.t / 1.1; txt(String(q.txt), q.x, q.y, 13, '#ffd23f'); }
+  ctx.globalAlpha = 1;
+
+  if (phase === 'intro') {
+    txt('STAGE ' + stage, W / 2, H * .5, 38, '#ffd23f');
+    const names = [0, 1, 2, 3, 4].map(r => MASCOTS[(1 + (stage - 1) * 3 + r * 2) % MASCOTS.length].nick).join(' · ');
+    txt(names, W / 2, H * .5 + 30, 13, '#fff');
+  }
+  if (toastT > 0 && toast) { ctx.globalAlpha = Math.min(1, toastT * 2); txt(toast, W / 2, H * .62, 22, '#fff'); ctx.globalAlpha = 1; }
+  if (paused) { ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fillRect(0, 0, W, H); }
+}
+
+/* ---------- overlay / buttons ---------- */
+let ovAction = startGame;
+function showOverlay(title, html, label) {
+  ovTitle.textContent = title;
+  ov.innerHTML = `<h2 id="ovTitle">${title}</h2>${html}<button class="go" id="bGo" type="button">${label}</button>`;
+  ov.hidden = false; $('bGo').onclick = () => { aud(); ovAction(); }; $('bGo').focus();
+}
+function hideOverlay() { ov.hidden = true; }
+$('bGo').onclick = () => { aud(); startGameFromUI(); };
+function startGameFromUI() { hideOverlay(); startGame(); canvasFocus(); }
+ovAction = startGameFromUI;
+function canvasFocus() { document.activeElement && document.activeElement.blur && document.activeElement.blur(); }
+
+function setPause(v) {
+  if (state !== 'play') return;
+  paused = v; $('bPause').textContent = v ? 'Resume' : 'Pause'; $('bPause').setAttribute('aria-label', v ? 'Resume game' : 'Pause game');
+  if (v) showOverlay('Paused', '<p>Take a breather, Monty.</p>', 'Resume'), ovAction = () => { hideOverlay(); setPause(false); ovAction = startGameFromUI; };
+  else hideOverlay();
+  announce(v ? 'Paused' : 'Resumed');
+}
+$('bPause').onclick = () => { if (state === 'play') setPause(!paused); };
+function setMute() {
+  muted = !muted; $('bMute').textContent = muted ? 'Sound off' : 'Sound on';
+  $('bMute').setAttribute('aria-pressed', String(muted)); $('bMute').setAttribute('aria-label', muted ? 'Unmute sound' : 'Mute sound');
+}
+$('bMute').onclick = setMute;
+document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play' && !paused) setPause(true); });
+
+/* ---------- input ---------- */
+function setKey(e, down) {
+  const c = e.code;
+  if (c === 'ArrowLeft' || c === 'KeyA') keys.l = down;
+  else if (c === 'ArrowRight' || c === 'KeyD') keys.r = down;
+  else if (c === 'Space' || c === 'ArrowUp' || c === 'KeyZ' || c === 'KeyW') keys.f = down;
+  else return false;
+  return true;
+}
+addEventListener('keydown', e => {
+  if (e.repeat && (e.code === 'KeyP' || e.code === 'KeyM')) return;
+  if (state === 'play' && !paused && setKey(e, true)) { e.preventDefault(); return; }
+  if (e.code === 'KeyP' || e.code === 'Escape') { if (state === 'play') { setPause(!paused); e.preventDefault(); } }
+  else if (e.code === 'KeyM') setMute();
+});
+addEventListener('keyup', e => { if (setKey(e, false) && state === 'play') e.preventDefault(); });
+addEventListener('blur', () => { keys.l = keys.r = keys.f = false; ctl.l = ctl.r = ctl.f = false; });
+
+const px = e => { const r = cv.getBoundingClientRect(); return (e.clientX - r.left) / r.width * W; };
+cv.addEventListener('pointerdown', e => {
+  if (state !== 'play' || paused) return; aud();
+  try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+  drag = { id: e.pointerId, off: player.x - px(e) }; dragX = player.x; e.preventDefault();
+});
+cv.addEventListener('pointermove', e => { if (drag && drag.id === e.pointerId) dragX = px(e) + drag.off; });
+['pointerup', 'pointercancel'].forEach(t => cv.addEventListener(t, e => { if (drag && drag.id === e.pointerId) drag = null; }));
+function hold(id, key) {
+  const el = $(id);
+  const on = e => { e.preventDefault(); aud(); ctl[key] = true; };
+  const off = e => { e.preventDefault(); ctl[key] = false; };
+  el.addEventListener('pointerdown', on); el.addEventListener('pointerup', off); el.addEventListener('pointerleave', off); el.addEventListener('pointercancel', off);
+  el.addEventListener('contextmenu', e => e.preventDefault());
+}
+hold('bl', 'l'); hold('br', 'r'); hold('bf', 'f');
+
+/* ---------- loop ---------- */
+let last = 0;
+function frame(ts) {
+  const dt = Math.min(.033, (ts - last) / 1000 || 0); last = ts;
+  if (!paused) update(dt);
+  draw(); requestAnimationFrame(frame);
+}
+resize(); hud(); requestAnimationFrame(frame);
+// test hook (harmless in production)
+window.__bsb = { get state() { return { state, stage, score, lives, phase, enemies: enemies.length, dual: player && player.dual, beam: enemies.filter(e=>e.state==='beam').length, grab: enemies.filter(e=>e.state==='grab').length, captive: enemies.filter(e=>e.captive).length, freed: !!freed }; } };
+})();
+</script>
+</body>
+</html>
