@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kauai Whale and Water Watch</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: field-guide clarity, outdoor-readable on a phone in sun
+   IDEA: a lifeguard's daily conditions board crossed with a whale spotter's log
+   PICTURE: the live island map with colored pins (water safety) carrying whale scores
+   COLOUR: deep Pacific blue ground, sand panels, hazard flags green/yellow/orange/red
+   LAYOUT: briefing + alerts, time slider, map beside ranked lists, 12-hour strip, conditions, log */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4efe4,#0b1d2b);--panel:light-dark(#fffdf8,#12293b);--ink:light-dark(#10222f,#e8eef2);
+ --muted:light-dark(#566a78,#9fb3c1);--line:light-dark(#ddd3c0,#24425a);--sea:light-dark(#0e5a8a,#5fb4e8);
+ --g:#2e9e5b;--y:#e2b100;--o:#e8731c;--r:#c9302c;--gray:#8a99a6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+.wrap{max-width:1240px;margin:0 auto;padding:16px max(3vw,12px) 48px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.muted{color:var(--muted)}.small{font-size:13.5px}
+button,select,input{font:inherit;font-size:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header.top{background:var(--sea);color:#fff;padding:18px max(3vw,12px)}
+header.top .in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+header.top h1{font-size:clamp(26px,4vw,40px);margin:0}
+header.top .meta{font-size:14px;opacity:.9}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.btn.on{background:var(--sea);color:#fff;border-color:var(--sea)}
+header .btn{background:#fff;color:#0e5a8a;border:0;font-weight:700}
+</style>
+<header class="top"><div class="in">
+ <div><h1>Kauaʻi whale and water watch</h1>
+ <div class="meta" id="tripline">Live conditions, whale-viewing odds and beach safety</div></div>
+ <div style="display:flex;gap:8px;align-items:center"><span class="meta" id="updated">Loading live data…</span><button class="btn" id="refresh">Refresh</button></div>
+</div></header>
+
+<div class="wrap">
+<style>
+#alerts{margin:14px 0;display:grid;gap:8px}
+.alert{border-radius:12px;padding:10px 14px;border-left:8px solid var(--o);background:var(--panel);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.alert.warn{border-left-color:var(--r)}.alert.ok{border-left-color:var(--g)}
+.alert b{font-family:Outfit,sans-serif}
+details.alert summary{cursor:pointer}
+#brief{font-size:17px;margin:0 0 14px}
+#brief li{margin:4px 0}
+.timebar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-bottom:14px}
+.timebar input[type=range]{flex:1 1 260px;accent-color:var(--sea);height:44px}
+#when{font-family:Outfit,sans-serif;font-size:22px;white-space:nowrap}
+</style>
+<section id="alerts" aria-live="polite"></section>
+<section class="panel" style="margin-bottom:14px"><h2 style="font-size:22px">Today's briefing</h2><ul id="brief"><li class="muted">Waiting for live data…</li></ul></section>
+
+<div class="timebar panel">
+ <div><div class="small muted">Showing conditions for</div><div id="when">Now</div></div>
+ <input type="range" id="slider" min="0" max="12" value="0" aria-label="Hours ahead">
+ <div class="small muted" style="flex-basis:100%">Drag to look ahead up to 12 hours (forecast). Hour 0 is the current hour in Hawaiʻi time.</div>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+#map{height:min(62vh,560px);min-height:360px;border-radius:14px;border:1px solid var(--line);z-index:0}
+.pin{display:flex;align-items:center;gap:3px;padding:2px 6px;border-radius:12px;background:var(--c);color:#fff;font:700 13px/1.3 "Atkinson Hyperlegible",sans-serif;border:2px solid #fff;box-shadow:0 1px 4px #0006;white-space:nowrap;width:max-content}
+.pin i{font-style:normal;background:#fff;color:#c9302c;border-radius:6px;padding:0 3px;font-size:11px}
+.whalepin{width:18px;height:18px;border-radius:50%;background:#0e5a8a;border:3px solid #fff;box-shadow:0 0 0 3px #0e5a8a88}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;margin-top:8px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+.tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.rank{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:520px;overflow:auto}
+.rank li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.rank li:hover{border-color:var(--sea)}
+.score{font:700 20px/1 Outfit,sans-serif;text-align:center;border-radius:10px;padding:10px 0;color:#fff}
+.tag{display:inline-block;font-size:12.5px;padding:1px 7px;border-radius:8px;border:1px solid var(--line);margin:2px 4px 0 0;white-space:nowrap}
+</style>
+<div class="grid">
+ <div class="panel" style="padding:10px">
+  <div class="tabs" role="group" aria-label="Map mode">
+   <button class="btn" id="logmode" aria-pressed="false">Log a whale sighting on map</button>
+   <span class="small muted" id="loghint" style="align-self:center"></span>
+  </div>
+  <div id="map" role="application" aria-label="Map of Kauai beaches and lookouts"></div>
+  <div class="legend"><span>Pin color = water safety:</span>
+   <span><span class="sw" style="background:var(--g)"></span>Calm</span><span><span class="sw" style="background:var(--y)"></span>Caution</span>
+   <span><span class="sw" style="background:var(--o)"></span>High hazard</span><span><span class="sw" style="background:var(--r)"></span>Stay out</span>
+   <span><span class="sw" style="background:#5b6b78"></span>Lookout (no water)</span>
+   <span>Number = whale-viewing score (0–100)</span><span><i style="font-style:normal;background:#fff;color:#c9302c;border:1px solid #c9302c;border-radius:5px;padding:0 3px;font-size:11px">LG</i> lifeguard tower</span></div>
+ </div>
+ <div class="panel">
+  <div class="tabs" role="tablist">
+   <button class="btn on" data-tab="whale" role="tab" aria-selected="true">Best whale spots</button>
+   <button class="btn" data-tab="safe" role="tab" aria-selected="false">Beach safety</button>
+  </div>
+  <ul class="rank" id="rank"></ul>
+ </div>
+</div>
+
+<style>
+.strip{overflow-x:auto;margin-top:14px}
+.strip table{border-collapse:separate;border-spacing:2px;font-size:13.5px;width:100%}
+.strip th{text-align:left;font-weight:700;white-space:nowrap;padding:4px 8px 4px 0;position:sticky;left:0;background:var(--panel);z-index:1}
+.strip thead th{position:static;text-align:center;font-weight:400;color:var(--muted)}
+.strip td{text-align:center;min-width:38px;padding:4px 2px;border-radius:6px;color:#fff;font-weight:700;white-space:nowrap}
+.strip td.sel{outline:3px solid var(--ink)}
+.cond{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px}
+.cond .panel{padding:12px}
+.cond dl{display:grid;grid-template-columns:auto auto;gap:2px 10px;margin:6px 0 0;font-size:14.5px}
+.cond dt{color:var(--muted)}.cond dd{margin:0;text-align:right;white-space:nowrap}
+</style>
+<section class="panel strip"><h2 style="font-size:22px">Next 12 hours, spot by spot</h2>
+ <p class="small muted" style="margin:0 0 8px">Each cell shows the whale-viewing score; its color is the water-safety level for that hour. Night hours are blank.</p>
+ <div id="strip"></div></section>
+
+<section style="margin-top:14px"><h2 style="font-size:22px">Ocean and weather by shore</h2><div class="cond" id="cond"></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+#sightlist{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+#sightlist li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:6px 0;font-size:14.5px}
+.x{background:none;border:0;color:var(--r);cursor:pointer;min-height:32px}
+a{color:var(--sea)}
+</style>
+<div class="two">
+ <section class="panel"><h2 style="font-size:22px">Your whale sightings</h2>
+  <p class="small muted" style="margin:0">No public live feed of whale positions exists for Kauaʻi, so this log is the "live tracking". Tap "Log a whale sighting", then tap the map where you saw a blow or breach. Recent sightings (last ~4 hours) raise the score of nearby spots. Saved only on this device.</p>
+  <ul id="sightlist"></ul></section>
+ <section class="panel"><h2 style="font-size:22px">How the scores work</h2>
+  <p class="small" style="margin:.2em 0"><b>Whale score</b> = season (late Dec to early Jan is the early part of the season; Feb–Mar is peak) × spot quality (height, open view) × surface conditions (onshore wind and whitecaps hide blows) × rain/cloud/visibility × sun glare (east faces glare early, west faces late) + your recent sightings.</p>
+  <p class="small" style="margin:.2em 0"><b>Water safety</b> = estimated wave face height at each beach from the forecast swell and wind waves, weighted by which way the beach faces and whether a reef protects it, then raised by any active NWS High Surf Advisory or Warning for that shore.</p>
+  <p class="small" style="margin:.2em 0"><b>These are estimates, not official ratings.</b> Rip currents, shorebreak and sudden sets are not modeled. Talk to the lifeguard before you go in; towers are staffed daily 8 am–6 pm.</p>
+  <p class="small" style="margin:.6em 0 0">More live sources: <a href="https://pacificwhale.org/what-we-do/research/learn-about-marine-life/whale-dolphin-tracker-live-sightins-map/">Pacific Whale Foundation 7-day sightings map</a> · <a href="https://oceansafety.hawaii.gov/list-of-lifeguarded-beaches/">Hawaiʻi Ocean Safety (official beach hazards)</a> · <a href="https://www.weather.gov/hfo/watchwarn">NWS Honolulu warnings</a> · <a href="https://www.weather.gov/marine/hfomz">NWS Kauaʻi marine forecasts</a></p>
+ </section>
+</div>
+<p class="small muted" style="margin-top:14px">Data: National Weather Service alerts (api.weather.gov), Open-Meteo marine and weather forecasts. Map tiles © OpenStreetMap contributors, © CARTO.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const C={g:'#2e9e5b',y:'#d9a900',o:'#e8731c',r:'#c9302c',look:'#5b6b78'};
+const LV=[{n:'Calm',c:C.g},{n:'Caution',c:C.y},{n:'High hazard',c:C.o},{n:'Stay out',c:C.r}];
+const TRIP={start:'2026-12-29',end:'2027-01-07'};
+// Sector offshore sample points (deep water, so the wave model returns data)
+const SECT={N:{name:'North shore',lat:22.31,lon:-159.50},E:{name:'East shore',lat:22.07,lon:-159.24},S:{name:'South shore',lat:21.84,lon:-159.47},W:{name:'West / Southwest',lat:21.98,lon:-159.83}};
+const SK=['N','E','S','W'];
+// face = compass direction the shoreline looks out to sea; prot = how much open-ocean surf reaches the swim area (1 = fully exposed)
+// view = whale-viewing quality of the vantage point; guard = staffed county lifeguard towers
+const SPOTS=[
+ {id:'kee',name:"Keʻe Beach",s:'N',lat:22.2209,lon:-159.5836,face:345,prot:.8,view:.6,guard:['Keʻe tower'],note:'Reef lagoon is calm only on flat days; Hāʻena State Park needs a parking/entry reservation.'},
+ {id:'haena',name:'Hāʻena Beach Park',s:'N',lat:22.2205,lon:-159.5658,face:0,prot:1,view:.6,guard:['Hāʻena tower'],note:'Steep, exposed winter shorebreak.'},
+ {id:'pine',name:'Hanalei Bay – Pine Trees',s:'N',lat:22.2072,lon:-159.5060,face:335,prot:.95,view:.65,guard:['Pinetrees tower'],note:'Surf spot; strong rips in winter swells.'},
+ {id:'pav',name:'Hanalei Bay – Pavilion',s:'N',lat:22.2137,lon:-159.4985,face:330,prot:.85,view:.7,guard:['Pavilion tower'],note:'Long sandy bay; good shore whale view when seas are calm.'},
+ {id:'wanini',name:'Wanini Beach',s:'N',lat:22.2253,lon:-159.4608,face:15,prot:.55,view:.6,guard:['Wanini tower (new Oct 2026)'],note:'Fringing reef inshore; outer reef breaks hard in north swell.'},
+ {id:'kilauea',name:'Kīlauea Point lighthouse',s:'N',lat:22.2316,lon:-159.4018,face:10,prot:0,view:1,guard:null,look:true,note:'200 ft cliff, best shore whale lookout on the island. Timed-entry reservation needed.'},
+ {id:'anahola',name:'Anahola Beach Park',s:'E',lat:22.1438,lon:-159.3044,face:80,prot:.7,view:.6,guard:['Anahola tower'],note:'Partly reef-protected south end.'},
+ {id:'kealia',name:'Kealiʻa Beach',s:'E',lat:22.0990,lon:-159.3056,face:75,prot:1,view:.75,guard:['Kealiʻa tower'],note:'Popular bodyboard beach; powerful shorebreak and rips on trade-wind swell.'},
+ {id:'kapaa',name:'Kapaʻa scenic overlook',s:'E',lat:22.0925,lon:-159.3064,face:80,prot:0,view:.9,guard:null,look:true,note:'Roadside pullout above Kealiʻa; easy stop for a quick whale scan.'},
+ {id:'lydgate',name:'Lydgate Beach Park',s:'E',lat:22.0399,lon:-159.3354,face:95,prot:.35,view:.6,guard:['Lydgate tower'],note:'Rock-walled ponds are the safest swim on the east side; outside the wall is open ocean.'},
+ {id:'poipu',name:'Poʻipū Beach Park',s:'S',lat:21.8737,lon:-159.4541,face:180,prot:.55,view:.8,guard:['Poʻipū tower','Nukumoi tower'],note:'Protected keiki pool and tombolo; whales often pass close offshore.'},
+ {id:'makahuena',name:'Makahuena Point',s:'S',lat:21.8686,lon:-159.4405,face:155,prot:0,view:.95,guard:null,look:true,note:'Low headland just east of Poʻipū; wide view south and east.'},
+ {id:'spout',name:'Spouting Horn',s:'S',lat:21.8848,lon:-159.4932,face:200,prot:0,view:.85,guard:null,look:true,note:'Paved lookout; scan the horizon between blowhole bursts.'},
+ {id:'saltpond',name:'Salt Pond Beach Park',s:'W',lat:21.8992,lon:-159.6082,face:205,prot:.45,view:.65,guard:['Salt Pond tower'],note:'Reef-protected swimming pool area.'},
+ {id:'kekaha',name:'Kekaha Beach Park',s:'W',lat:21.9688,lon:-159.7226,face:215,prot:1,view:.75,guard:['Kekaha tower'],note:'Wide open, steep shorebreak; great sunset whale views.'},
+ {id:'polihale',name:'Polihale State Park',s:'W',lat:22.0794,lon:-159.7650,face:270,prot:1,view:.8,guard:null,note:'No lifeguard, dangerous shorebreak and rips; rough dirt access road.'}
+];
+// NWS zones → shores
+const ZONE={HIZ029:['N'],HIZ030:['E'],HIZ031:['S'],HIZ003:['W'],HIZ001:[],HIZ004:[],PHZ110:['N','W'],PHZ111:['E'],PHZ112:['S','W'],PHZ113:['E','S']};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,alertsBy={N:[],E:[],S:[],W:[]},allAlerts=[],tab='whale',offset=0,logMode=false,map,markers={},sightLayer;
+
+function hstNow(){const d=new Date(Date.now()-10*3600e3);return {y:d.getUTCFullYear(),m:d.getUTCMonth()+1,d:d.getUTCDate(),h:d.getUTCHours(),key:`${d.getUTCFullYear()}-${String(d.getUTCMonth()+1).padStart(2,'0')}-${String(d.getUTCDate()).padStart(2,'0')}T${String(d.getUTCHours()).padStart(2,'0')}:00`}}
+const fmtHour=t=>{const h=+t.slice(11,13);return (h%12||12)+(h<12?' am':' pm')};
+const fmtDay=t=>{const d=new Date(t.slice(0,10)+'T12:00:00Z');return d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'})};
+const angDiff=(a,b)=>{let d=Math.abs(((a-b)%360+360)%360);return d>180?360-d:d};
+const ft=m=>m==null?null:m*3.281;
+
+function tripLine(){const n=hstNow();const today=n.key.slice(0,10);
+ const days=(a,b)=>Math.round((new Date(b+'T00:00:00Z')-new Date(a+'T00:00:00Z'))/864e5);
+ if(today<TRIP.start)return `Trip starts in ${days(today,TRIP.start)} days (Dec 29 – Jan 7). Live data below is for today, so you can learn how it reads.`;
+ if(today<=TRIP.end)return `Trip day ${days(TRIP.start,today)+1} of ${days(TRIP.start,TRIP.end)+1}. Live conditions for right now.`;
+ return 'Live conditions, whale-viewing odds and beach safety';}
+
+async function getJSON(u,opt){const r=await fetch(u,opt);if(!r.ok)throw new Error(r.status+' '+u.split('?')[0]);return r.json()}
+async function load(){
+ $('#updated').textContent='Loading live data…';
+ const lat=SK.map(k=>SECT[k].lat).join(','),lon=SK.map(k=>SECT[k].lon).join(',');
+ const mU=`https://marine-api.open-meteo.com/v1/marine?latitude=${lat}&longitude=${lon}&hourly=wave_height,swell_wave_height,swell_wave_direction,swell_wave_period,secondary_swell_wave_height,secondary_swell_wave_direction,secondary_swell_wave_period,wind_wave_height,wind_wave_direction,sea_surface_temperature&timezone=Pacific%2FHonolulu&forecast_days=3`;
+ const wU=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&hourly=temperature_2m,precipitation_probability,cloud_cover,visibility,wind_speed_10m,wind_direction_10m,wind_gusts_10m,uv_index&daily=sunrise,sunset&timezone=Pacific%2FHonolulu&forecast_days=3&wind_speed_unit=mph&temperature_unit=fahrenheit`;
+ const aU=`https://api.weather.gov/alerts/active?zone=${Object.keys(ZONE).join(',')}`;
+ const [m,w,a]=await Promise.allSettled([getJSON(mU),getJSON(wU),getJSON(aU,{headers:{Accept:'application/geo+json'}})]);
+ const errs=[];
+ if(m.status!=='fulfilled')errs.push('ocean forecast');if(w.status!=='fulfilled')errs.push('weather');if(a.status!=='fulfilled')errs.push('NWS alerts');
+ if(m.status!=='fulfilled'||w.status!=='fulfilled'){$('#updated').textContent='Could not load '+errs.join(', ')+'. Check your connection and tap Refresh.';renderAlerts(a.value,errs);return}
+ const mar=Array.isArray(m.value)?m.value:[m.value],wx=Array.isArray(w.value)?w.value:[w.value];
+ // fill a sector's null marine values from the nearest sector that has data
+ const has=i=>mar[i]&&mar[i].hourly&&mar[i].hourly.swell_wave_height&&mar[i].hourly.swell_wave_height.some(v=>v!=null);
+ const fb={0:[3,1,2],1:[0,2,3],2:[3,1,0],3:[2,0,1]};
+ D={times:wx[0].hourly.time,sect:{}};
+ SK.forEach((k,i)=>{const mi=has(i)?i:(fb[i].find(has)??i);D.sect[k]={m:mar[mi]?.hourly||{},w:wx[i].hourly,daily:wx[i].daily}});
+ renderAlerts(a.status==='fulfilled'?a.value:null,errs);
+ const n=hstNow();D.i0=Math.max(0,D.times.indexOf(n.key));
+ $('#slider').max=Math.min(12,D.times.length-1-D.i0);
+ $('#updated').textContent='Updated '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'Pacific/Honolulu'})+' HST';
+ render();}
+
+function renderAlerts(json,errs){
+ alertsBy={N:[],E:[],S:[],W:[]};allAlerts=[];
+ const box=$('#alerts');let h='';
+ if(json&&json.features){for(const f of json.features){const p=f.properties||{};const ugc=(p.geocode&&p.geocode.UGC)||[];const sh=[...new Set(ugc.flatMap(z=>ZONE[z]||[]))];
+  const al={event:p.event||'Alert',head:p.headline||'',desc:p.description||'',instr:p.instruction||'',ends:p.ends||p.expires,shores:sh,warn:/Warning/i.test(p.event||''),surf:/Surf|Tsunami|Coastal/i.test(p.event||'')};
+  allAlerts.push(al);sh.forEach(s=>alertsBy[s].push(al));}}
+ if(allAlerts.length){h=allAlerts.map(a=>`<details class="alert ${a.warn?'warn':''}"><summary><b>${esc(a.event)}</b> · ${esc(a.shores.map(s=>SECT[s].name).join(', ')||'Kauaʻi')}${a.ends?' · until '+esc(new Date(a.ends).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit',timeZone:'Pacific/Honolulu'})):''}</summary><p class="small">${esc(a.head)}</p><p class="small" style="white-space:pre-line">${esc(a.desc)}</p>${a.instr?`<p class="small"><b>What to do:</b> ${esc(a.instr)}</p>`:''}</details>`).join('');}
+ else if(json)h='<div class="alert ok"><b>No active NWS alerts for Kauaʻi or its waters.</b> <span class="small muted">Lifeguards may still flag local hazards.</span></div>';
+ else h=`<div class="alert"><b>NWS alerts unavailable right now.</b> <span class="small">Check <a href="https://www.weather.gov/hfo/watchwarn">weather.gov/hfo</a>.</span></div>`;
+ box.innerHTML=h;}
+
+function cond(s,i){const S=D.sect[s],m=S.m,w=S.w,g=(o,k)=>o[k]?o[k][i]:null;
+ return {sw:ft(g(m,'swell_wave_height')),swd:g(m,'swell_wave_direction'),swp:g(m,'swell_wave_period'),
+  s2:ft(g(m,'secondary_swell_wave_height')),s2d:g(m,'secondary_swell_wave_direction'),s2p:g(m,'secondary_swell_wave_period'),
+  ww:ft(g(m,'wind_wave_height')),wwd:g(m,'wind_wave_direction'),hs:ft(g(m,'wave_height')),
+  sst:g(m,'sea_surface_temperature')==null?null:g(m,'sea_surface_temperature')*9/5+32,
+  t:g(w,'temperature_2m'),pop:g(w,'precipitation_probability'),cloud:g(w,'cloud_cover'),vis:g(w,'visibility'),
+  wind:g(w,'wind_speed_10m'),wdir:g(w,'wind_direction_10m'),gust:g(w,'wind_gusts_10m'),uv:g(w,'uv_index')}}
+const expo=(from,face)=>{if(from==null)return 0;const d=angDiff(from,face);return d<=90?Math.max(.12,Math.cos(d*Math.PI/180)**.6):d<=125?.12:.04};
+const pf=T=>T==null?1.2:T>=14?1.7:T>=11?1.45:T>=8?1.2:1;
+function surf(sp,i){const c=cond(sp.s,i);if(sp.look)return {face:null,c};
+ const parts=[[c.sw,c.swd,c.swp],[c.s2,c.s2d,c.s2p],[c.ww,c.wwd,6]].map(([h,d,T])=>h?h*expo(d,sp.face)*pf(T):0);
+ const face=Math.sqrt(parts.reduce((a,b)=>a+b*b,0))*sp.prot;return {face,c}}
+function hazard(sp,i){const {face,c}=surf(sp,i);if(sp.look)return {lv:-1,face:null,c,why:[]};
+ let lv=face<2?0:face<4?1:face<7?2:3;const why=[];
+ const surfAl=alertsBy[sp.s].filter(a=>a.surf);
+ if(surfAl.some(a=>a.warn)){lv=Math.max(lv,sp.prot<.6?2:3);why.push('High Surf Warning')}
+ else if(surfAl.length){lv=Math.max(lv,sp.prot<.6?1:2);why.push(surfAl[0].event)}
+ if(c.wind>25&&lv<2){lv=Math.max(lv,1);why.push('strong wind')}
+ if(c.pop>70){why.push('heavy showers likely (runoff/brown water)')}
+ return {lv,face,c,why}}
+function hourInfo(i){const t=D.times[i];const day=t.slice(0,10);const S=D.sect.N.daily;const di=S.time.indexOf(day);
+ const sr=di>=0?S.sunrise[di]:day+'T07:10',ss=di>=0?S.sunset[di]:day+'T17:50';
+ const hr=+t.slice(11,13)+.5,rise=+sr.slice(11,13)+sr.slice(14,16)/60,set=+ss.slice(11,13)+ss.slice(14,16)/60;
+ return {t,day,dark:hr<rise||hr>set,rise,set,hr,sr,ss}}
+function season(day){const m=+day.slice(5,7),d=+day.slice(8,10);
+ if(m===12)return d<15?.45:.62;if(m===1)return d<15?.75:.9;if(m===2||m===3)return 1;if(m===4)return .55;if(m===11)return .3;if(m===5)return .15;return .05}
+function sightBoost(sp,i){const tt=new Date(D.times[i]+':00-10:00').getTime();let b=0;
+ for(const s of sightings){const age=(tt-s.t)/36e5;if(age<-0.5||age>4)continue;const km=dist(sp.lat,sp.lon,s.lat,s.lon);if(km>8)continue;b+=22*(1-Math.max(0,age)/4)*(1-km/10)}
+ return Math.min(30,b)}
+function dist(a,b,c,d){const R=6371,r=Math.PI/180,x=(d-b)*r*Math.cos((a+c)/2*r),y=(c-a)*r;return Math.sqrt(x*x+y*y)*R}
+function whale(sp,i){const H=hourInfo(i);if(H.dark)return {sc:null,why:['dark']};
+ const c=cond(sp.s,i),why=[];let f=season(H.day)*sp.view;
+ const on=c.wdir==null?.5:Math.max(0,Math.cos(angDiff(c.wdir,sp.face)*Math.PI/180));
+ const eff=(c.wind??10)*(.45+.55*on);
+ const wf=eff<=8?1:eff<=13?.88:eff<=18?.72:eff<=24?.55:.4;f*=wf;if(wf<.75)why.push('onshore wind/whitecaps');
+ if(c.pop>60){f*=.7;why.push('rain likely')}else if(c.cloud>85){f*=.9}
+ if(c.vis!=null&&c.vis<8000){f*=.75;why.push('haze')}
+ const fe=sp.face;const morn=H.hr<H.rise+2.5,eve=H.hr>H.set-2.5;
+ if(morn&&angDiff(fe,100)<55){f*=.82;why.push('morning sun glare')}
+ if(eve&&angDiff(fe,255)<55){f*=.85;why.push('late sun glare')}
+ const hs=c.hs??0;if(hs>10){f*=.85;why.push('big seas')}
+ if(sp.look)f*=1.05;
+ let sc=Math.round(Math.min(100,f*100+sightBoost(sp,i)));
+ if(sightBoost(sp,i)>3)why.push('recent sighting nearby');
+ return {sc,why}}
+const scoreCol=s=>s==null?'#9aa7b1':s>=70?'#0b5c8f':s>=50?'#2f7fb3':s>=30?'#6aa3c8':'#9ab7cb';
+const activity=(sp,h)=>{if(sp.look)return [];const f=h.face,lv=h.lv;const on=guardOn(h.c&&D?D.times[D.i0+offset]:null);
+ const sw=lv===0?(sp.guard?'Swim: good':'Swim: OK, no guard'):lv===1?(sp.prot<.6?'Swim: inside protected area only':'Swim: strong swimmers only'):'Swim: no';
+ const bb=f<.8?'Bodyboard: flat':lv>=3?'Bodyboard: no':lv===2?'Bodyboard: experts only':f<=4?'Bodyboard: good':'Bodyboard: experienced';
+ const su=f<1?'Surf: flat':lv>=3||f>12?'Surf: experts only / stay out':f<=3?'Surf: beginner-friendly':f<=6?'Surf: intermediate':'Surf: advanced';
+ return [sw,bb,su]};
+function guardOn(t){if(!t)return false;const h=+t.slice(11,13);return h>=8&&h<18}
+
+function render(){if(!D)return;const i=D.i0+offset,H=hourInfo(i);
+ $('#when').textContent=(offset===0?'Now · ':'+'+offset+' h · ')+fmtDay(H.t)+' '+fmtHour(H.t);
+ const rows=SPOTS.map(sp=>({sp,h:hazard(sp,i),w:whale(sp,i)}));
+ // markers
+ for(const r of rows){const col=r.sp.look?C.look:LV[r.h.lv].c;const lg=r.sp.guard?'<i>LG</i>':'';
+  const html=`<div class="pin" style="--c:${col}">${r.w.sc==null?'–':r.w.sc}${lg}</div>`;
+  const icon=L.divIcon({html,className:'',iconSize:null,iconAnchor:[16,12]});
+  if(!markers[r.sp.id]){markers[r.sp.id]=L.marker([r.sp.lat,r.sp.lon],{icon,keyboard:true,title:r.sp.name}).addTo(map)}else markers[r.sp.id].setIcon(icon);
+  markers[r.sp.id].bindPopup(popup(r,i));}
+ // ranking
+ const list=tab==='whale'?rows.slice().sort((a,b)=>(b.w.sc??-1)-(a.w.sc??-1)):rows.filter(r=>!r.sp.look).sort((a,b)=>a.h.lv-b.h.lv||(a.h.face-b.h.face));
+ $('#rank').innerHTML=list.map(r=>{const big=tab==='whale'?(r.w.sc??'–'):(r.h.face<1?'<1':Math.round(r.h.face));
+  const bg=tab==='whale'?scoreCol(r.w.sc):LV[r.h.lv].c;
+  const sub=tab==='whale'?`${esc(SECT[r.sp.s].name)}${r.sp.look?' · lookout':''} · best next 12 h: ${esc(bestWin(r.sp))}${r.w.why.length?'<br><span class="muted small">'+esc(r.w.why.join(', '))+'</span>':''}`
+   :`${LV[r.h.lv].n} · est. surf ${big} ft${r.h.why.length?' · '+esc(r.h.why.join(', ')):''}<br>${activity(r.sp,r.h).map(a=>`<span class="tag">${esc(a)}</span>`).join('')}`;
+  const g=r.sp.guard?`<span class="tag" style="border-color:${C.r};color:${C.r}">${guardOn(D.times[i])?'Lifeguard on duty':'Lifeguard 8 am–6 pm'}</span>`:(r.sp.look?'':'<span class="tag">No lifeguard</span>');
+  return `<li data-id="${r.sp.id}"><div class="score" style="background:${bg}">${big}${tab==='safe'?'<div style="font-size:11px">ft</div>':''}</div><div><b>${esc(r.sp.name)}</b> ${g}<div class="small">${sub}</div></div></li>`}).join('');
+ renderStrip();renderCond(i);renderBrief();}
+function bestWin(sp){let best=null;for(let k=0;k<=12&&D.i0+k<D.times.length;k++){const w=whale(sp,D.i0+k);if(w.sc!=null&&(!best||w.sc>best.sc))best={sc:w.sc,t:D.times[D.i0+k]}}
+ return best?`${fmtHour(best.t)} (${best.sc})`:'after sunrise'}
+function popup(r,i){const c=r.h.c||cond(r.sp.s,i);const sp=r.sp;
+ return `<b>${esc(sp.name)}</b><br>${sp.look?'Lookout, no water access':`<b style="color:${LV[r.h.lv].c}">${LV[r.h.lv].n}</b> · est. surf ${r.h.face<1?'<1':Math.round(r.h.face)} ft`}<br>Whale score: <b>${r.w.sc??'– (dark)'}</b><br>
+ Wind ${Math.round(c.wind??0)} mph from ${Math.round(c.wdir??0)}° · water ${c.sst?Math.round(c.sst)+'°F':'n/a'}<br>
+ ${sp.guard?'Lifeguards: '+esc(sp.guard.join(', '))+' (8 am–6 pm)':'No lifeguard'}<br><span style="font-size:12px">${esc(sp.note)}</span>`}
+function renderStrip(){const n=Math.min(13,D.times.length-D.i0);let h='<table><thead><tr><th></th>';
+ for(let k=0;k<n;k++)h+=`<th>${k===0?'Now':fmtHour(D.times[D.i0+k])}</th>`;h+='</tr></thead><tbody>';
+ for(const sp of SPOTS){h+=`<tr><th>${esc(sp.name)}</th>`;for(let k=0;k<n;k++){const i=D.i0+k,w=whale(sp,i),hz=hazard(sp,i);
+  const bg=sp.look?C.look:LV[hz.lv].c;h+=`<td class="${k===offset?'sel':''}" style="background:${w.sc==null?'#9aa7b155':bg}" title="${esc(sp.name)} ${fmtHour(D.times[i])}">${w.sc??''}</td>`}h+='</tr>'}
+ $('#strip').innerHTML=h+'</tbody></table>'}
+const card=s=>{const r=Math.round,c=cond(s,D.i0+offset),dirs=d=>d==null?'':['N','NE','E','SE','S','SW','W','NW'][Math.round(d/45)%8];
+ return `<div class="panel"><h3 style="font-size:18px">${SECT[s].name}</h3><dl>
+ <dt>Swell</dt><dd>${c.sw==null?'n/a':r(c.sw*10)/10+' ft '+dirs(c.swd)+' @ '+r(c.swp)+' s'}</dd>
+ <dt>2nd swell</dt><dd>${c.s2==null||c.s2<.3?'—':r(c.s2*10)/10+' ft '+dirs(c.s2d)+' @ '+r(c.s2p)+' s'}</dd>
+ <dt>Wind waves</dt><dd>${c.ww==null?'n/a':r(c.ww*10)/10+' ft '+dirs(c.wwd)}</dd>
+ <dt>Wind</dt><dd>${r(c.wind??0)} mph ${dirs(c.wdir)}, gusts ${r(c.gust??0)}</dd>
+ <dt>Water temp</dt><dd>${c.sst==null?'n/a':r(c.sst)+'°F'}</dd>
+ <dt>Air</dt><dd>${r(c.t??0)}°F · rain ${c.pop??0}%</dd>
+ <dt>Cloud / UV</dt><dd>${c.cloud??0}% · UV ${r(c.uv??0)}</dd></dl>
+ ${alertsBy[s].length?`<p class="small" style="margin:.5em 0 0;color:${C.r}"><b>${esc([...new Set(alertsBy[s].map(a=>a.event))].join(', '))}</b></p>`:''}</div>`};
+function renderCond(){const H=hourInfo(D.i0);$('#cond').innerHTML=SK.map(card).join('')+`<div class="panel"><h3 style="font-size:18px">Sun</h3><dl><dt>Sunrise</dt><dd>${fmtHour(H.sr)} (${H.sr.slice(11)})</dd><dt>Sunset</dt><dd>${H.ss.slice(11)}</dd></dl><p class="small muted" style="margin:.5em 0 0">Shore spotting is usually best in the calmer morning hours before the wind picks up.</p></div>`}
+function renderBrief(){const out=[];
+ for(const s of SK){const sp=SPOTS.filter(p=>p.s===s&&!p.look);const hz=sp.map(p=>hazard(p,D.i0+offset));const mx=Math.max(...hz.map(h=>h.lv)),mn=Math.min(...hz.map(h=>h.lv));
+  const top=Math.max(...hz.map(h=>h.face));const calm=sp.filter((p,k)=>hz[k].lv===mn).map(p=>p.name);
+  out.push(`<b>${SECT[s].name}:</b> ${LV[mx].n.toLowerCase()} at the most exposed beaches (surf to ~${Math.round(top)} ft).${mn<mx?' Calmest: '+esc(calm.slice(0,2).join(', '))+'.':''}`)}
+ let best=null;for(const sp of SPOTS)for(let k=0;k<=12&&D.i0+k<D.times.length;k++){const w=whale(sp,D.i0+k);if(w.sc!=null&&(!best||w.sc>best.sc))best={sp,sc:w.sc,t:D.times[D.i0+k]}}
+ out.unshift(best?`<b>Best whale window in the next 12 h:</b> ${esc(best.sp.name)} around ${fmtHour(best.t)} (score ${best.sc}).`:'<b>Whales:</b> it is dark for the next 12 hours; check back after sunrise.');
+ const swim=SPOTS.filter(p=>p.guard).map(p=>({p,h:hazard(p,D.i0+offset)})).sort((a,b)=>a.h.lv-b.h.lv||a.h.face-b.h.face)[0];
+ if(swim)out.push(`<b>Safest guarded swim:</b> ${esc(swim.p.name)} (${LV[swim.h.lv].n.toLowerCase()}). Check in with the lifeguard first.`);
+ $('#brief').innerHTML=out.map(x=>`<li>${x}</li>`).join('')}
+
+// sightings
+let sightings=[];try{sightings=JSON.parse(localStorage.getItem('kauaiWhaleSightings')||'[]')}catch(e){sightings=[]}
+const saveS=()=>{try{localStorage.setItem('kauaiWhaleSightings',JSON.stringify(sightings))}catch(e){}};
+function drawSightings(){sightLayer.clearLayers();const now=Date.now();
+ for(const s of sightings){const age=(now-s.t)/36e5;const mk=L.marker([s.lat,s.lon],{icon:L.divIcon({html:'<div class="whalepin"></div>',className:'',iconSize:[18,18],iconAnchor:[9,9]}),opacity:age>24?.45:1});
+  mk.bindPopup(`<b>Whale sighting</b><br>${esc(new Date(s.t).toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit',timeZone:'Pacific/Honolulu'}))} HST${s.note?'<br>'+esc(s.note):''}`);sightLayer.addLayer(mk)}
+ const recent=sightings.slice().sort((a,b)=>b.t-a.t).slice(0,30);
+ $('#sightlist').innerHTML=recent.length?recent.map(s=>`<li><span>${esc(new Date(s.t).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Pacific/Honolulu'}))} · near ${esc(nearest(s).name)}${s.note?' · '+esc(s.note):''}</span><button class="x" data-t="${s.t}" aria-label="Delete sighting">Delete</button></li>`).join(''):'<li class="muted">No sightings logged yet.</li>';}
+const nearest=s=>SPOTS.reduce((a,b)=>dist(s.lat,s.lon,b.lat,b.lon)<dist(s.lat,s.lon,a.lat,a.lon)?b:a);
+
+// boot
+$('#tripline').textContent=tripLine();
+if(window.L){map=L.map('map',{scrollWheelZoom:false}).setView([22.06,-159.52],10);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
+ sightLayer=L.layerGroup().addTo(map);
+ map.on('click',e=>{if(!logMode)return;const note=$('#loghint').dataset.note||'';sightings.push({t:Date.now(),lat:+e.latlng.lat.toFixed(4),lon:+e.latlng.lng.toFixed(4),note});saveS();drawSightings();setLog(false);render();});
+}else $('#map').textContent='Map library could not load. Lists and tables below still work.';
+function setLog(on){logMode=on;const b=$('#logmode');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);$('#loghint').textContent=on?'Tap the map where you saw the whale.':'';}
+$('#logmode').addEventListener('click',()=>setLog(!logMode));
+$('#sightlist').addEventListener('click',e=>{const t=e.target.closest('.x');if(!t)return;sightings=sightings.filter(s=>String(s.t)!==t.dataset.t);saveS();drawSightings();render()});
+$('#slider').addEventListener('input',e=>{offset=+e.target.value;render()});
+$('#refresh').addEventListener('click',()=>load().catch(err=>{$('#updated').textContent='Error: '+err.message}));
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)});render()}));
+$('#rank').addEventListener('click',e=>{const li=e.target.closest('li[data-id]');if(!li||!map)return;const m=markers[li.dataset.id];map.setView(m.getLatLng(),13);m.openPopup()});
+if(map)drawSightings();
+load().catch(err=>{$('#updated').textContent='Error: '+err.message});
+setInterval(()=>{if(document.visibilityState==='visible')load().catch(()=>{})},30*60e3);
+}
+</script>
+</body>
+</html>
