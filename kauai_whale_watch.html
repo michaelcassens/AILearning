@@ -142,7 +142,7 @@ a{color:var(--sea)}
   <p class="small" style="margin:.6em 0 0">More live sources: <a href="https://pacificwhale.org/what-we-do/research/learn-about-marine-life/whale-dolphin-tracker-live-sightins-map/">Pacific Whale Foundation 7-day sightings map</a> · <a href="https://oceansafety.hawaii.gov/list-of-lifeguarded-beaches/">Hawaiʻi Ocean Safety (official beach hazards)</a> · <a href="https://www.weather.gov/hfo/watchwarn">NWS Honolulu warnings</a> · <a href="https://www.weather.gov/marine/hfomz">NWS Kauaʻi marine forecasts</a></p>
  </section>
 </div>
-<p class="small muted" style="margin-top:14px">Data: National Weather Service alerts (api.weather.gov), Open-Meteo marine and weather forecasts. Map tiles © OpenStreetMap contributors, © CARTO.</p>
+<p class="small muted" style="margin-top:14px">Data: National Weather Service alerts (api.weather.gov), Open-Meteo marine and weather forecasts. Map tiles © OpenStreetMap contributors.</p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -342,7 +342,7 @@ const nearest=s=>SPOTS.reduce((a,b)=>dist(s.lat,s.lon,b.lat,b.lon)<dist(s.lat,s.
 // boot
 $('#tripline').textContent=tripLine();
 if(window.L){map=L.map('map',{scrollWheelZoom:false}).setView([22.06,-159.52],10);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors © CARTO'}).addTo(map);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(map);
  sightLayer=L.layerGroup().addTo(map);
  map.on('click',e=>{if(!logMode)return;const note=$('#loghint').dataset.note||'';sightings.push({t:Date.now(),lat:+e.latlng.lat.toFixed(4),lon:+e.latlng.lng.toFixed(4),note});saveS();drawSightings();setLog(false);render();});
 }else $('#map').textContent='Map library could not load. Lists and tables below still work.';
