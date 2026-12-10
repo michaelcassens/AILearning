@@ -214,13 +214,15 @@ const MASCOTS = [
 MASCOTS.forEach(m => { m.sp = sprite(g => KINDS[m.kind](g, m)); m.flash = tinted(m.sp, 'rgba(255,255,255,.7)'); });
 
 function drawMonty(g) {
-  poly(g, [11, 19, 1, 31, 11, 29], '#c9ced6'); poly(g, [21, 19, 31, 31, 21, 29], '#c9ced6');
-  poly(g, [11, 17, 21, 17, 23.5, 31, 8.5, 31], '#7a0019');
-  g.fillStyle = '#c9ced6'; g.fillRect(14.6, 20, 2.8, 11);
-  circ(g, 9.5, 7, 3.6, '#6b4423'); circ(g, 22.5, 7, 3.6, '#6b4423'); circ(g, 9.5, 7, 1.7, '#d9a066'); circ(g, 22.5, 7, 1.7, '#d9a066');
-  circ(g, 16, 12, 8.6, '#6b4423', '#000a');
+  circ(g, 11, 29, 3.4, '#5a371a', '#000a'); circ(g, 21, 29, 3.4, '#5a371a', '#000a');            // feet
+  ell(g, 5.5, 21, 3.3, 5, '#c9ced6', '#000a'); ell(g, 26.5, 21, 3.3, 5, '#c9ced6', '#000a');       // silver arm pods
+  ell(g, 16, 22.5, 9, 8.5, '#7a0019', '#000a');                                                    // round maroon body
+  ell(g, 16, 23.5, 5, 5.5, '#9b1230');
+  g.fillStyle = '#c9ced6'; g.font = '800 8px system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('M', 16, 26.5);
+  circ(g, 8.5, 6.5, 3.6, '#6b4423', '#000a'); circ(g, 23.5, 6.5, 3.6, '#6b4423', '#000a'); circ(g, 8.5, 6.5, 1.7, '#d9a066'); circ(g, 23.5, 6.5, 1.7, '#d9a066');
+  circ(g, 16, 12, 9, '#6b4423', '#000a');
   ell(g, 16, 15, 4.6, 3.4, '#d9a066'); circ(g, 16, 13.6, 1.5, '#111');
-  for (const s of [-1, 1]) { circ(g, 16 + s * 3.8, 9.6, 1.5, '#111'); circ(g, 16 + s * 3.8 + .4, 9.1, .5, '#fff'); }
+  for (const s of [-1, 1]) { circ(g, 16 + s * 4, 9.6, 1.5, '#111'); circ(g, 16 + s * 4 + .4, 9.1, .5, '#fff'); }
 }
 const MONTY = sprite(drawMonty), MONTY_CAP = tinted(MONTY, 'rgba(255,40,40,.5)');
 
