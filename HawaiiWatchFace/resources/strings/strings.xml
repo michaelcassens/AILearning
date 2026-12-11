@@ -1,0 +1,9 @@
+<resources>
+    <string id="AppName">Aloha</string>
+    <string id="SceneTitle">Scene</string>
+    <string id="SceneGiant">Sleeping Giant (Kauai)</string>
+    <string id="SceneHead">Diamond Head (Honolulu)</string>
+    <string id="PaletteTitle">Color palette</string>
+    <string id="PaletteKona">Kona Dusk</string>
+    <string id="PaletteTrade">Trade Wind</string>
+</resources>

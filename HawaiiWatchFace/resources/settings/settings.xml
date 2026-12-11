@@ -1,0 +1,16 @@
+<resources>
+    <settings>
+        <setting propertyKey="@Properties.Scene" title="@Strings.SceneTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.SceneGiant</listEntry>
+                <listEntry value="1">@Strings.SceneHead</listEntry>
+            </settingConfig>
+        </setting>
+        <setting propertyKey="@Properties.Palette" title="@Strings.PaletteTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.PaletteKona</listEntry>
+                <listEntry value="1">@Strings.PaletteTrade</listEntry>
+            </settingConfig>
+        </setting>
+    </settings>
+</resources>
