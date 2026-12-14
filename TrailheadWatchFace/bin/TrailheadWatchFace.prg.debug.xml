@@ -1,0 +1,667 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<debugInfo>
+    <manifest filename="C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\manifest.xml"/>
+    <pcToLineNum>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="2" lineNum="19" parent="globals" pc="268435460" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="4" lineNum="28" parent="globals/TrailheadView" pc="268435496" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="4" lineNum="33" parent="globals/TrailheadView" pc="268435507" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="4" lineNum="34" parent="globals/TrailheadView" pc="268435516" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="4" lineNum="35" parent="globals/TrailheadView" pc="268435525" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="4" lineNum="36" parent="globals/TrailheadView" pc="268435534" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadApp.mc" id="5" lineNum="5" parent="globals/TrailheadApp" pc="268435544" symbol="&lt;init&gt;"/>
+        <entry filename="c:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\bin\\gen\\006-B4631-00\\source\\Rez.mcgen" id="6" lineNum="7" parent="globals/Rez" pc="268435556" symbol="&lt;init&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="7" lineNum="122" parent="globals/TrailheadView" pc="268435576" symbol="&lt;globals/TrailheadView/&lt;&gt;pt&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="7" lineNum="123" parent="globals/TrailheadView" pc="268435578" symbol="&lt;globals/TrailheadView/&lt;&gt;pt&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="8" lineNum="264" parent="globals/TrailheadView" pc="268435609" symbol="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="8" lineNum="265" parent="globals/TrailheadView" pc="268435612" symbol="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="8" lineNum="266" parent="globals/TrailheadView" pc="268435625" symbol="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="8" lineNum="269" parent="globals/TrailheadView" pc="268435629" symbol="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="8" lineNum="270" parent="globals/TrailheadView" pc="268435655" symbol="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="8" lineNum="271" parent="globals/TrailheadView" pc="268435724" symbol="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="8" lineNum="274" parent="globals/TrailheadView" pc="268435765" symbol="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="8" lineNum="275" parent="globals/TrailheadView" pc="268435783" symbol="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="8" lineNum="276" parent="globals/TrailheadView" pc="268435801" symbol="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="8" lineNum="277" parent="globals/TrailheadView" pc="268435813" symbol="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="8" lineNum="278" parent="globals/TrailheadView" pc="268435829" symbol="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="8" lineNum="279" parent="globals/TrailheadView" pc="268435871" symbol="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="9" lineNum="118" parent="globals/TrailheadView" pc="268435920" symbol="&lt;globals/TrailheadView/&lt;&gt;px&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="9" lineNum="119" parent="globals/TrailheadView" pc="268435922" symbol="&lt;globals/TrailheadView/&lt;&gt;px&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="10" lineNum="228" parent="globals/TrailheadView" pc="268435937" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="10" lineNum="229" parent="globals/TrailheadView" pc="268435940" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="10" lineNum="230" parent="globals/TrailheadView" pc="268435947" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="10" lineNum="231" parent="globals/TrailheadView" pc="268435954" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="10" lineNum="232" parent="globals/TrailheadView" pc="268435979" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="10" lineNum="233" parent="globals/TrailheadView" pc="268435986" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="10" lineNum="234" parent="globals/TrailheadView" pc="268435993" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="10" lineNum="235" parent="globals/TrailheadView" pc="268435996" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="10" lineNum="236" parent="globals/TrailheadView" pc="268436004" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="10" lineNum="237" parent="globals/TrailheadView" pc="268436011" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="10" lineNum="237" parent="globals/TrailheadView" pc="268436019" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="10" lineNum="238" parent="globals/TrailheadView" pc="268436026" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="10" lineNum="239" parent="globals/TrailheadView" pc="268436112" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="11" lineNum="359" parent="globals/TrailheadView" pc="268436126" symbol="&lt;globals/TrailheadView/&lt;&gt;withCommas&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="11" lineNum="360" parent="globals/TrailheadView" pc="268436129" symbol="&lt;globals/TrailheadView/&lt;&gt;withCommas&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="11" lineNum="361" parent="globals/TrailheadView" pc="268436151" symbol="&lt;globals/TrailheadView/&lt;&gt;withCommas&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="11" lineNum="362" parent="globals/TrailheadView" pc="268436158" symbol="&lt;globals/TrailheadView/&lt;&gt;withCommas&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="11" lineNum="363" parent="globals/TrailheadView" pc="268436161" symbol="&lt;globals/TrailheadView/&lt;&gt;withCommas&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="11" lineNum="364" parent="globals/TrailheadView" pc="268436180" symbol="&lt;globals/TrailheadView/&lt;&gt;withCommas&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="11" lineNum="365" parent="globals/TrailheadView" pc="268436201" symbol="&lt;globals/TrailheadView/&lt;&gt;withCommas&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="11" lineNum="366" parent="globals/TrailheadView" pc="268436208" symbol="&lt;globals/TrailheadView/&lt;&gt;withCommas&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="11" lineNum="366" parent="globals/TrailheadView" pc="268436225" symbol="&lt;globals/TrailheadView/&lt;&gt;withCommas&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="11" lineNum="368" parent="globals/TrailheadView" pc="268436248" symbol="&lt;globals/TrailheadView/&lt;&gt;withCommas&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="12" lineNum="164" parent="globals/TrailheadView" pc="268436269" symbol="&lt;globals/TrailheadView/&lt;&gt;lerpColor&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="12" lineNum="165" parent="globals/TrailheadView" pc="268436272" symbol="&lt;globals/TrailheadView/&lt;&gt;lerpColor&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="12" lineNum="165" parent="globals/TrailheadView" pc="268436283" symbol="&lt;globals/TrailheadView/&lt;&gt;lerpColor&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="12" lineNum="165" parent="globals/TrailheadView" pc="268436294" symbol="&lt;globals/TrailheadView/&lt;&gt;lerpColor&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="12" lineNum="166" parent="globals/TrailheadView" pc="268436302" symbol="&lt;globals/TrailheadView/&lt;&gt;lerpColor&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="12" lineNum="166" parent="globals/TrailheadView" pc="268436313" symbol="&lt;globals/TrailheadView/&lt;&gt;lerpColor&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="12" lineNum="166" parent="globals/TrailheadView" pc="268436324" symbol="&lt;globals/TrailheadView/&lt;&gt;lerpColor&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="12" lineNum="167" parent="globals/TrailheadView" pc="268436332" symbol="&lt;globals/TrailheadView/&lt;&gt;lerpColor&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="12" lineNum="168" parent="globals/TrailheadView" pc="268436351" symbol="&lt;globals/TrailheadView/&lt;&gt;lerpColor&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="12" lineNum="169" parent="globals/TrailheadView" pc="268436370" symbol="&lt;globals/TrailheadView/&lt;&gt;lerpColor&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="12" lineNum="170" parent="globals/TrailheadView" pc="268436389" symbol="&lt;globals/TrailheadView/&lt;&gt;lerpColor&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="13" lineNum="151" parent="globals/TrailheadView" pc="268436404" symbol="&lt;globals/TrailheadView/&lt;&gt;ridge&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="13" lineNum="152" parent="globals/TrailheadView" pc="268436407" symbol="&lt;globals/TrailheadView/&lt;&gt;ridge&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="13" lineNum="153" parent="globals/TrailheadView" pc="268436411" symbol="&lt;globals/TrailheadView/&lt;&gt;ridge&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="13" lineNum="154" parent="globals/TrailheadView" pc="268436423" symbol="&lt;globals/TrailheadView/&lt;&gt;ridge&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="13" lineNum="157" parent="globals/TrailheadView" pc="268436538" symbol="&lt;globals/TrailheadView/&lt;&gt;ridge&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="13" lineNum="159" parent="globals/TrailheadView" pc="268436576" symbol="&lt;globals/TrailheadView/&lt;&gt;ridge&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="13" lineNum="160" parent="globals/TrailheadView" pc="268436600" symbol="&lt;globals/TrailheadView/&lt;&gt;ridge&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="13" lineNum="161" parent="globals/TrailheadView" pc="268436622" symbol="&lt;globals/TrailheadView/&lt;&gt;ridge&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="371" parent="globals/TrailheadView" pc="268436625" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="372" parent="globals/TrailheadView" pc="268436628" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="373" parent="globals/TrailheadView" pc="268436631" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="374" parent="globals/TrailheadView" pc="268436643" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="375" parent="globals/TrailheadView" pc="268436660" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="376" parent="globals/TrailheadView" pc="268436672" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="377" parent="globals/TrailheadView" pc="268436702" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="378" parent="globals/TrailheadView" pc="268436736" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="379" parent="globals/TrailheadView" pc="268436742" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="380" parent="globals/TrailheadView" pc="268436752" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="381" parent="globals/TrailheadView" pc="268436769" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="385" parent="globals/TrailheadView" pc="268436787" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="385" parent="globals/TrailheadView" pc="268436793" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="14" lineNum="386" parent="globals/TrailheadView" pc="268436798" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="15" lineNum="85" parent="globals/TrailheadView" pc="268436825" symbol="onExitSleep"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="15" lineNum="86" parent="globals/TrailheadView" pc="268436827" symbol="onExitSleep"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="15" lineNum="87" parent="globals/TrailheadView" pc="268436835" symbol="onExitSleep"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="285" parent="globals/TrailheadView" pc="268436847" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="286" parent="globals/TrailheadView" pc="268436850" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="287" parent="globals/TrailheadView" pc="268436854" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="288" parent="globals/TrailheadView" pc="268436858" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="289" parent="globals/TrailheadView" pc="268436863" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="290" parent="globals/TrailheadView" pc="268436868" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="291" parent="globals/TrailheadView" pc="268436873" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="292" parent="globals/TrailheadView" pc="268436880" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="293" parent="globals/TrailheadView" pc="268436887" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="294" parent="globals/TrailheadView" pc="268436894" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="295" parent="globals/TrailheadView" pc="268436901" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="296" parent="globals/TrailheadView" pc="268436908" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="299" parent="globals/TrailheadView" pc="268436915" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="300" parent="globals/TrailheadView" pc="268436932" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="301" parent="globals/TrailheadView" pc="268436992" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="302" parent="globals/TrailheadView" pc="268437027" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="303" parent="globals/TrailheadView" pc="268437087" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="304" parent="globals/TrailheadView" pc="268437122" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="305" parent="globals/TrailheadView" pc="268437133" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="306" parent="globals/TrailheadView" pc="268437146" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="310" parent="globals/TrailheadView" pc="268437215" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="311" parent="globals/TrailheadView" pc="268437238" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="312" parent="globals/TrailheadView" pc="268437255" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="313" parent="globals/TrailheadView" pc="268437267" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="314" parent="globals/TrailheadView" pc="268437330" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="315" parent="globals/TrailheadView" pc="268437392" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="316" parent="globals/TrailheadView" pc="268437404" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="317" parent="globals/TrailheadView" pc="268437481" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="320" parent="globals/TrailheadView" pc="268437535" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="321" parent="globals/TrailheadView" pc="268437552" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="322" parent="globals/TrailheadView" pc="268437569" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="323" parent="globals/TrailheadView" pc="268437640" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="324" parent="globals/TrailheadView" pc="268437711" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="325" parent="globals/TrailheadView" pc="268437782" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="326" parent="globals/TrailheadView" pc="268437853" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="329" parent="globals/TrailheadView" pc="268437917" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="330" parent="globals/TrailheadView" pc="268437925" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="331" parent="globals/TrailheadView" pc="268437942" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="332" parent="globals/TrailheadView" pc="268437954" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="333" parent="globals/TrailheadView" pc="268437961" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="334" parent="globals/TrailheadView" pc="268438026" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="335" parent="globals/TrailheadView" pc="268438097" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="336" parent="globals/TrailheadView" pc="268438168" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="337" parent="globals/TrailheadView" pc="268438239" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="338" parent="globals/TrailheadView" pc="268438307" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="339" parent="globals/TrailheadView" pc="268438319" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="342" parent="globals/TrailheadView" pc="268438383" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="343" parent="globals/TrailheadView" pc="268438391" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="344" parent="globals/TrailheadView" pc="268438408" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="345" parent="globals/TrailheadView" pc="268438420" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="346" parent="globals/TrailheadView" pc="268438495" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="347" parent="globals/TrailheadView" pc="268438507" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="16" lineNum="348" parent="globals/TrailheadView" pc="268438562" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="17" lineNum="402" parent="globals/TrailheadView" pc="268438632" symbol="&lt;globals/TrailheadView/&lt;&gt;drawSleep&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="17" lineNum="403" parent="globals/TrailheadView" pc="268438634" symbol="&lt;globals/TrailheadView/&lt;&gt;drawSleep&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="17" lineNum="404" parent="globals/TrailheadView" pc="268438646" symbol="&lt;globals/TrailheadView/&lt;&gt;drawSleep&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="17" lineNum="405" parent="globals/TrailheadView" pc="268438654" symbol="&lt;globals/TrailheadView/&lt;&gt;drawSleep&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="17" lineNum="406" parent="globals/TrailheadView" pc="268438671" symbol="&lt;globals/TrailheadView/&lt;&gt;drawSleep&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="48" parent="globals/TrailheadView" pc="268438713" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="49" parent="globals/TrailheadView" pc="268438716" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="51" parent="globals/TrailheadView" pc="268438736" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="52" parent="globals/TrailheadView" pc="268438751" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="53" parent="globals/TrailheadView" pc="268438758" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="54" parent="globals/TrailheadView" pc="268438802" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="55" parent="globals/TrailheadView" pc="268438845" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="56" parent="globals/TrailheadView" pc="268438888" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="57" parent="globals/TrailheadView" pc="268438931" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="58" parent="globals/TrailheadView" pc="268438974" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="58" parent="globals/TrailheadView" pc="268438980" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="59" parent="globals/TrailheadView" pc="268438992" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="59" parent="globals/TrailheadView" pc="268438998" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="60" parent="globals/TrailheadView" pc="268439010" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="60" parent="globals/TrailheadView" pc="268439016" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="61" parent="globals/TrailheadView" pc="268439028" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="61" parent="globals/TrailheadView" pc="268439034" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="62" parent="globals/TrailheadView" pc="268439046" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="62" parent="globals/TrailheadView" pc="268439052" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="65" parent="globals/TrailheadView" pc="268439067" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="66" parent="globals/TrailheadView" pc="268439097" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="67" parent="globals/TrailheadView" pc="268439127" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="70" parent="globals/TrailheadView" pc="268439157" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="71" parent="globals/TrailheadView" pc="268439166" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="72" parent="globals/TrailheadView" pc="268439173" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="73" parent="globals/TrailheadView" pc="268439189" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="74" parent="globals/TrailheadView" pc="268439235" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="75" parent="globals/TrailheadView" pc="268439245" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="18" lineNum="76" parent="globals/TrailheadView" pc="268439252" symbol="onLayout"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="187" parent="globals/TrailheadView" pc="268439356" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="189" parent="globals/TrailheadView" pc="268439359" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="190" parent="globals/TrailheadView" pc="268439370" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="191" parent="globals/TrailheadView" pc="268439380" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="192" parent="globals/TrailheadView" pc="268439411" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="195" parent="globals/TrailheadView" pc="268439470" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="196" parent="globals/TrailheadView" pc="268439487" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="197" parent="globals/TrailheadView" pc="268439502" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="198" parent="globals/TrailheadView" pc="268439519" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="201" parent="globals/TrailheadView" pc="268439534" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="202" parent="globals/TrailheadView" pc="268439551" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="203" parent="globals/TrailheadView" pc="268439574" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="204" parent="globals/TrailheadView" pc="268439591" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="205" parent="globals/TrailheadView" pc="268439614" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="206" parent="globals/TrailheadView" pc="268439631" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="209" parent="globals/TrailheadView" pc="268439654" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="210" parent="globals/TrailheadView" pc="268439661" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="211" parent="globals/TrailheadView" pc="268439678" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="212" parent="globals/TrailheadView" pc="268439690" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="213" parent="globals/TrailheadView" pc="268439709" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="215" parent="globals/TrailheadView" pc="268439791" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="216" parent="globals/TrailheadView" pc="268439803" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="217" parent="globals/TrailheadView" pc="268439820" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="220" parent="globals/TrailheadView" pc="268439843" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="221" parent="globals/TrailheadView" pc="268439860" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="222" parent="globals/TrailheadView" pc="268439875" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="223" parent="globals/TrailheadView" pc="268439895" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="19" lineNum="225" parent="globals/TrailheadView" pc="268439923" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="20" lineNum="135" parent="globals/TrailheadView" pc="268439972" symbol="&lt;globals/TrailheadView/&lt;&gt;mx&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="20" lineNum="136" parent="globals/TrailheadView" pc="268439974" symbol="&lt;globals/TrailheadView/&lt;&gt;mx&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="21" lineNum="143" parent="globals/TrailheadView" pc="268439982" symbol="&lt;globals/TrailheadView/&lt;&gt;peak&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="21" lineNum="144" parent="globals/TrailheadView" pc="268439985" symbol="&lt;globals/TrailheadView/&lt;&gt;peak&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="21" lineNum="145" parent="globals/TrailheadView" pc="268439989" symbol="&lt;globals/TrailheadView/&lt;&gt;peak&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="21" lineNum="146" parent="globals/TrailheadView" pc="268440005" symbol="&lt;globals/TrailheadView/&lt;&gt;peak&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="21" lineNum="148" parent="globals/TrailheadView" pc="268440062" symbol="&lt;globals/TrailheadView/&lt;&gt;peak&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="22" lineNum="139" parent="globals/TrailheadView" pc="268440065" symbol="&lt;globals/TrailheadView/&lt;&gt;my&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="22" lineNum="140" parent="globals/TrailheadView" pc="268440067" symbol="&lt;globals/TrailheadView/&lt;&gt;my&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="23" lineNum="174" parent="globals/TrailheadView" pc="268440075" symbol="&lt;globals/TrailheadView/&lt;&gt;drawOutlined&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="23" lineNum="175" parent="globals/TrailheadView" pc="268440078" symbol="&lt;globals/TrailheadView/&lt;&gt;drawOutlined&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="23" lineNum="176" parent="globals/TrailheadView" pc="268440090" symbol="&lt;globals/TrailheadView/&lt;&gt;drawOutlined&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="23" lineNum="177" parent="globals/TrailheadView" pc="268440104" symbol="&lt;globals/TrailheadView/&lt;&gt;drawOutlined&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="23" lineNum="178" parent="globals/TrailheadView" pc="268440130" symbol="&lt;globals/TrailheadView/&lt;&gt;drawOutlined&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="23" lineNum="179" parent="globals/TrailheadView" pc="268440156" symbol="&lt;globals/TrailheadView/&lt;&gt;drawOutlined&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="23" lineNum="180" parent="globals/TrailheadView" pc="268440182" symbol="&lt;globals/TrailheadView/&lt;&gt;drawOutlined&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="23" lineNum="181" parent="globals/TrailheadView" pc="268440208" symbol="&lt;globals/TrailheadView/&lt;&gt;drawOutlined&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="23" lineNum="182" parent="globals/TrailheadView" pc="268440222" symbol="&lt;globals/TrailheadView/&lt;&gt;drawOutlined&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="24" lineNum="351" parent="globals/TrailheadView" pc="268440243" symbol="&lt;globals/TrailheadView/&lt;&gt;valueWithUnit&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="24" lineNum="352" parent="globals/TrailheadView" pc="268440246" symbol="&lt;globals/TrailheadView/&lt;&gt;valueWithUnit&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="24" lineNum="353" parent="globals/TrailheadView" pc="268440280" symbol="&lt;globals/TrailheadView/&lt;&gt;valueWithUnit&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="24" lineNum="354" parent="globals/TrailheadView" pc="268440292" symbol="&lt;globals/TrailheadView/&lt;&gt;valueWithUnit&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="24" lineNum="355" parent="globals/TrailheadView" pc="268440310" symbol="&lt;globals/TrailheadView/&lt;&gt;valueWithUnit&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="25" lineNum="80" parent="globals/TrailheadView" pc="268440373" symbol="onEnterSleep"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="25" lineNum="81" parent="globals/TrailheadView" pc="268440375" symbol="onEnterSleep"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="25" lineNum="82" parent="globals/TrailheadView" pc="268440383" symbol="onEnterSleep"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="26" lineNum="126" parent="globals/TrailheadView" pc="268440395" symbol="&lt;globals/TrailheadView/&lt;&gt;poly&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="26" lineNum="127" parent="globals/TrailheadView" pc="268440398" symbol="&lt;globals/TrailheadView/&lt;&gt;poly&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="26" lineNum="128" parent="globals/TrailheadView" pc="268440402" symbol="&lt;globals/TrailheadView/&lt;&gt;poly&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="26" lineNum="129" parent="globals/TrailheadView" pc="268440418" symbol="&lt;globals/TrailheadView/&lt;&gt;poly&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="26" lineNum="131" parent="globals/TrailheadView" pc="268440459" symbol="&lt;globals/TrailheadView/&lt;&gt;poly&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="27" lineNum="389" parent="globals/TrailheadView" pc="268440462" symbol="&lt;globals/TrailheadView/&lt;&gt;temperatureF&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="27" lineNum="390" parent="globals/TrailheadView" pc="268440465" symbol="&lt;globals/TrailheadView/&lt;&gt;temperatureF&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="27" lineNum="391" parent="globals/TrailheadView" pc="268440480" symbol="&lt;globals/TrailheadView/&lt;&gt;temperatureF&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="27" lineNum="392" parent="globals/TrailheadView" pc="268440492" symbol="&lt;globals/TrailheadView/&lt;&gt;temperatureF&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="27" lineNum="393" parent="globals/TrailheadView" pc="268440509" symbol="&lt;globals/TrailheadView/&lt;&gt;temperatureF&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="27" lineNum="396" parent="globals/TrailheadView" pc="268440559" symbol="&lt;globals/TrailheadView/&lt;&gt;temperatureF&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="245" parent="globals/TrailheadView" pc="268440561" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="246" parent="globals/TrailheadView" pc="268440564" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="247" parent="globals/TrailheadView" pc="268440577" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="248" parent="globals/TrailheadView" pc="268440588" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="249" parent="globals/TrailheadView" pc="268440607" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="250" parent="globals/TrailheadView" pc="268440616" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="251" parent="globals/TrailheadView" pc="268440632" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="252" parent="globals/TrailheadView" pc="268440637" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="253" parent="globals/TrailheadView" pc="268440672" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="254" parent="globals/TrailheadView" pc="268440688" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="255" parent="globals/TrailheadView" pc="268440704" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="256" parent="globals/TrailheadView" pc="268440718" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="257" parent="globals/TrailheadView" pc="268440740" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="28" lineNum="259" parent="globals/TrailheadView" pc="268440824" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="29" lineNum="44" parent="globals/TrailheadView" pc="268440837" symbol="initialize"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="29" lineNum="45" parent="globals/TrailheadView" pc="268440839" symbol="initialize"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="90" parent="globals/TrailheadView" pc="268440852" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="91" parent="globals/TrailheadView" pc="268440855" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="92" parent="globals/TrailheadView" pc="268440874" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="93" parent="globals/TrailheadView" pc="268440920" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="95" parent="globals/TrailheadView" pc="268440926" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="97" parent="globals/TrailheadView" pc="268440936" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="98" parent="globals/TrailheadView" pc="268440948" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="99" parent="globals/TrailheadView" pc="268440959" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="99" parent="globals/TrailheadView" pc="268440966" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="100" parent="globals/TrailheadView" pc="268440973" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="101" parent="globals/TrailheadView" pc="268441035" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="103" parent="globals/TrailheadView" pc="268441062" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="104" parent="globals/TrailheadView" pc="268441070" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="105" parent="globals/TrailheadView" pc="268441087" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="108" parent="globals/TrailheadView" pc="268441091" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="109" parent="globals/TrailheadView" pc="268441109" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="110" parent="globals/TrailheadView" pc="268441117" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="111" parent="globals/TrailheadView" pc="268441130" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="112" parent="globals/TrailheadView" pc="268441143" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadView.mc" id="30" lineNum="113" parent="globals/TrailheadView" pc="268441160" symbol="onUpdate"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadApp.mc" id="31" lineNum="16" parent="globals/TrailheadApp" pc="268441174" symbol="onSettingsChanged"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadApp.mc" id="31" lineNum="17" parent="globals/TrailheadApp" pc="268441176" symbol="onSettingsChanged"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadApp.mc" id="32" lineNum="11" parent="globals/TrailheadApp" pc="268441188" symbol="getInitialView"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadApp.mc" id="32" lineNum="12" parent="globals/TrailheadApp" pc="268441190" symbol="getInitialView"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadApp.mc" id="33" lineNum="7" parent="globals/TrailheadApp" pc="268441216" symbol="initialize"/>
+        <entry filename="C:\\Users\\micha\\Documents\\GitHub\\AILearning\\TrailheadWatchFace\\source\\TrailheadApp.mc" id="33" lineNum="8" parent="globals/TrailheadApp" pc="268441218" symbol="initialize"/>
+    </pcToLineNum>
+    <symbolTable>
+        <entry id="25" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;"/>
+        <entry id="8388639" module="true" symbol="Graphics"/>
+        <entry id="37" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;withCommas&gt;"/>
+        <entry id="8388632" method="true" symbol="&lt;init&gt;"/>
+        <entry field="true" id="18" symbol="&lt;globals/TrailheadView/&lt;&gt;_trees&gt;"/>
+        <entry id="31" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;poly&gt;"/>
+        <entry id="8389683" method="true" symbol="onSettingsChanged"/>
+        <entry field="true" id="14" symbol="&lt;globals/TrailheadView/&lt;&gt;_mid&gt;"/>
+        <entry id="21" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;"/>
+        <entry id="33" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;px&gt;"/>
+        <entry id="32" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;pt&gt;"/>
+        <entry id="6" object="true" symbol="TrailheadApp"/>
+        <entry id="8392220" method="true" symbol="getVectorFont"/>
+        <entry field="true" id="8" symbol="&lt;globals/TrailheadView/&lt;&gt;_fAmpm&gt;"/>
+        <entry id="8388924" module="true" symbol="Gregorian"/>
+        <entry field="true" id="8388611" module="true" symbol="Toybox"/>
+        <entry field="true" id="13" symbol="&lt;globals/TrailheadView/&lt;&gt;_far&gt;"/>
+        <entry field="true" id="8388782" method="true" symbol="size"/>
+        <entry field="true" id="40" symbol="PaletteMaroon"/>
+        <entry field="true" id="39" symbol="AppName"/>
+        <entry id="8388633" module="true" symbol="ActivityMonitor"/>
+        <entry id="4" module="true" symbol="globals/Rez/Strings"/>
+        <entry id="8388631" module="true" symbol="Activity"/>
+        <entry id="8388648" module="true" symbol="WatchUi"/>
+        <entry id="7" object="true" symbol="TrailheadView"/>
+        <entry id="2" module="true" symbol="globals/Rez"/>
+        <entry id="8389124" method="true" symbol="onUpdate"/>
+        <entry field="true" id="17" symbol="&lt;globals/TrailheadView/&lt;&gt;_sleeping&gt;"/>
+        <entry id="23" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;"/>
+        <entry id="8391489" module="true" symbol="Weather"/>
+        <entry id="30" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;peak&gt;"/>
+        <entry id="8388771" module="true" object="true" symbol="Drawables"/>
+        <entry id="8389122" method="true" symbol="onLayout"/>
+        <entry id="35" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;temperatureF&gt;"/>
+        <entry id="8389376" method="true" symbol="onEnterSleep"/>
+        <entry id="8389802" method="true" symbol="getElevationHistory"/>
+        <entry id="27" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;lerpColor&gt;"/>
+        <entry field="true" id="15" symbol="&lt;globals/TrailheadView/&lt;&gt;_near&gt;"/>
+        <entry id="3" module="true" symbol="globals/Rez/Drawables"/>
+        <entry id="8389809" symbol="order"/>
+        <entry field="true" id="41" symbol="PaletteMaroonBlack"/>
+        <entry id="29" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;my&gt;"/>
+        <entry id="28" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;mx&gt;"/>
+        <entry field="true" id="42" symbol="PaletteStone"/>
+        <entry id="8389377" method="true" symbol="onExitSleep"/>
+        <entry id="8388644" module="true" symbol="System"/>
+        <entry id="34" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;ridge&gt;"/>
+        <entry id="8388645" module="true" symbol="Time"/>
+        <entry id="8388769" module="true" object="true" symbol="Rez"/>
+        <entry field="true" id="12" symbol="&lt;globals/TrailheadView/&lt;&gt;_fUnit&gt;"/>
+        <entry id="8392219" symbol="face"/>
+        <entry id="19" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;"/>
+        <entry id="8388640" module="true" symbol="Lang"/>
+        <entry field="true" id="11" symbol="&lt;globals/TrailheadView/&lt;&gt;_fTime&gt;"/>
+        <entry id="26" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;"/>
+        <entry id="24" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;drawSleep&gt;"/>
+        <entry field="true" id="38" symbol="LauncherIcon"/>
+        <entry id="8388610" symbol="statics"/>
+        <entry id="8389350" module="true" symbol="globals"/>
+        <entry id="8388770" module="true" object="true" symbol="Strings"/>
+        <entry id="8388702" method="true" symbol="initialize"/>
+        <entry field="true" id="10" symbol="&lt;globals/TrailheadView/&lt;&gt;_fDate&gt;"/>
+        <entry field="true" id="9" symbol="&lt;globals/TrailheadView/&lt;&gt;_fData&gt;"/>
+        <entry id="8389808" symbol="period"/>
+        <entry id="8388641" module="true" symbol="Math"/>
+        <entry field="true" id="16" symbol="&lt;globals/TrailheadView/&lt;&gt;_s&gt;"/>
+        <entry id="8389280" method="true" symbol="getInitialView"/>
+        <entry field="true" id="43" symbol="PaletteTitle"/>
+        <entry id="8389781" module="true" symbol="SensorHistory"/>
+        <entry id="20" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;"/>
+        <entry field="true" id="5" symbol="PALETTES"/>
+        <entry id="36" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;valueWithUnit&gt;"/>
+        <entry id="22" method="true" symbol="&lt;globals/TrailheadView/&lt;&gt;drawOutlined&gt;"/>
+        <entry id="8388635" module="true" symbol="Application"/>
+    </symbolTable>
+    <localVars>
+        <entry arg="true" endPc="268435608" name="x" stackId="1" startPc="268435576"/>
+        <entry arg="true" endPc="268435608" name="y" stackId="2" startPc="268435576"/>
+        <entry arg="true" endPc="268435919" name="dc" stackId="1" startPc="268435609"/>
+        <entry arg="true" endPc="268435919" name="p" stackId="2" startPc="268435609"/>
+        <entry arg="true" endPc="268435919" name="timeStr" stackId="3" startPc="268435609"/>
+        <entry arg="true" endPc="268435919" name="ampm" stackId="4" startPc="268435609"/>
+        <entry endPc="268435918" name="cx" stackId="5" startPc="268435612"/>
+        <entry endPc="268435918" name="J" stackId="6" startPc="268435612"/>
+        <entry endPc="268435918" name="info" stackId="7" startPc="268435612"/>
+        <entry endPc="268435918" name="dateStr" stackId="8" startPc="268435612"/>
+        <entry endPc="268435918" name="wT" stackId="9" startPc="268435612"/>
+        <entry endPc="268435918" name="wA" stackId="10" startPc="268435612"/>
+        <entry endPc="268435918" name="gap" stackId="11" startPc="268435612"/>
+        <entry endPc="268435918" name="x0" stackId="12" startPc="268435612"/>
+        <entry arg="true" endPc="268435936" name="v" stackId="1" startPc="268435920"/>
+        <entry arg="true" endPc="268436125" name="dc" stackId="1" startPc="268435937"/>
+        <entry arg="true" endPc="268436125" name="x1" stackId="2" startPc="268435937"/>
+        <entry arg="true" endPc="268436125" name="y1" stackId="3" startPc="268435937"/>
+        <entry arg="true" endPc="268436125" name="x2" stackId="4" startPc="268435937"/>
+        <entry arg="true" endPc="268436125" name="y2" stackId="5" startPc="268435937"/>
+        <entry endPc="268436124" name="dx" stackId="6" startPc="268435940"/>
+        <entry endPc="268436124" name="dy" stackId="7" startPc="268435940"/>
+        <entry endPc="268436124" name="len" stackId="8" startPc="268435940"/>
+        <entry endPc="268436124" name="dash" stackId="9" startPc="268435940"/>
+        <entry endPc="268436124" name="gap" stackId="10" startPc="268435940"/>
+        <entry endPc="268436124" name="d" stackId="11" startPc="268435940"/>
+        <entry endPc="268436121" name="e" stackId="12" startPc="268436004"/>
+        <entry arg="true" endPc="268436268" name="n" stackId="1" startPc="268436126"/>
+        <entry endPc="268436268" name="s" stackId="2" startPc="268436129"/>
+        <entry endPc="268436268" name="out" stackId="3" startPc="268436129"/>
+        <entry endPc="268436268" name="cnt" stackId="4" startPc="268436129"/>
+        <entry endPc="268436247" name="i" stackId="5" startPc="268436180"/>
+        <entry arg="true" endPc="268436403" name="a" stackId="1" startPc="268436269"/>
+        <entry arg="true" endPc="268436403" name="b" stackId="2" startPc="268436269"/>
+        <entry arg="true" endPc="268436403" name="t" stackId="3" startPc="268436269"/>
+        <entry endPc="268436403" name="ar" stackId="4" startPc="268436272"/>
+        <entry endPc="268436403" name="ag" stackId="5" startPc="268436272"/>
+        <entry endPc="268436403" name="ab" stackId="6" startPc="268436272"/>
+        <entry endPc="268436403" name="br" stackId="7" startPc="268436272"/>
+        <entry endPc="268436403" name="bg" stackId="8" startPc="268436272"/>
+        <entry endPc="268436403" name="bb" stackId="9" startPc="268436272"/>
+        <entry endPc="268436403" name="r" stackId="10" startPc="268436272"/>
+        <entry endPc="268436403" name="g" stackId="11" startPc="268436272"/>
+        <entry endPc="268436403" name="bl" stackId="12" startPc="268436272"/>
+        <entry arg="true" endPc="268436624" name="seed" stackId="1" startPc="268436404"/>
+        <entry arg="true" endPc="268436624" name="base" stackId="2" startPc="268436404"/>
+        <entry arg="true" endPc="268436624" name="amp" stackId="3" startPc="268436404"/>
+        <entry endPc="268436624" name="pts" stackId="4" startPc="268436407"/>
+        <entry endPc="268436575" name="x" stackId="5" startPc="268436423"/>
+        <entry endPc="268436565" name="n" stackId="6" startPc="268436423"/>
+        <entry endPc="268436824" name="meters" stackId="1" startPc="268436628"/>
+        <entry endPc="268436824" name="ai" stackId="2" startPc="268436628"/>
+        <entry endPc="268436783" name="it" stackId="3" startPc="268436702"/>
+        <entry endPc="268436780" name="sample" stackId="4" startPc="268436742"/>
+        <entry arg="true" endPc="268438631" name="dc" stackId="1" startPc="268436847"/>
+        <entry arg="true" endPc="268438631" name="p" stackId="2" startPc="268436847"/>
+        <entry endPc="268438630" name="J" stackId="3" startPc="268436850"/>
+        <entry endPc="268438630" name="x0" stackId="4" startPc="268436850"/>
+        <entry endPc="268438630" name="y0" stackId="5" startPc="268436850"/>
+        <entry endPc="268438630" name="pw" stackId="6" startPc="268436850"/>
+        <entry endPc="268438630" name="ph" stackId="7" startPc="268436850"/>
+        <entry endPc="268438630" name="ix" stackId="8" startPc="268436850"/>
+        <entry endPc="268438630" name="tx" stackId="9" startPc="268436850"/>
+        <entry endPc="268438630" name="r0" stackId="10" startPc="268436850"/>
+        <entry endPc="268438630" name="r1" stackId="11" startPc="268436850"/>
+        <entry endPc="268438630" name="r2" stackId="12" startPc="268436850"/>
+        <entry endPc="268438630" name="r3" stackId="13" startPc="268436850"/>
+        <entry endPc="268437214" name="d" stackId="14" startPc="268437133"/>
+        <entry endPc="268437204" name="dy" stackId="15" startPc="268437133"/>
+        <entry endPc="268438630" name="bat" stackId="16" startPc="268436850"/>
+        <entry endPc="268438630" name="steps" stackId="17" startPc="268436850"/>
+        <entry endPc="268438630" name="alt" stackId="18" startPc="268436850"/>
+        <entry endPc="268438630" name="ey" stackId="19" startPc="268436850"/>
+        <entry endPc="268438630" name="temp" stackId="20" startPc="268436850"/>
+        <entry arg="true" endPc="268438712" name="dc" stackId="1" startPc="268438632"/>
+        <entry arg="true" endPc="268438712" name="p" stackId="2" startPc="268438632"/>
+        <entry arg="true" endPc="268438712" name="clock" stackId="3" startPc="268438632"/>
+        <entry arg="true" endPc="268438712" name="timeStr" stackId="4" startPc="268438632"/>
+        <entry arg="true" endPc="268439355" name="dc" stackId="1" startPc="268438713"/>
+        <entry endPc="268439063" name="face" stackId="2" startPc="268438751"/>
+        <entry endPc="268439063" name="fTime" stackId="3" startPc="268438751"/>
+        <entry endPc="268439063" name="fAmpm" stackId="4" startPc="268438751"/>
+        <entry endPc="268439063" name="fData" stackId="5" startPc="268438751"/>
+        <entry endPc="268439063" name="fUnit" stackId="6" startPc="268438751"/>
+        <entry endPc="268439063" name="fDate" stackId="7" startPc="268438751"/>
+        <entry endPc="268439354" name="xs" stackId="8" startPc="268438716"/>
+        <entry endPc="268439354" name="i" stackId="9" startPc="268439189"/>
+        <entry endPc="268439344" name="h" stackId="10" startPc="268439189"/>
+        <entry endPc="268439344" name="w" stackId="11" startPc="268439189"/>
+        <entry endPc="268439344" name="x" stackId="12" startPc="268439189"/>
+        <entry arg="true" endPc="268439971" name="dc" stackId="1" startPc="268439356"/>
+        <entry arg="true" endPc="268439971" name="p" stackId="2" startPc="268439356"/>
+        <entry endPc="268439469" name="i" stackId="3" startPc="268439370"/>
+        <entry endPc="268439459" name="t" stackId="4" startPc="268439370"/>
+        <entry endPc="268439970" name="trail" stackId="5" startPc="268439359"/>
+        <entry endPc="268439790" name="i" stackId="6" startPc="268439709"/>
+        <entry endPc="268439922" name="i" stackId="7" startPc="268439895"/>
+        <entry arg="true" endPc="268439981" name="x" stackId="1" startPc="268439972"/>
+        <entry arg="true" endPc="268440064" name="flat" stackId="1" startPc="268439982"/>
+        <entry endPc="268440064" name="out" stackId="2" startPc="268439985"/>
+        <entry endPc="268440061" name="i" stackId="3" startPc="268440005"/>
+        <entry arg="true" endPc="268440074" name="y" stackId="1" startPc="268440065"/>
+        <entry arg="true" endPc="268440242" name="dc" stackId="1" startPc="268440075"/>
+        <entry arg="true" endPc="268440242" name="x" stackId="2" startPc="268440075"/>
+        <entry arg="true" endPc="268440242" name="y" stackId="3" startPc="268440075"/>
+        <entry arg="true" endPc="268440242" name="text" stackId="4" startPc="268440075"/>
+        <entry arg="true" endPc="268440242" name="font" stackId="5" startPc="268440075"/>
+        <entry arg="true" endPc="268440242" name="color" stackId="6" startPc="268440075"/>
+        <entry arg="true" endPc="268440242" name="edge" stackId="7" startPc="268440075"/>
+        <entry arg="true" endPc="268440242" name="just" stackId="8" startPc="268440075"/>
+        <entry endPc="268440241" name="o" stackId="9" startPc="268440078"/>
+        <entry arg="true" endPc="268440372" name="dc" stackId="1" startPc="268440243"/>
+        <entry arg="true" endPc="268440372" name="x" stackId="2" startPc="268440243"/>
+        <entry arg="true" endPc="268440372" name="y" stackId="3" startPc="268440243"/>
+        <entry arg="true" endPc="268440372" name="value" stackId="4" startPc="268440243"/>
+        <entry arg="true" endPc="268440372" name="unit" stackId="5" startPc="268440243"/>
+        <entry arg="true" endPc="268440372" name="p" stackId="6" startPc="268440243"/>
+        <entry arg="true" endPc="268440372" name="just" stackId="7" startPc="268440243"/>
+        <entry endPc="268440368" name="w" stackId="8" startPc="268440292"/>
+        <entry arg="true" endPc="268440461" name="flat" stackId="1" startPc="268440395"/>
+        <entry endPc="268440461" name="out" stackId="2" startPc="268440398"/>
+        <entry endPc="268440458" name="i" stackId="3" startPc="268440418"/>
+        <entry endPc="268440555" name="cc" stackId="1" startPc="268440480"/>
+        <entry arg="true" endPc="268440836" name="dc" stackId="1" startPc="268440561"/>
+        <entry arg="true" endPc="268440836" name="p" stackId="2" startPc="268440561"/>
+        <entry endPc="268440835" name="c" stackId="3" startPc="268440564"/>
+        <entry endPc="268440823" name="k" stackId="4" startPc="268440588"/>
+        <entry endPc="268440813" name="a" stackId="5" startPc="268440588"/>
+        <entry endPc="268440813" name="major" stackId="6" startPc="268440588"/>
+        <entry endPc="268440813" name="r1" stackId="7" startPc="268440588"/>
+        <entry endPc="268440813" name="r2" stackId="8" startPc="268440588"/>
+        <entry endPc="268440813" name="col" stackId="9" startPc="268440588"/>
+        <entry endPc="268440813" name="sa" stackId="10" startPc="268440588"/>
+        <entry endPc="268440813" name="ca" stackId="11" startPc="268440588"/>
+        <entry arg="true" endPc="268441173" name="dc" stackId="1" startPc="268440852"/>
+        <entry endPc="268441172" name="idx" stackId="2" startPc="268440855"/>
+        <entry endPc="268441172" name="p" stackId="3" startPc="268440855"/>
+        <entry endPc="268441172" name="clock" stackId="4" startPc="268440855"/>
+        <entry endPc="268441172" name="h12" stackId="5" startPc="268440855"/>
+        <entry endPc="268441172" name="timeStr" stackId="6" startPc="268440855"/>
+        <entry endPc="268441172" name="ampm" stackId="7" startPc="268440855"/>
+    </localVars>
+    <deviceInfo deviceVersion="69f9c27a08d175c50b86464a70c24d15718945cb" partNumber="006-B4631-00"/>
+    <annotations>
+        <annotationEntry annotation="initialized" class="Drawables" module="globals/Rez" symbol="LauncherIcon"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="PaletteMaroon"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="PaletteTitle"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="AppName"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="PaletteMaroonBlack"/>
+        <annotationEntry annotation="initialized" class="Strings" module="globals/Rez" symbol="PaletteStone"/>
+    </annotations>
+    <dataEntryOffsetMappings>
+        <dataEntry label="globals" offset="49" parentId="" symbolId="globals" type="module"/>
+        <dataEntry label="globals/TrailheadView" offset="353" parentId="globals" symbolId="TrailheadView" type="class"/>
+        <dataEntry label="globals/TrailheadApp" offset="703" parentId="globals" symbolId="TrailheadApp" type="class"/>
+        <dataEntry label="globals/Rez" offset="765" parentId="globals" symbolId="Rez" type="module"/>
+        <dataEntry label="globals/Rez/Drawables" offset="809" parentId="Rez" symbolId="Drawables" type="module"/>
+        <dataEntry label="globals/Rez/Strings" offset="844" parentId="Rez" symbolId="Strings" type="module"/>
+    </dataEntryOffsetMappings>
+    <functions>
+        <functionEntry accessMode="public" endPc="268435543" name="&lt;init&gt;" parent="TrailheadView" startPc="268435496">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435555" name="&lt;init&gt;" parent="TrailheadApp" startPc="268435544">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268435575" name="&lt;init&gt;" parent="Rez" startPc="268435556">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268435608" name="&lt;globals/TrailheadView/&lt;&gt;pt&gt;" parent="TrailheadView" startPc="268435576">
+            <param id="x"/>
+            <param id="y"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268435919" name="&lt;globals/TrailheadView/&lt;&gt;drawTime&gt;" parent="TrailheadView" startPc="268435609">
+            <param id="dc"/>
+            <param id="p"/>
+            <param id="timeStr"/>
+            <param id="ampm"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268435936" name="&lt;globals/TrailheadView/&lt;&gt;px&gt;" parent="TrailheadView" startPc="268435920">
+            <param id="v"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268436125" name="&lt;globals/TrailheadView/&lt;&gt;dashedLine&gt;" parent="TrailheadView" startPc="268435937">
+            <param id="dc"/>
+            <param id="x1"/>
+            <param id="y1"/>
+            <param id="x2"/>
+            <param id="y2"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268436268" name="&lt;globals/TrailheadView/&lt;&gt;withCommas&gt;" parent="TrailheadView" startPc="268436126">
+            <param id="n"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268436403" name="&lt;globals/TrailheadView/&lt;&gt;lerpColor&gt;" parent="TrailheadView" startPc="268436269">
+            <param id="a"/>
+            <param id="b"/>
+            <param id="t"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268436624" name="&lt;globals/TrailheadView/&lt;&gt;ridge&gt;" parent="TrailheadView" startPc="268436404">
+            <param id="seed"/>
+            <param id="base"/>
+            <param id="amp"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268436824" name="&lt;globals/TrailheadView/&lt;&gt;elevationFeet&gt;" parent="TrailheadView" startPc="268436625">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268436846" name="onExitSleep" parent="TrailheadView" startPc="268436825">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268438631" name="&lt;globals/TrailheadView/&lt;&gt;drawData&gt;" parent="TrailheadView" startPc="268436847">
+            <param id="dc"/>
+            <param id="p"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268438712" name="&lt;globals/TrailheadView/&lt;&gt;drawSleep&gt;" parent="TrailheadView" startPc="268438632">
+            <param id="dc"/>
+            <param id="p"/>
+            <param id="clock"/>
+            <param id="timeStr"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268439355" name="onLayout" parent="TrailheadView" startPc="268438713">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268439971" name="&lt;globals/TrailheadView/&lt;&gt;drawScene&gt;" parent="TrailheadView" startPc="268439356">
+            <param id="dc"/>
+            <param id="p"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268439981" name="&lt;globals/TrailheadView/&lt;&gt;mx&gt;" parent="TrailheadView" startPc="268439972">
+            <param id="x"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268440064" name="&lt;globals/TrailheadView/&lt;&gt;peak&gt;" parent="TrailheadView" startPc="268439982">
+            <param id="flat"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268440074" name="&lt;globals/TrailheadView/&lt;&gt;my&gt;" parent="TrailheadView" startPc="268440065">
+            <param id="y"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268440242" name="&lt;globals/TrailheadView/&lt;&gt;drawOutlined&gt;" parent="TrailheadView" startPc="268440075">
+            <param id="dc"/>
+            <param id="x"/>
+            <param id="y"/>
+            <param id="text"/>
+            <param id="font"/>
+            <param id="color"/>
+            <param id="edge"/>
+            <param id="just"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268440372" name="&lt;globals/TrailheadView/&lt;&gt;valueWithUnit&gt;" parent="TrailheadView" startPc="268440243">
+            <param id="dc"/>
+            <param id="x"/>
+            <param id="y"/>
+            <param id="value"/>
+            <param id="unit"/>
+            <param id="p"/>
+            <param id="just"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440394" name="onEnterSleep" parent="TrailheadView" startPc="268440373">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268440461" name="&lt;globals/TrailheadView/&lt;&gt;poly&gt;" parent="TrailheadView" startPc="268440395">
+            <param id="flat"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268440560" name="&lt;globals/TrailheadView/&lt;&gt;temperatureF&gt;" parent="TrailheadView" startPc="268440462">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="private" endPc="268440836" name="&lt;globals/TrailheadView/&lt;&gt;drawBezel&gt;" parent="TrailheadView" startPc="268440561">
+            <param id="dc"/>
+            <param id="p"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268440851" name="initialize" parent="TrailheadView" startPc="268440837">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268441173" name="onUpdate" parent="TrailheadView" startPc="268440852">
+            <param id="dc"/>
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268441187" name="onSettingsChanged" parent="TrailheadApp" startPc="268441174">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268441215" name="getInitialView" parent="TrailheadApp" startPc="268441188">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" endPc="268441230" name="initialize" parent="TrailheadApp" startPc="268441216">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Drawables">
+            <documentation/>
+        </functionEntry>
+        <functionEntry accessMode="public" name="&lt;init&gt;" parent="Strings">
+            <documentation/>
+        </functionEntry>
+    </functions>
+</debugInfo>

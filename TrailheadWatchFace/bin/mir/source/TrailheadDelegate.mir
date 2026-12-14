@@ -1,0 +1,114 @@
+[ @file = "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc"; @line = 1; @symbol_importdef<0> = [Toybox,1,7,13]; @symbol_importdef<1> = [Application,1,14,25]; ]
+import Toybox.Application;
+[ @file = "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc"; @line = 2; @symbol_importdef<0> = [Toybox,2,7,13]; @symbol_importdef<1> = [Lang,2,14,18]; ]
+import Toybox.Lang;
+[ @file = "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc"; @line = 3; @symbol_importdef<0> = [Toybox,3,7,13]; @symbol_importdef<1> = [WatchUi,3,14,21]; ]
+import Toybox.WatchUi;
+[ @file = "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc"; @line = 7; @symbol_classdef = [TrailheadDelegate,7,6,23]; @symbol_extends<0> = [WatchUi,7,32,39]; @symbol_extends<1> = [WatchFaceDelegate,7,40,57]; ]
+class TrailheadDelegate extends WatchUi.WatchFaceDelegate {
+    [ @file = "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc"; @line = 7; ]
+    <init> {
+    }
+    [ @file = "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc"; @line = 7; ]
+    static
+    <init> {
+    }
+    [ @file = "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc"; @line = 9; @symbol_functiondef = [initialize,9,13,23]; ]
+    function initialize() as Void {
+C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_9_26_11_4_start:
+[ "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc" 10 8 ]
+        symbol [ WatchFaceDelegate %tmp.2 10 8 25 ];
+        %tmp.2 = getv ? :WatchFaceDelegate;
+        symbol [ initialize %tmp.3 10 26 36 ];
+        %tmp.3 = getv function %tmp.2 :initialize;
+        invoke %tmp.2 %tmp.3();
+C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_9_26_11_4_stop:
+    }
+    [ @file = "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc"; @line = 13; @symbol_functiondef = [onPress,13,13,20]; @symbol_param<0> = [clickEvent,13,21,31]; @symbol_param<0>_type<0> = [WatchUi,13,35,42]; @symbol_param<0>_type<1> = [ClickEvent,13,43,53]; @symbol_return<0> = [Boolean,13,58,65]; ]
+    function onPress(clickEvent as WatchUi.ClickEvent) as Boolean {
+C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_13_66_22_4_start:
+[ "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc" 14 8 ]
+        [ "C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_13_66_22_4_start" "C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_13_66_22_4_stop" ]
+        %idx.1 = local;
+        symbol [ idx %idx.1 14 12 15 ];
+        symbol [ Application %tmp.1 14 18 29 ];
+        %tmp.1 = getm $.Toybox.Application;
+        symbol [ Properties %tmp.2 14 30 40 ];
+        %tmp.2 = getv %tmp.1 :Properties;
+        symbol [ getValue %tmp.3 14 41 49 ];
+        %tmp.3 = getv function %tmp.2 :getValue;
+        %tmp.4 = "Palette";
+        %tmp.5 = invoke %tmp.2 %tmp.3(%tmp.4);
+        lputv %idx.1 %tmp.5;
+        symbol [ idx %idx.1 14 12 15 ];
+[ "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc" 15 8 ]
+C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_8_17_8_if_stmt:
+C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_12_15_50_begin:
+        %tmp.6 = lgetv %idx.1;
+        symbol [ idx %tmp.6 15 12 15 ];
+        %tmp.7 = null;
+        %tmp.8 = eq %tmp.6 %tmp.7;
+        bt %tmp.8 @C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_8_17_8_if_true;
+C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_27_15_50_false:
+        %tmp.9 = lgetv %idx.1;
+        symbol [ idx %tmp.9 15 29 32 ];
+        %tmp.10 = as %tmp.9 { (!Null) };
+        symbol [ Number %tmp.12 15 44 50 ];
+        %tmp.12 = getv ? :Number;
+        %tmp.13 = isa %tmp.10 %tmp.12;
+        %tmp.14 = not %tmp.13;
+        push %tmp.14;
+C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_27_15_50_end:
+        %tmp.15 = phi [%tmp.8 @C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_12_15_50_begin] [%tmp.14 @C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_27_15_50_false] [%tmp.15 @C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_27_15_50_end];
+        bf %tmp.15 @C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_8_17_8_if_end;
+C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_8_17_8_if_true:
+C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_53_17_8_start:
+[ "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc" 16 12 ]
+        %tmp.16 = 0;
+        lputv %idx.1 %tmp.16;
+        symbol [ idx %idx.1 16 12 15 ];
+C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_53_17_8_stop:
+        goto @C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_8_17_8_if_end;
+C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_15_8_17_8_if_end:
+[ "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc" 18 8 ]
+        [ "C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_13_66_22_4_start" "C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_13_66_22_4_stop" ]
+        %next.2 = local;
+        symbol [ next %next.2 18 12 16 ];
+        %tmp.17 = lgetv %idx.1;
+        symbol [ idx %tmp.17 18 20 23 ];
+        %tmp.18 = 1;
+        %tmp.19 = add %tmp.17 %tmp.18;
+        symbol [ PALETTES %tmp.21 18 31 39 ];
+        %tmp.21 = getv ? :PALETTES;
+        symbol [ size %tmp.22 18 40 44 ];
+        %tmp.22 = getv function %tmp.21 :size;
+        %tmp.23 = invoke %tmp.21 %tmp.22();
+        %tmp.24 = mod %tmp.19 %tmp.23;
+        lputv %next.2 %tmp.24;
+        symbol [ next %next.2 18 12 16 ];
+[ "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc" 19 8 ]
+        symbol [ Application %tmp.25 19 8 19 ];
+        %tmp.25 = getm $.Toybox.Application;
+        symbol [ Properties %tmp.26 19 20 30 ];
+        %tmp.26 = getv %tmp.25 :Properties;
+        symbol [ setValue %tmp.27 19 31 39 ];
+        %tmp.27 = getv function %tmp.26 :setValue;
+        %tmp.28 = "Palette";
+        %tmp.29 = lgetv %next.2;
+        symbol [ next %tmp.29 19 51 55 ];
+        invoke %tmp.26 %tmp.27(%tmp.28, %tmp.29);
+[ "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc" 20 8 ]
+        symbol [ WatchUi %tmp.30 20 8 15 ];
+        %tmp.30 = getm $.Toybox.WatchUi;
+        symbol [ requestUpdate %tmp.31 20 16 29 ];
+        %tmp.31 = getv function %tmp.30 :requestUpdate;
+        invoke %tmp.30 %tmp.31();
+[ "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc" 21 8 ]
+        %tmp.32 = true;
+        ret %tmp.32;
+C__Users_micha_Documents_GitHub_AILearning_TrailheadWatchFace_source_TrailheadDelegate_mc_13_66_22_4_stop:
+    }
+}
+[ @file = "C:\Users\micha\Documents\GitHub\AILearning\TrailheadWatchFace\source\TrailheadDelegate.mc"; @line = 1; ]
+<init> {
+}
