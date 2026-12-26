@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mile High Watch Face</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #10141c; color: #f2f4f8; }
+  main { max-width: 56rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; display: grid; gap: 1.5rem; justify-items: center; }
+  h1 { margin: 0; font-size: 1.6rem; }
+  p { margin: 0; color: #c3cbda; text-align: center; max-width: 36rem; line-height: 1.5; }
+  #face { width: min(88vw, 400px); height: auto; filter: drop-shadow(0 12px 28px rgba(0,0,0,.55)); }
+  fieldset { border: 1px solid #5b6680; border-radius: .75rem; padding: .75rem 1rem 1rem; width: 100%; margin: 0; }
+  legend { font-weight: 700; padding: 0 .4rem; }
+  .row { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; }
+  button, .file { font: inherit; color: #f2f4f8; background: #1c2333; border: 2px solid #6b7691; border-radius: 999px; padding: .5rem .9rem; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; gap: .5rem; }
+  button[aria-pressed="true"] { border-color: #fff; background: #35415e; font-weight: 700; }
+  button[aria-pressed="true"]::after { content: "✓"; }
+  button:focus-visible, .file:focus-within { outline: 3px solid #ffd23f; outline-offset: 2px; }
+  .swatch { width: 1.4rem; height: 1.4rem; border-radius: 50%; border: 1px solid #fff; }
+  .file input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  #status { min-height: 1.5rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Mile High Watch Face</h1>
+  <p>A Denver football inspired face with an original charging-horse emblem. Fan-made, not affiliated with or endorsed by the Denver Broncos or the NFL.</p>
+
+  <svg id="face" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="Watch face"></svg>
+
+  <fieldset><legend>Colorway</legend><div class="row" id="ways"></div></fieldset>
+  <fieldset><legend>Style</legend><div class="row" id="modes"></div></fieldset>
+  <fieldset><legend>Shape</legend><div class="row" id="shapes"></div></fieldset>
+  <fieldset><legend>Logo and export</legend>
+    <div class="row">
+      <label class="file">Use your own logo image<input type="file" id="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp"></label>
+      <button type="button" id="reset">Restore horse emblem</button>
+      <button type="button" id="save">Download PNG</button>
+    </div>
+  </fieldset>
+  <p id="status" role="status"></p>
+</main>
+
+<script>
+(() => {
+  // bg/bg2: dial gradient. ink: numerals and hands. accent: ring and second hand.
+  // body/mane/line: emblem fills and outline.
+  const WAYS = [
+    { id: 'navy',     name: 'Home Navy',     bg: '#0a2f5c', bg2: '#001533', ink: '#ffffff', accent: '#fb4f14', body: '#ffffff', mane: '#fb4f14', line: '#001533' },
+    { id: 'orange',   name: 'Orange Crush',  bg: '#ff6a2b', bg2: '#d63c05', ink: '#001533', accent: '#001533', body: '#ffffff', mane: '#002244', line: '#001533' },
+    { id: 'road',     name: 'Road White',    bg: '#ffffff', bg2: '#e3e7ee', ink: '#002244', accent: '#d8420c', body: '#002244', mane: '#fb4f14', line: '#ffffff' },
+    { id: 'throwback',name: 'Royal Throwback', bg: '#1c4fb0', bg2: '#0b2d73', ink: '#ffffff', accent: '#ff8a3d', body: '#ffffff', mane: '#ff7a1f', line: '#0b2d73' },
+    { id: 'midnight', name: 'Midnight',      bg: '#14161b', bg2: '#000000', ink: '#f4f4f4', accent: '#fb4f14', body: '#2b303a', mane: '#fb4f14', line: '#f4f4f4' },
+    { id: 'snow',     name: 'Snowcap',       bg: '#d9ecf7', bg2: '#a9cbe2', ink: '#06213f', accent: '#b93a08', body: '#ffffff', mane: '#fb4f14', line: '#06213f' }
+  ];
+  const MODES = [{ id: 'analog', name: 'Analog' }, { id: 'digital', name: 'Digital' }];
+  const SHAPES = [{ id: 'round', name: 'Round' }, { id: 'square', name: 'Square' }];
+
+  const store = {
+    get(k) { try { return localStorage.getItem('mhwf-' + k); } catch { return null; } },
+    set(k, v) { try { v === null ? localStorage.removeItem('mhwf-' + k) : localStorage.setItem('mhwf-' + k, v); } catch {} }
+  };
+  const pick = (list, id) => list.find(x => x.id === id) || list[0];
+  const state = {
+    way: pick(WAYS, store.get('way')),
+    mode: pick(MODES, store.get('mode')),
+    shape: pick(SHAPES, store.get('shape')),
+    logo: store.get('logo')
+  };
+
+  const face = document.getElementById('face');
+  const status = document.getElementById('status');
+  const FONT = 'font-family="Arial Black, Arial, sans-serif" font-weight="900"';
+
+  // Original emblem: horse head facing right, mane streaming left. Drawn on a 200x160 grid.
+  const horse = w => `
+    <g stroke="${w.line}" stroke-width="4" stroke-linejoin="round">
+      <path fill="${w.mane}" d="M118 22 C86 14 52 24 8 18 C30 36 44 42 62 46 C42 54 24 56 4 54 C24 72 46 74 66 72 C50 86 34 92 14 94 C38 106 62 100 80 92 C72 110 60 122 44 132 C72 134 92 122 104 104 Z"/>
+      <path fill="${w.body}" d="M116 24 L126 2 L140 26 C154 34 166 48 176 66 L194 94 C198 102 194 112 184 114 L170 116 C162 116 156 110 150 102 L134 90 C128 104 130 128 140 154 L66 154 C86 134 96 112 96 88 C92 58 100 36 116 24 Z"/>
+    </g>
+    <path fill="${w.mane}" d="M136 52 L162 58 C156 68 144 68 136 52 Z"/>
+    <ellipse fill="${w.line}" cx="182" cy="102" rx="4" ry="6" transform="rotate(-30 182 102)"/>`;
+
+  const emblem = (x, y, width) => {
+    const h = width * 0.8;
+    return state.logo
+      ? `<image href="${state.logo}" x="${x - width / 2}" y="${y - h / 2}" width="${width}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`
+      : `<g transform="translate(${x - width / 2} ${y - h / 2}) scale(${width / 200})">${horse(state.way)}</g>`;
+  };
+
+  const text = (x, y, size, fill, str, extra = '') =>
+    `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" text-anchor="middle" dominant-baseline="central" ${FONT} ${extra}>${str}</text>`;
+
+  // Point on the dial: distance r from center. Square faces push marks out to a rounded square.
+  const point = (deg, r) => {
+    const a = deg * Math.PI / 180;
+    let x = Math.sin(a), y = -Math.cos(a);
+    if (state.shape.id === 'square') {
+      const k = Math.pow(x ** 6 + y ** 6, -1 / 6);
+      x *= k; y *= k;
+    }
+    return [200 + x * r, 200 + y * r];
+  };
+
+  const outline = (inset, attrs) => state.shape.id === 'round'
+    ? `<circle cx="200" cy="200" r="${200 - inset}" ${attrs}/>`
+    : `<rect x="${inset}" y="${inset}" width="${400 - 2 * inset}" height="${400 - 2 * inset}" rx="${90 - inset}" ${attrs}/>`;
+
+  const hand = (deg, len, width, fill, edge) =>
+    `<g transform="rotate(${deg} 200 200)"><rect x="${200 - width / 2}" y="${200 - len}" width="${width}" height="${len + 22}" rx="${width / 2}" fill="${fill}" stroke="${edge}" stroke-width="2"/></g>`;
+
+  function draw() {
+    const w = state.way, now = new Date();
+    const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+    const day = now.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
+    const date = `${day} ${now.getDate()}`;
+
+    let out = `<defs><radialGradient id="dial" cx="50%" cy="40%" r="65%">
+        <stop offset="0" stop-color="${w.bg}"/><stop offset="1" stop-color="${w.bg2}"/></radialGradient></defs>`;
+    out += outline(0, 'fill="url(#dial)"');
+    out += outline(7, `fill="none" stroke="${w.accent}" stroke-width="8"`);
+    out += outline(14, `fill="none" stroke="${w.ink}" stroke-width="2"`);
+
+    // Minute track
+    for (let i = 0; i < 60; i++) {
+      const [x1, y1] = point(i * 6, 180);
+      const [x2, y2] = point(i * 6, i % 5 ? 174 : 166);
+      out += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i % 5 ? w.ink : w.accent}" stroke-width="${i % 5 ? 1.5 : 5}"/>`;
+    }
+
+    if (state.mode.id === 'analog') {
+      for (const n of [12, 3, 6, 9]) {
+        const [x, y] = point(n * 30, 142);
+        out += text(x, y, 30, w.ink, n);
+      }
+      out += emblem(200, 126, 96);
+      out += text(200, 265, 14, w.ink, 'MILE HIGH', 'letter-spacing="4"');
+      out += text(200, 287, 15, w.ink, date, 'letter-spacing="1"');
+      out += hand((h % 12) * 30 + m / 2, 92, 13, w.ink, w.bg2);
+      out += hand(m * 6 + s / 10, 140, 9, w.ink, w.bg2);
+      out += hand(s * 6, 156, 3, w.accent, w.accent);
+      out += `<circle cx="200" cy="200" r="11" fill="${w.accent}" stroke="${w.ink}" stroke-width="3"/>`;
+    } else {
+      const time = `${h % 12 || 12}:${String(m).padStart(2, '0')}`;
+      out += emblem(200, 118, 150);
+      out += text(200, 225, 82, w.ink, time);
+      out += `<rect x="130" y="276" width="140" height="5" rx="2.5" fill="${w.accent}"/>`;
+      out += text(200, 302, 20, w.ink, `${date}  ${h < 12 ? 'AM' : 'PM'}`, 'letter-spacing="1" xml:space="preserve"');
+      out += text(200, 333, 13, w.ink, `5280 FT · :${String(s).padStart(2, '0')}`, 'letter-spacing="3"');
+    }
+
+    face.innerHTML = out;
+    face.setAttribute('aria-label',
+      `${w.name} ${state.mode.name.toLowerCase()} watch face showing ${now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}, ${date}`);
+  }
+
+  function group(boxId, list, key) {
+    const box = document.getElementById(boxId);
+    for (const item of list) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      if (item.bg) {
+        const dot = document.createElement('span');
+        dot.className = 'swatch';
+        dot.setAttribute('aria-hidden', 'true');
+        dot.style.background = `linear-gradient(135deg, ${item.bg} 50%, ${item.mane} 50%)`;
+        b.append(dot);
+      }
+      b.append(item.name);
+      b.setAttribute('aria-pressed', String(state[key] === item));
+      b.addEventListener('click', () => {
+        state[key] = item;
+        store.set(key, item.id);
+        [...box.children].forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+        draw();
+      });
+      box.append(b);
+    }
+  }
+  group('ways', WAYS, 'way');
+  group('modes', MODES, 'mode');
+  group('shapes', SHAPES, 'shape');
+
+  const logoInput = document.getElementById('logo');
+  logoInput.addEventListener('change', () => {
+    const file = logoInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.logo = reader.result;
+      store.set('logo', state.logo);
+      status.textContent = 'Your logo is now on the face.';
+      draw();
+    };
+    reader.onerror = () => { status.textContent = 'That file could not be read.'; };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    state.logo = null;
+    logoInput.value = '';
+    store.set('logo', null);
+    status.textContent = 'Horse emblem restored.';
+    draw();
+  });
+
+  document.getElementById('save').addEventListener('click', () => {
+    draw();
+    const svg = new XMLSerializer().serializeToString(face);
+    const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1200;
+      canvas.getContext('2d').drawImage(img, 0, 0, 1200, 1200);
+      URL.revokeObjectURL(url);
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `mile-high-${state.way.id}-${state.mode.id}-${state.shape.id}.png`;
+      a.click();
+      status.textContent = 'PNG downloaded.';
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); status.textContent = 'The PNG could not be created.'; };
+    img.src = url;
+  });
+
+  draw();
+  setInterval(draw, 1000);
+})();
+</script>
+</body>
+</html>
