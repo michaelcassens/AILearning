@@ -1,4 +1,6 @@
-# Mile High: a Garmin watch face
+# Denver Broncos: a Garmin watch face
+
+Made for the fēnix 9 family; other models are listed in `manifest.xml`.
 
 A Denver football inspired Connect IQ watch face with no logo. Fan-made, not
 affiliated with or endorsed by the Denver Broncos or the NFL.
@@ -19,7 +21,7 @@ Not yet built with a real watch profile or run on a watch or simulator.
 5. Plug the watch into the computer by USB and copy the `.prg` file into
    `GARMIN/APPS` on the watch. On a Mac, watches that use MTP need a file
    transfer app.
-6. Unplug, then choose Mile High from the watch face list.
+6. Unplug, then choose Denver Broncos from the watch face list.
 
 To try it without a watch, use "Run Without Debugging" to open the simulator,
 and change colorway or style under File > Edit Persistent Storage >

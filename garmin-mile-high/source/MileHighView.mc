@@ -83,6 +83,18 @@ class MileHighView extends WatchUi.WatchFace {
         dc.drawText(x, y, font, str, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
+    // One line if it fits inside the dial, otherwise two. Font sizes differ by watch.
+    private function drawTeamName(dc as Dc, cx, y, r, color as Number) as Void {
+        var font = Graphics.FONT_XTINY;
+        if (dc.getTextWidthInPixels("DENVER BRONCOS", font) <= r * 1.2) {
+            text(dc, cx, y, font, "DENVER BRONCOS", color);
+            return;
+        }
+        var half = dc.getFontHeight(font) * 0.4;
+        text(dc, cx, y - half, font, "DENVER", color);
+        text(dc, cx, y + half, font, "BRONCOS", color);
+    }
+
     // Point at a clock angle (degrees from 12) and a distance from the center.
     private function point(cx, cy, degrees, distance) {
         var a = Math.toRadians(degrees);
@@ -124,7 +136,7 @@ class MileHighView extends WatchUi.WatchFace {
             var at = point(cx, cy, i * 90, r * 0.68);
             text(dc, at[0], at[1], Graphics.FONT_MEDIUM, numbers[i], ink);
         }
-        text(dc, cx, cy - r * 0.32, Graphics.FONT_XTINY, "MILE HIGH", ink);
+        drawTeamName(dc, cx, cy - r * 0.32, r, ink);
         text(dc, cx, cy + r * 0.24, Graphics.FONT_XTINY, dateLine(), ink);
         text(dc, cx, cy + r * 0.42, Graphics.FONT_XTINY, statusLine(), ink);
 
@@ -166,7 +178,7 @@ class MileHighView extends WatchUi.WatchFace {
     }
 
     private function drawDigital(dc as Dc, cx, cy, r, clock, ink, accent) as Void {
-        text(dc, cx, cy - r * 0.52, Graphics.FONT_SMALL, "MILE HIGH", ink);
+        drawTeamName(dc, cx, cy - r * 0.52, r, ink);
         text(dc, cx, cy - r * 0.08, Graphics.FONT_NUMBER_THAI_HOT, timeString(clock), ink);
         dc.setColor(accent, Graphics.COLOR_TRANSPARENT);
         dc.fillRectangle(cx - r * 0.35, cy + r * 0.24, r * 0.70, r * 0.035);
