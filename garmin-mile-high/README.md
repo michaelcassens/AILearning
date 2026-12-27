@@ -27,6 +27,15 @@ To try it without a watch, use "Run Without Debugging" to open the simulator,
 and change colorway or style under File > Edit Persistent Storage >
 Edit Application.Properties data.
 
+## Changing the look on the watch
+
+Open the watch face list, choose Denver Broncos and open its settings. Press
+Colorway or Style to step to the next choice. The default is Home Navy digital.
+
+The face also shows the watch's current elevation, Denver's (5,280 ft) and
+battery percent with estimated days left. Elevation uses the watch's barometer,
+so calibrate the altimeter if it reads wrong.
+
 On a sideloaded face, the Garmin Connect phone app may not offer the settings.
-To change the default, edit `resources/settings/properties.xml` and rebuild.
+Use the on-watch menu instead. To change the default, edit `resources/settings/properties.xml` and rebuild.
 Colorway is 0-5 in the order above. Style is 0 for analog, 1 for digital.

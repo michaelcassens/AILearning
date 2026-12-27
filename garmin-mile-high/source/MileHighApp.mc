@@ -11,6 +11,11 @@ class MileHighApp extends Application.AppBase {
         return [ new MileHighView() ];
     }
 
+    // On-watch menu, so no phone app is needed to change the look.
+    function getSettingsView() {
+        return [ new MileHighMenu(), new MileHighMenuDelegate() ];
+    }
+
     // Redraw when the colorway or style changes in Garmin Connect.
     function onSettingsChanged() as Void {
         WatchUi.requestUpdate();

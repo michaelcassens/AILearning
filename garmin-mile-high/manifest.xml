@@ -25,7 +25,9 @@
             <iq:product id="vivoactive4"/>
             <iq:product id="vivoactive5"/>
         </iq:products>
-        <iq:permissions/>
+        <iq:permissions>
+            <iq:uses-permission id="SensorHistory"/>
+        </iq:permissions>
         <iq:languages>
             <iq:language>eng</iq:language>
         </iq:languages>

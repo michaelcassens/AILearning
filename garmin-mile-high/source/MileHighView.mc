@@ -1,8 +1,9 @@
-import Toybox.ActivityMonitor;
+import Toybox.Activity;
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
 import Toybox.Math;
+import Toybox.SensorHistory;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
@@ -121,13 +122,57 @@ class MileHighView extends WatchUi.WatchFace {
         return today.day_of_week.toUpper() + " " + today.day;
     }
 
-    private function statusLine() as String {
-        var battery = System.getSystemStats().battery.toNumber().toString() + "%";
-        var steps = ActivityMonitor.getInfo().steps;
-        if (steps == null) {
-            return battery;
+    // Watch altitude in meters, or null if the watch has no reading yet.
+    private function altitudeMeters() {
+        var info = Activity.getActivityInfo();
+        if (info != null && info.altitude != null) {
+            return info.altitude;
         }
-        return steps.toString() + " STEPS  " + battery;
+        if ((Toybox has :SensorHistory) && (SensorHistory has :getElevationHistory)) {
+            var sample = SensorHistory.getElevationHistory({ :period => 1 }).next();
+            if (sample != null) {
+                return sample.data;
+            }
+        }
+        return null;
+    }
+
+    // Feet or meters, following the watch's elevation units, with a thousands comma.
+    private function elevationText(meters) as String {
+        var feet = System.getDeviceSettings().elevationUnits == System.UNIT_STATUTE;
+        var unit = feet ? " FT" : " M";
+        if (meters == null) {
+            return "--" + unit;
+        }
+        var value = Math.round(feet ? meters * 3.28084 : meters * 1.0).toNumber();
+        var sign = "";
+        if (value < 0) {
+            sign = "-";
+            value = -value;
+        }
+        var digits = value.toString();
+        if (value >= 1000) {
+            digits = (value / 1000).toString() + "," + (value % 1000).format("%03d");
+        }
+        return sign + digits + unit;
+    }
+
+    private function hereLine() as String {
+        return "NOW " + elevationText(altitudeMeters());
+    }
+
+    // The Mile High City: 5,280 ft.
+    private function denverLine() as String {
+        return "DENVER " + elevationText(1609.344);
+    }
+
+    private function batteryLine() as String {
+        var stats = System.getSystemStats();
+        var line = "BATT " + stats.battery.toNumber().toString() + "%";
+        if ((stats has :batteryInDays) && stats.batteryInDays != null) {
+            line += " " + stats.batteryInDays.toNumber().toString() + "D";
+        }
+        return line;
     }
 
     private function drawAnalog(dc as Dc, cx, cy, r, clock, ink, accent, bg) as Void {
@@ -137,8 +182,10 @@ class MileHighView extends WatchUi.WatchFace {
             text(dc, at[0], at[1], Graphics.FONT_MEDIUM, numbers[i], ink);
         }
         drawTeamName(dc, cx, cy - r * 0.32, r, ink);
-        text(dc, cx, cy + r * 0.24, Graphics.FONT_XTINY, dateLine(), ink);
-        text(dc, cx, cy + r * 0.42, Graphics.FONT_XTINY, statusLine(), ink);
+        text(dc, cx, cy - r * 0.13, Graphics.FONT_XTINY, batteryLine(), ink);
+        text(dc, cx, cy + r * 0.18, Graphics.FONT_XTINY, dateLine(), ink);
+        text(dc, cx, cy + r * 0.33, Graphics.FONT_XTINY, hereLine(), ink);
+        text(dc, cx, cy + r * 0.48, Graphics.FONT_XTINY, denverLine(), ink);
 
         drawHand(dc, cx, cy, (clock.hour % 12) * 30 + clock.min / 2.0, r * 0.48, r * 0.070, ink);
         drawHand(dc, cx, cy, clock.min * 6, r * 0.74, r * 0.045, ink);
@@ -178,12 +225,14 @@ class MileHighView extends WatchUi.WatchFace {
     }
 
     private function drawDigital(dc as Dc, cx, cy, r, clock, ink, accent) as Void {
-        drawTeamName(dc, cx, cy - r * 0.52, r, ink);
-        text(dc, cx, cy - r * 0.08, Graphics.FONT_NUMBER_THAI_HOT, timeString(clock), ink);
+        drawTeamName(dc, cx, cy - r * 0.58, r, ink);
+        text(dc, cx, cy - r * 0.22, Graphics.FONT_NUMBER_HOT, timeString(clock), ink);
         dc.setColor(accent, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(cx - r * 0.35, cy + r * 0.24, r * 0.70, r * 0.035);
-        text(dc, cx, cy + r * 0.42, Graphics.FONT_SMALL, dateLine(), ink);
-        text(dc, cx, cy + r * 0.62, Graphics.FONT_XTINY, statusLine(), ink);
+        dc.fillRectangle(cx - r * 0.35, cy + r * 0.04, r * 0.70, r * 0.035);
+        text(dc, cx, cy + r * 0.18, Graphics.FONT_XTINY, dateLine(), ink);
+        text(dc, cx, cy + r * 0.34, Graphics.FONT_XTINY, hereLine(), ink);
+        text(dc, cx, cy + r * 0.49, Graphics.FONT_XTINY, denverLine(), ink);
+        text(dc, cx, cy + r * 0.64, Graphics.FONT_XTINY, batteryLine(), ink);
     }
 
     private function drawAlwaysOn(dc as Dc, clock) as Void {
