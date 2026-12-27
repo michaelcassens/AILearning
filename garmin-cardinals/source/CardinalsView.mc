@@ -9,14 +9,41 @@ import Toybox.Weather;
 import Toybox.WatchUi;
 
 class CardinalsView extends WatchUi.WatchFace {
-    // Each row: leather, ink, seam. All from the 64-color palette.
+    // Each row: leather, ink, seam, arch, skyline. All from the 64-color palette.
     private const WAYS = [
-        [0xFFFFFF, 0x000055, 0xAA0000], // Classic White
-        [0xAAAAAA, 0x000055, 0xAA0000], // Road Gray
-        [0x000055, 0xFFFFFF, 0xFF0000], // Navy
-        [0xFFFFAA, 0x000055, 0xAA0000], // Cream Throwback
-        [0xAAFFFF, 0x000055, 0xAA0000], // Powder Blue
-        [0x000000, 0xFFFFFF, 0xAA0000]  // Midnight
+        [0xFFFFFF, 0x000055, 0xAA0000, 0x555555, 0xAAAAFF], // Classic White
+        [0xAAAAAA, 0x000055, 0xAA0000, 0x555555, 0xFFFFFF], // Road Gray
+        [0x000055, 0xFFFFFF, 0xFF0000, 0xAAAAAA, 0x0055AA], // Navy
+        [0xFFFFAA, 0x000055, 0xAA0000, 0x555555, 0xFFAA55], // Cream Throwback
+        [0xAAFFFF, 0x000055, 0xAA0000, 0x555555, 0x55AAFF], // Powder Blue
+        [0x000000, 0xFFFFFF, 0xAA0000, 0xAAAAAA, 0x555555]  // Midnight
+    ];
+
+    // St. Louis skyline, as fractions of the dial radius from center.
+    private const SKYLINE = [
+        [[-0.690, -0.160], [-0.672, -0.160], [-0.672, 0.140], [-0.690, 0.140]],
+        [[-0.725, -0.200], [-0.635, -0.200], [-0.635, -0.160], [-0.725, -0.160]],
+        [[-0.620, 0.010], [-0.500, 0.010], [-0.500, 0.140], [-0.620, 0.140]],
+        [[-0.490, -0.100], [-0.380, -0.100], [-0.380, 0.140], [-0.490, 0.140]],
+        [[-0.470, -0.150], [-0.400, -0.150], [-0.400, 0.140], [-0.470, 0.140]],
+        [[-0.450, -0.190], [-0.420, -0.190], [-0.420, 0.140], [-0.450, 0.140]],
+        [[-0.360, -0.060], [-0.270, -0.060], [-0.270, 0.140], [-0.360, 0.140]],
+        [[-0.360, -0.060], [-0.315, -0.160], [-0.270, -0.060]],
+        [[-0.250, 0.030], [-0.170, 0.030], [-0.170, 0.140], [-0.250, 0.140]],
+        [[-0.150, 0.050], [0.150, 0.050], [0.150, 0.140], [-0.150, 0.140]],
+        [[-0.160, 0.050], [0.000, 0.000], [0.160, 0.050]],
+        [[-0.065, -0.050], [0.065, -0.050], [0.065, 0.140], [-0.065, 0.140]],
+        [[-0.075, -0.050], [-0.071, -0.084], [-0.061, -0.115], [-0.044, -0.139], [-0.023, -0.155], [-0.000, -0.160], [0.023, -0.155], [0.044, -0.139], [0.061, -0.115], [0.071, -0.084], [0.075, -0.050]],
+        [[-0.014, -0.200], [0.014, -0.200], [0.014, 0.140], [-0.014, 0.140]],
+        [[0.180, 0.020], [0.260, 0.020], [0.260, 0.140], [0.180, 0.140]],
+        [[0.270, -0.080], [0.370, -0.150], [0.370, 0.140], [0.270, 0.140]],
+        [[0.390, -0.030], [0.490, -0.030], [0.490, 0.140], [0.390, 0.140]],
+        [[0.400, -0.090], [0.420, -0.090], [0.420, 0.140], [0.400, 0.140]],
+        [[0.460, -0.090], [0.480, -0.090], [0.480, 0.140], [0.460, 0.140]],
+        [[0.510, 0.030], [0.620, 0.030], [0.620, 0.140], [0.510, 0.140]],
+        [[0.672, -0.160], [0.690, -0.160], [0.690, 0.140], [0.672, 0.140]],
+        [[0.635, -0.200], [0.725, -0.200], [0.725, -0.160], [0.635, -0.160]],
+        [[-0.740, 0.140], [0.740, 0.140], [0.740, 0.162], [-0.740, 0.162]]
     ];
 
     private var _asleep as Boolean = false;
@@ -59,6 +86,7 @@ class CardinalsView extends WatchUi.WatchFace {
 
         dc.setColor(ink, bg);
         dc.clear();
+        drawCity(dc, cx, cy, r, way[3], way[4]);
         drawSeam(dc, cx - r * 1.55, cy, r, 90, accent);
         drawSeam(dc, cx + r * 1.55, cy, r, 270, accent);
         var analog = readSetting("Style", 2) == 0;
@@ -139,6 +167,46 @@ class CardinalsView extends WatchUi.WatchFace {
         }
         var value = Math.round(fahrenheit ? celsius * 1.8 + 32 : celsius * 1.0).toNumber();
         return value.toString() + unit;
+    }
+
+    // Gateway Arch over the city and river, drawn first so everything sits on top.
+    private function drawCity(dc as Dc, cx, cy, r, arch as Number, city as Number) as Void {
+        dc.setColor(city, Graphics.COLOR_TRANSPARENT);
+        for (var i = 0; i < SKYLINE.size(); i++) {
+            var shape = SKYLINE[i];
+            var points = new [shape.size()];
+            for (var j = 0; j < shape.size(); j++) {
+                points[j] = [cx + r * shape[j][0], cy + r * shape[j][1]];
+            }
+            dc.fillPolygon(points);
+        }
+
+        // River.
+        dc.setPenWidth(r / 90 + 1);
+        for (var i = 0; i < 24; i++) {
+            var x = -0.66 + 0.055 * i;
+            var y = (i % 2 == 0) ? 0.175 : 0.195;
+            var next = (i % 2 == 0) ? 0.195 : 0.175;
+            dc.drawLine(cx + r * x, cy + r * y, cx + r * (x + 0.055), cy + r * next);
+        }
+
+        // The Arch: a flattened catenary, 0.74 of the radius tall.
+        dc.setColor(arch, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(r / 28 + 1);
+        var edge = Math.pow(Math.E, 2.4);
+        var top = (edge + 1 / edge) / 2;
+        var lastX = cx - r * 0.60;
+        var lastY = cy + r * 0.14;
+        for (var i = 1; i <= 30; i++) {
+            var u = i / 15.0 - 1;
+            var e = Math.pow(Math.E, 2.4 * u);
+            var height = (top - (e + 1 / e) / 2) / (top - 1);
+            var x = cx + r * 0.60 * u;
+            var y = cy + r * (0.14 - 0.74 * height);
+            dc.drawLine(lastX, lastY, x, y);
+            lastX = x;
+            lastY = y;
+        }
     }
 
     // The whole dial is a baseball: a stitched seam curving down each side.
