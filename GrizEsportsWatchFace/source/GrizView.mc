@@ -20,6 +20,9 @@ const PALETTES = [
     [0x000000, 0xE6E7EA, 0x8E9096, 0x1A1A1D, 0x8E9096, 0xC0476E, 0xE6E7EA, 0x8E9096]   // 2: Black and Silver
 ];
 
+const CK = 0.68;   // controller scale
+const CY = 338;    // controller vertical center on the 454 grid
+
 class GrizView extends WatchUi.WatchFace {
 
     private var _s as Float = 1.0;
@@ -48,8 +51,8 @@ class GrizView extends WatchUi.WatchFace {
             var face = ["RobotoCondensedBold", "RobotoCondensedRegular", "RobotoRegular"];
             var fTime = Graphics.getVectorFont({:face => face, :size => px(136)});
             var fAmpm = Graphics.getVectorFont({:face => face, :size => px(32)});
-            var fData = Graphics.getVectorFont({:face => face, :size => px(22)});
-            var fUnit = Graphics.getVectorFont({:face => face, :size => px(14)});
+            var fData = Graphics.getVectorFont({:face => face, :size => px(17)});
+            var fUnit = Graphics.getVectorFont({:face => face, :size => px(11)});
             var fDate = Graphics.getVectorFont({:face => face, :size => px(22)});
             if (fTime != null) { _fTime = fTime; }
             if (fAmpm != null) { _fAmpm = fAmpm; }
@@ -62,8 +65,8 @@ class GrizView extends WatchUi.WatchFace {
         _leftGrip = [];
         _rightGrip = [];
         for (var i = 0; i < lg.size(); i += 2) {
-            _leftGrip.add(pt(lg[i], lg[i + 1]));
-            _rightGrip.add(pt(454 - lg[i], lg[i + 1]));
+            _leftGrip.add([tx(lg[i]), ty(lg[i + 1])]);
+            _rightGrip.add([tx(454 - lg[i]), ty(lg[i + 1])]);
         }
     }
 
@@ -104,6 +107,19 @@ class GrizView extends WatchUi.WatchFace {
 
     private function px(v as Numeric) as Number {
         return (v * _s).toNumber();
+    }
+
+    // The controller is drawn on its original layout grid, shrunk by CK around its center.
+    private function tx(x as Numeric) as Number {
+        return px(227 + (x - 227) * CK);
+    }
+
+    private function ty(y as Numeric) as Number {
+        return px(CY + (y - 342) * CK);
+    }
+
+    private function ts(v as Numeric) as Number {
+        return px(v * CK);
     }
 
     private function pt(x as Numeric, y as Numeric) as Array {
@@ -156,7 +172,7 @@ class GrizView extends WatchUi.WatchFace {
     private function outlinedPoly(dc as Dc, pts as Array, p as Array) as Void {
         dc.setColor(p[4], Graphics.COLOR_TRANSPARENT);
         dc.fillPolygon(pts);
-        dc.setPenWidth(px(5));
+        dc.setPenWidth(3);
         var n = pts.size();
         for (var i = 0; i < n; i++) {
             var a = pts[i] as Array;
@@ -169,11 +185,10 @@ class GrizView extends WatchUi.WatchFace {
     }
 
     private function outlinedRound(dc as Dc, x as Number, y as Number, w as Number, h as Number, r as Number, p as Array) as Void {
-        var e = 2;
         dc.setColor(p[4], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(px(x - e), px(y - e), px(w + 2 * e), px(h + 2 * e), px(r + e));
+        dc.fillRoundedRectangle(tx(x) - 2, ty(y) - 2, ts(w) + 4, ts(h) + 4, ts(r) + 2);
         dc.setColor(p[3], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(px(x), px(y), px(w), px(h), px(r));
+        dc.fillRoundedRectangle(tx(x), ty(y), ts(w), ts(h), ts(r));
     }
 
     private function drawController(dc as Dc, p as Array) as Void {
@@ -185,21 +200,19 @@ class GrizView extends WatchUi.WatchFace {
         outlinedRound(dc, 132, 320, 190, 44, 22, p);
         // Re-cover the seams where the grips meet the body.
         dc.setColor(p[3], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(px(132), px(320), px(190), px(44), px(22));
-        dc.fillRectangle(px(144), px(352), px(30), px(12));
-        dc.fillRectangle(px(280), px(352), px(30), px(12));
+        dc.fillRoundedRectangle(tx(132), ty(320), ts(190), ts(44), ts(22));
+        dc.fillRectangle(tx(144), ty(352), ts(30), ts(12));
+        dc.fillRectangle(tx(280), ty(352), ts(30), ts(12));
 
         // D-pad (left) and face buttons (right).
         dc.setColor(p[7], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(px(147), px(331), px(7), px(22), px(2));
-        dc.fillRoundedRectangle(px(139.5), px(338.5), px(22), px(7), px(2));
+        dc.fillRoundedRectangle(tx(147), ty(331), ts(7), ts(22), 1);
+        dc.fillRoundedRectangle(tx(139.5), ty(338.5), ts(22), ts(7), 1);
         dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.fillCircle(px(304), px(333), px(4));
-        dc.drawCircle(px(304), px(351), px(4));
-        dc.drawCircle(px(295), px(342), px(4));
-        dc.drawCircle(px(313), px(342), px(4));
-        dc.setPenWidth(1);
+        dc.fillCircle(tx(304), ty(333), ts(4));
+        dc.drawCircle(tx(304), ty(351), ts(4));
+        dc.drawCircle(tx(295), ty(342), ts(4));
+        dc.drawCircle(tx(313), ty(342), ts(4));
 
         // Readouts: icon on top, value below.
         var bat = System.getSystemStats().battery.toNumber();
@@ -215,13 +228,13 @@ class GrizView extends WatchUi.WatchFace {
         var J = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         var wv = dc.getTextWidthInPixels(value, _fData);
         var wu = 0;
-        if (unit.length() > 0) { wu = dc.getTextWidthInPixels(unit, _fUnit) + px(2); }
-        var x = px(cx) - (wv + wu) / 2;
+        if (unit.length() > 0) { wu = dc.getTextWidthInPixels(unit, _fUnit) + 1; }
+        var x = tx(cx) - (wv + wu) / 2;
         dc.setColor(p[6], Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, px(y), _fData, value, J);
+        dc.drawText(x, ty(y), _fData, value, J);
         if (unit.length() > 0) {
             dc.setColor(p[7], Graphics.COLOR_TRANSPARENT);
-            dc.drawText(x + wv + px(2), px(y + 2), _fUnit, unit, J);
+            dc.drawText(x + wv + 1, ty(y) + 1, _fUnit, unit, J);
         }
     }
 
@@ -229,18 +242,16 @@ class GrizView extends WatchUi.WatchFace {
         var l = x - 11;
         var t = y - 6;
         dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawRoundedRectangle(px(l), px(t), px(19), px(12), px(3));
-        dc.setPenWidth(1);
-        dc.fillRectangle(px(l + 20.5), px(t + 3.5), px(2.5), px(5));
-        dc.fillRectangle(px(l + 2.5), px(t + 2.5), px(14.0 * bat / 100.0) + 1, px(7));
+        dc.drawRoundedRectangle(tx(l), ty(t), ts(19), ts(12), 2);
+        dc.fillRectangle(tx(l + 20.5), ty(t + 3.5), ts(2.5) + 1, ts(5));
+        dc.fillRectangle(tx(l + 2.5), ty(t + 2.5), ts(14.0 * bat / 100.0) + 1, ts(7));
     }
 
     private function drawHeartIcon(dc as Dc, x as Number, y as Number, p as Array) as Void {
         dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(px(x - 3.5), px(y - 2.3), px(4.1));
-        dc.fillCircle(px(x + 3.5), px(y - 2.3), px(4.1));
-        dc.fillPolygon([pt(x - 7.4, y - 1.1), pt(x + 7.4, y - 1.1), pt(x, y + 8)]);
+        dc.fillCircle(tx(x - 3.5), ty(y - 2.3), ts(4.1));
+        dc.fillCircle(tx(x + 3.5), ty(y - 2.3), ts(4.1));
+        dc.fillPolygon([[tx(x - 7.4), ty(y - 1.1)], [tx(x + 7.4), ty(y - 1.1)], [tx(x), ty(y + 8)]]);
     }
 
     // ------------------------------------------------------------------- data
