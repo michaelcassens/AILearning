@@ -6,7 +6,7 @@ A Denver football inspired Connect IQ watch face with no logo. Fan-made, not
 affiliated with or endorsed by the Denver Broncos or the NFL.
 
 Colorways: Home Navy, Orange Crush, Road White, Royal Throwback, Midnight, Snowcap.
-Styles: analog or digital.
+Styles: analog or digital. A Rocky Mountain outline sits behind the time.
 
 **Status:** compiles with Connect IQ SDK 9.3.1 against a stand-in device file.
 Not yet built with a real watch profile or run on a watch or simulator.

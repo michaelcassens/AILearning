@@ -11,15 +11,26 @@ import Toybox.Weather;
 import Toybox.WatchUi;
 
 class MileHighView extends WatchUi.WatchFace {
-    // Each row: background, ink, accent. Values stick to the 64-color
+    // Each row: background, ink, accent, mountain outline. Values stick to the 64-color
     // palette so memory-in-pixel screens show them without dithering.
     private const WAYS = [
-        [0x000055, 0xFFFFFF, 0xFF5500], // Home Navy
-        [0xFF5500, 0x000055, 0xFFFFFF], // Orange Crush
-        [0xFFFFFF, 0x000055, 0xFF5500], // Road White
-        [0x0055AA, 0xFFFFFF, 0xFF5500], // Royal Throwback
-        [0x000000, 0xFFFFFF, 0xFF5500], // Midnight
-        [0xAAFFFF, 0x000055, 0xAA5500]  // Snowcap
+        [0x000055, 0xFFFFFF, 0xFF5500, 0x0055AA], // Home Navy
+        [0xFF5500, 0x000055, 0xFFFFFF, 0xAA0000], // Orange Crush
+        [0xFFFFFF, 0x000055, 0xFF5500, 0xAAAAFF], // Road White
+        [0x0055AA, 0xFFFFFF, 0xFF5500, 0x55AAFF], // Royal Throwback
+        [0x000000, 0xFFFFFF, 0xFF5500, 0x555555], // Midnight
+        [0xAAFFFF, 0x000055, 0xAA5500, 0x55AAAA]  // Snowcap
+    ];
+
+    // Mountain ridge and snow caps as fractions of the dial radius from center.
+    private const RIDGE = [
+        [-0.80, 0.08], [-0.56, -0.20], [-0.47, -0.12], [-0.28, -0.36],
+        [-0.08, -0.14], [0.05, -0.25], [0.12, -0.20], [0.34, -0.38],
+        [0.52, -0.16], [0.60, -0.22], [0.80, 0.08]
+    ];
+    private const SNOW = [
+        [[-0.36, -0.27], [-0.31, -0.29], [-0.27, -0.25], [-0.23, -0.30], [-0.21, -0.28]],
+        [[0.25, -0.29], [0.30, -0.31], [0.34, -0.27], [0.38, -0.32], [0.41, -0.29]]
     ];
 
     private var _asleep as Boolean = false;
@@ -62,6 +73,7 @@ class MileHighView extends WatchUi.WatchFace {
 
         dc.setColor(ink, bg);
         dc.clear();
+        drawMountains(dc, cx, cy, r, way[3]);
         drawDial(dc, cx, cy, r, ink, accent);
 
         if (readSetting("Style", 2) == 0) {
@@ -101,6 +113,24 @@ class MileHighView extends WatchUi.WatchFace {
     private function point(cx, cy, degrees, distance) {
         var a = Math.toRadians(degrees);
         return [cx + distance * Math.sin(a), cy - distance * Math.cos(a)];
+    }
+
+    // Drawn first, so the time and text sit on top.
+    private function drawMountains(dc as Dc, cx, cy, r, color as Number) as Void {
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(r / 70 + 1);
+        drawPath(dc, cx, cy, r, RIDGE);
+        for (var i = 0; i < SNOW.size(); i++) {
+            drawPath(dc, cx, cy, r, SNOW[i]);
+        }
+    }
+
+    private function drawPath(dc as Dc, cx, cy, r, points) as Void {
+        for (var i = 1; i < points.size(); i++) {
+            var from = points[i - 1];
+            var to = points[i];
+            dc.drawLine(cx + r * from[0], cy + r * from[1], cx + r * to[0], cy + r * to[1]);
+        }
     }
 
     private function drawDial(dc as Dc, cx, cy, r, ink, accent) as Void {
