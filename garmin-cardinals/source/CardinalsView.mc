@@ -9,13 +9,13 @@ import Toybox.Weather;
 import Toybox.WatchUi;
 
 class CardinalsView extends WatchUi.WatchFace {
-    // Each row: background, ink, accent. All from the 64-color palette.
+    // Each row: leather, ink, seam. All from the 64-color palette.
     private const WAYS = [
-        [0xAA0000, 0xFFFFFF, 0x000055], // Home Red
+        [0xFFFFFF, 0x000055, 0xAA0000], // Classic White
         [0xAAAAAA, 0x000055, 0xAA0000], // Road Gray
         [0x000055, 0xFFFFFF, 0xFF0000], // Navy
-        [0xFFFFAA, 0xAA0000, 0x000055], // Cream Throwback
-        [0x55AAFF, 0x000055, 0xAA0000], // Powder Blue
+        [0xFFFFAA, 0x000055, 0xAA0000], // Cream Throwback
+        [0xAAFFFF, 0x000055, 0xAA0000], // Powder Blue
         [0x000000, 0xFFFFFF, 0xAA0000]  // Midnight
     ];
 
@@ -59,7 +59,10 @@ class CardinalsView extends WatchUi.WatchFace {
 
         dc.setColor(ink, bg);
         dc.clear();
-        drawDial(dc, cx, cy, r, ink, accent);
+        drawSeam(dc, cx - r * 1.55, cy, r, 90, accent);
+        drawSeam(dc, cx + r * 1.55, cy, r, 270, accent);
+        var analog = readSetting("Style", 2) == 0;
+        drawDial(dc, cx, cy, r, ink, accent, analog);
 
         if (readSetting("Style", 2) == 0) {
             drawAnalog(dc, cx, cy, r, clock, ink, accent, bg);
@@ -96,12 +99,12 @@ class CardinalsView extends WatchUi.WatchFace {
         return [cx + distance * Math.sin(a), cy - distance * Math.cos(a)];
     }
 
-    private function drawDial(dc as Dc, cx, cy, r, ink, accent) as Void {
+    private function drawDial(dc as Dc, cx, cy, r, ink, accent, ticks) as Void {
         dc.setColor(accent, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(r / 25);
         dc.drawCircle(cx, cy, r - r / 30);
 
-        for (var i = 0; i < 60; i++) {
+        for (var i = 0; ticks && i < 60; i++) {
             var major = (i % 5 == 0);
             var from = point(cx, cy, i * 6, r * 0.90);
             var to = point(cx, cy, i * 6, r * (major ? 0.82 : 0.87));
@@ -138,50 +141,37 @@ class CardinalsView extends WatchUi.WatchFace {
         return value.toString() + unit;
     }
 
-    // A baseball with the date, temperature and battery between the seams.
-    private function drawBall(dc as Dc, cx, cy, r) as Void {
-        var y = cy + r * 0.45;
-        dc.setColor(0xFFFFFF, Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(cx, y, r * 0.35);
-        dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(r / 80 + 1);
-        dc.drawCircle(cx, y, r * 0.35);
-
-        drawSeam(dc, cx - r * 0.56, y, r, 90);
-        drawSeam(dc, cx + r * 0.56, y, r, 270);
-
-        var font = Graphics.FONT_XTINY;
-        text(dc, cx, y - r * 0.16, font, dateLine(), 0x000055);
-        text(dc, cx, y, font, temperatureLine(), 0x000055);
-        text(dc, cx, y + r * 0.16, font, batteryLine(), 0x000055);
-    }
-
-    // Red seam with stitches: part of a circle, centred outside the ball, facing inward.
-    private function drawSeam(dc as Dc, x, y, r, facing) as Void {
-        dc.setColor(0xAA0000, Graphics.COLOR_TRANSPARENT);
+    // The whole dial is a baseball: a stitched seam curving down each side.
+    private function drawSeam(dc as Dc, x, y, r, facing, color as Number) as Void {
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(r / 90 + 1);
-        var last = point(x, y, facing - 32, r * 0.34);
-        for (var i = -4; i <= 4; i++) {
-            var angle = facing + i * 8;
-            var at = point(x, y, angle, r * 0.34);
+        var last = point(x, y, facing - 40, r * 0.80);
+        for (var i = -5; i < 5; i++) {
+            var at = point(x, y, facing + (i + 1) * 8, r * 0.80);
             dc.drawLine(last[0], last[1], at[0], at[1]);
-            var inner = point(x, y, angle + 3, r * 0.31);
-            var outer = point(x, y, angle + 3, r * 0.37);
-            if (i < 4) {
-                dc.drawLine(inner[0], inner[1], outer[0], outer[1]);
-            }
+            var inner = point(x, y, facing + i * 8 + 4, r * 0.755);
+            var outer = point(x, y, facing + i * 8 + 4, r * 0.845);
+            dc.drawLine(inner[0], inner[1], outer[0], outer[1]);
             last = at;
         }
     }
 
+    // Date, temperature and battery, one per line.
+    private function drawStats(dc as Dc, cx, y, gap, color as Number) as Void {
+        var font = Graphics.FONT_XTINY;
+        text(dc, cx, y, font, dateLine(), color);
+        text(dc, cx, y + gap, font, temperatureLine(), color);
+        text(dc, cx, y + gap * 2, font, batteryLine(), color);
+    }
+
     private function drawAnalog(dc as Dc, cx, cy, r, clock, ink, accent, bg) as Void {
-        var numbers = ["12", "3", "", "9"]; // the ball sits at 6
+        var numbers = ["12", "3", "6", "9"];
         for (var i = 0; i < 4; i++) {
-            var at = point(cx, cy, i * 90, r * 0.68);
+            var at = point(cx, cy, i * 90, r * 0.64);
             text(dc, at[0], at[1], Graphics.FONT_MEDIUM, numbers[i], ink);
         }
         drawBadge(dc, cx, cy - r * 0.34, r, 0.34, ink);
-        drawBall(dc, cx, cy, r);
+        drawStats(dc, cx, cy + r * 0.18, r * 0.15, ink);
 
         drawHand(dc, cx, cy, (clock.hour % 12) * 30 + clock.min / 2.0, r * 0.48, r * 0.070, ink);
         drawHand(dc, cx, cy, clock.min * 6, r * 0.74, r * 0.045, ink);
@@ -223,7 +213,7 @@ class CardinalsView extends WatchUi.WatchFace {
     private function drawDigital(dc as Dc, cx, cy, r, clock, ink, accent, bg) as Void {
         drawBadge(dc, cx, cy - r * 0.57, r, 0.44, ink);
         text(dc, cx, cy - r * 0.10, Graphics.FONT_NUMBER_HOT, timeString(clock), ink);
-        drawBall(dc, cx, cy, r);
+        drawStats(dc, cx, cy + r * 0.30, r * 0.17, ink);
     }
 
     private function drawAlwaysOn(dc as Dc, clock) as Void {

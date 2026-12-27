@@ -3,8 +3,8 @@
 Made for the fēnix 9 family; other models are listed in `manifest.xml`.
 Fan-made, not affiliated with or endorsed by the St. Louis Cardinals or MLB.
 
-Time, with the date, temperature and battery on a baseball.
-Colorways: Home Red, Road Gray, Navy, Cream Throwback, Powder Blue, Midnight.
+The dial is a giant stitched baseball, with the time, date, temperature and battery.
+Colorways: Classic White, Road Gray, Navy, Cream Throwback, Powder Blue, Midnight.
 Styles: analog or digital (default), chosen in the watch face's settings on the watch.
 
 Temperature is the outdoor weather synced from your phone, and shows `--` until

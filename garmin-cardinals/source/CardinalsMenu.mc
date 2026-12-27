@@ -6,7 +6,7 @@ import Toybox.WatchUi;
 module Choices {
     function names(key as String) as Array<String> {
         if (key.equals("Colorway")) {
-            return ["Home Red", "Road Gray", "Navy", "Cream Throwback", "Powder Blue", "Midnight"];
+            return ["Classic White", "Road Gray", "Navy", "Cream Throwback", "Powder Blue", "Midnight"];
         }
         return ["Analog", "Digital"];
     }
