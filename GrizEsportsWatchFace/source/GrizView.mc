@@ -214,22 +214,20 @@ class GrizView extends WatchUi.WatchFace {
         dc.drawCircle(tx(281), ty(342), ts(4));
         dc.drawCircle(tx(299), ty(342), ts(4));
 
-        // Readouts, stacked: battery on top, heart rate below.
+        // Readouts, stacked: icons share one column and values share one left edge.
         var bat = System.getSystemStats().battery.toNumber();
-        drawBatteryIcon(dc, 203, 324, bat, p);
-        readout(dc, 238, 324, bat.format("%d"), "%", p);
+        drawBatteryIcon(dc, 197, 324, bat, p);
+        readout(dc, 219, 324, bat.format("%d"), "%", p);
 
         var hr = heartRate();
-        drawHeartIcon(dc, 203, 359, p);
-        readout(dc, 238, 360, hr == null ? "--" : hr.format("%d"), "", p);
+        drawHeartIcon(dc, 197, 358, p);
+        readout(dc, 219, 360, hr == null ? "--" : hr.format("%d"), "", p);
     }
 
     private function readout(dc as Dc, cx as Number, y as Number, value as String, unit as String, p as Array) as Void {
         var J = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
         var wv = dc.getTextWidthInPixels(value, _fData);
-        var wu = 0;
-        if (unit.length() > 0) { wu = dc.getTextWidthInPixels(unit, _fUnit) + 1; }
-        var x = tx(cx) - (wv + wu) / 2;
+        var x = tx(cx);
         dc.setColor(p[6], Graphics.COLOR_TRANSPARENT);
         dc.drawText(x, ty(y), _fData, value, J);
         if (unit.length() > 0) {
