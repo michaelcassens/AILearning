@@ -14,16 +14,26 @@ import Toybox.WatchUi;
 // game controller under it that holds battery % and heart rate.
 // Coordinates are authored on a 454 x 454 grid and scaled to the real screen.
 //
-// Palette order: background, time, date, controller body, controller outline, icons, values, muted,
-//                texture light, texture dark, pixel ring
+// Palette order: background, time, AM/PM, controller body, controller outline, icons, values, muted,
+//                texture light, texture dark, ring,
+//                lower date, lower background, lower texture light, lower texture dark, lower ring
+// The background is two-tone: the top color above the stair-step line, the lower color below it.
 const PALETTES = [
-    [0x6D0029, 0xF4EFE9, 0xD9B8C4, 0x2B0011, 0xD0D1D6, 0xD0D1D6, 0xF4EFE9, 0xB7A0A8, 0x7E0A35, 0x5B0022, 0x84103F],  // 0: Maroon
-    [0xE06E0C, 0x141414, 0x4A2606, 0x16120E, 0x16120E, 0xF08A2C, 0xF4EFE9, 0xA9A6A2, 0xEA7C1A, 0xCB610A, 0x4A2606],  // 1: Orange
-    [0x000000, 0xE6E7EA, 0x8E9096, 0x1A1A1D, 0x8E9096, 0xC0476E, 0xE6E7EA, 0x8E9096, 0x1B1B21, 0x0B0B0D, 0x34343A]   // 2: Black and Silver
+    // 0: Maroon over Black
+    [0x6D0029, 0xF4EFE9, 0xD9B8C4, 0x2B0011, 0xD0D1D6, 0xD0D1D6, 0xF4EFE9, 0xB7A0A8, 0x7E0A35, 0x5B0022, 0x84103F,
+     0xD9B8C4, 0x1C0009, 0x2A0010, 0x120005, 0x6A1033],
+    // 1: Orange over Maroon
+    [0xE06E0C, 0x141414, 0x4A2606, 0x16120E, 0x16120E, 0xF08A2C, 0xF4EFE9, 0xA9A6A2, 0xEA7C1A, 0xCB610A, 0xB85A0A,
+     0xF2C9A4, 0x6D0029, 0x7E0A35, 0x5B0022, 0x9C1649],
+    // 2: Black over Charcoal
+    [0x000000, 0xE6E7EA, 0x8E9096, 0x1A1A1D, 0x8E9096, 0xC0476E, 0xE6E7EA, 0x8E9096, 0x1B1B21, 0x0B0B0D, 0x34343A,
+     0xB4B6BC, 0x26262B, 0x2F2F35, 0x1D1D21, 0x4A4A52]
 ];
 
-const CK = 1.1;   // controller scale
-const CY = 352;    // controller vertical center on the 454 grid
+const SPLIT_Y = 267;   // top of the lower color band (grid units)
+
+const CK = 1.0;   // controller scale
+const CY = 342;    // controller vertical center on the 454 grid
 
 class GrizView extends WatchUi.WatchFace {
 
@@ -37,9 +47,10 @@ class GrizView extends WatchUi.WatchFace {
     private var _texLight as Array = [];
     private var _texDark as Array = [];
     private var _ring as Array = [];
-
-    private var _leftGrip as Array = [];
-    private var _rightGrip as Array = [];
+    private var _texLight2 as Array = [];
+    private var _texDark2 as Array = [];
+    private var _ring2 as Array = [];
+    private var _edge as Array = [];
 
     private var _fTime = Graphics.FONT_NUMBER_HOT;
     private var _fAmpm = Graphics.FONT_SMALL;
@@ -58,8 +69,8 @@ class GrizView extends WatchUi.WatchFace {
             var face = ["RobotoCondensedBold", "RobotoCondensedRegular", "RobotoRegular"];
             var fTime = Graphics.getVectorFont({:face => face, :size => px(136)});
             var fAmpm = Graphics.getVectorFont({:face => face, :size => px(32)});
-            var fData = Graphics.getVectorFont({:face => face, :size => px(26)});
-            var fUnit = Graphics.getVectorFont({:face => face, :size => px(17)});
+            var fData = Graphics.getVectorFont({:face => face, :size => px(24)});
+            var fUnit = Graphics.getVectorFont({:face => face, :size => px(16)});
             var fDate = Graphics.getVectorFont({:face => face, :size => px(22)});
             if (fTime != null) { _fTime = fTime; }
             if (fAmpm != null) { _fAmpm = fAmpm; }
@@ -69,14 +80,6 @@ class GrizView extends WatchUi.WatchFace {
         }
 
         buildTexture();
-
-        var lg = [150, 352, 152, 384, 162, 396, 180, 396, 190, 382, 190, 352];
-        _leftGrip = [];
-        _rightGrip = [];
-        for (var i = 0; i < lg.size(); i += 2) {
-            _leftGrip.add([tx(lg[i]), ty(lg[i + 1])]);
-            _rightGrip.add([tx(454 - lg[i]), ty(lg[i + 1])]);
-        }
     }
 
     function onEnterSleep() as Void {
@@ -107,9 +110,15 @@ class GrizView extends WatchUi.WatchFace {
 
         dc.setColor(p[0], p[0]);
         dc.clear();
+        dc.setColor(p[12], p[12]);
+        dc.fillRectangle(0, px(SPLIT_Y), dc.getWidth(), dc.getHeight() - px(SPLIT_Y));
+        fillBlocks(dc, _edge, p[12]);
         fillBlocks(dc, _texLight, p[8]);
         fillBlocks(dc, _texDark, p[9]);
         fillBlocks(dc, _ring, p[10]);
+        fillBlocks(dc, _texLight2, p[13]);
+        fillBlocks(dc, _texDark2, p[14]);
+        fillBlocks(dc, _ring2, p[15]);
         drawLogo(dc, ci, p);
         drawTime(dc, p, timeStr, ampm);
         drawController(dc, p);
@@ -117,12 +126,16 @@ class GrizView extends WatchUi.WatchFace {
 
     // ---------------------------------------------------------------- helpers
 
-    // Pixel-block texture: scattered lighter and darker blocks, plus a stepped pixel ring at the edge.
-    // Blocks are skipped where the logo plate sits.
+    // Pixel-block texture: scattered lighter and darker blocks, a stepped pixel ring at the edge, and a
+    // stair-step line where the two background tones meet. Blocks are skipped where the logo plate sits.
     private function buildTexture() as Void {
         _texLight = [];
         _texDark = [];
         _ring = [];
+        _texLight2 = [];
+        _texDark2 = [];
+        _ring2 = [];
+        _edge = [];
         for (var j = 0; j < 29; j++) {
             for (var i = 0; i < 29; i++) {
                 var x = -5 + 16 * i;
@@ -131,19 +144,30 @@ class GrizView extends WatchUi.WatchFace {
                 var dy = y + 7.5 - 227.0;
                 var d = Math.sqrt(dx * dx + dy * dy);
                 if (d > 226.0) { continue; }
+                var lower = (y >= SPLIT_Y);
                 if (d >= 213.0) {
-                    _ring.add(px(x));
-                    _ring.add(px(y));
+                    if (lower) {
+                        _ring2.add(px(x));
+                        _ring2.add(px(y));
+                    } else {
+                        _ring.add(px(x));
+                        _ring.add(px(y));
+                    }
+                    continue;
+                }
+                if ((y + 16 == SPLIT_Y && i % 2 == 0) || (y + 32 == SPLIT_Y && i % 4 == 0)) {
+                    _edge.add(px(x));
+                    _edge.add(px(y));
                     continue;
                 }
                 if (x + 16 > 155 && x < 299 && y + 16 > 34 && y < 166) { continue; }
                 var v = (i * i * 31 + j * j * 17 + i * j * 13 + i * 7 + j * 11) % 53;
                 if (v < 3) {
-                    _texLight.add(px(x));
-                    _texLight.add(px(y));
+                    if (lower) { _texLight2.add(px(x)); _texLight2.add(px(y)); }
+                    else { _texLight.add(px(x)); _texLight.add(px(y)); }
                 } else if (v < 6) {
-                    _texDark.add(px(x));
-                    _texDark.add(px(y));
+                    if (lower) { _texDark2.add(px(x)); _texDark2.add(px(y)); }
+                    else { _texDark.add(px(x)); _texDark.add(px(y)); }
                 }
             }
         }
@@ -219,66 +243,70 @@ class GrizView extends WatchUi.WatchFace {
 
         var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
         var dateStr = Lang.format("$1$  $2$ $3$", [info.day_of_week, info.day.format("%d"), info.month]).toUpper();
-        dc.setColor(p[2], Graphics.COLOR_TRANSPARENT);
+        dc.setColor(p[11], Graphics.COLOR_TRANSPARENT);
         dc.drawText(cx, px(284), _fDate, dateStr, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     // --------------------------------------------------------------- controller
 
-    // Filled polygon with an outline (outline color, then the body color on top).
-    private function outlinedPoly(dc as Dc, pts as Array, p as Array) as Void {
-        dc.setColor(p[4], Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(pts);
-        dc.setPenWidth(3);
-        var n = pts.size();
-        for (var i = 0; i < n; i++) {
-            var a = pts[i] as Array;
-            var b = pts[(i + 1) % n] as Array;
-            dc.drawLine(a[0], a[1], b[0], b[1]);
-        }
-        dc.setPenWidth(1);
-        dc.setColor(p[3], Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(pts);
-    }
-
-    private function outlinedRound(dc as Dc, x as Number, y as Number, w as Number, h as Number, r as Number, p as Array) as Void {
+    private function roundOutline(dc as Dc, x as Number, y as Number, w as Number, h as Number, r as Number, p as Array) as Void {
         dc.setColor(p[4], Graphics.COLOR_TRANSPARENT);
         dc.fillRoundedRectangle(tx(x) - 2, ty(y) - 2, ts(w) + 4, ts(h) + 4, ts(r) + 2);
+    }
+
+    private function roundFill(dc as Dc, x as Number, y as Number, w as Number, h as Number, r as Number, p as Array) as Void {
         dc.setColor(p[3], Graphics.COLOR_TRANSPARENT);
         dc.fillRoundedRectangle(tx(x), ty(y), ts(w), ts(h), ts(r));
     }
 
+    // A wide handheld (Steam Deck style): shoulder bumpers, a long body with grips, a center screen that
+    // shows the readouts, d-pad and thumbstick on the left, buttons and thumbstick on the right.
     private function drawController(dc as Dc, p as Array) as Void {
-        // Shoulder bumpers, grips, then the body.
-        outlinedRound(dc, 164, 296, 34, 12, 6, p);
-        outlinedRound(dc, 256, 296, 34, 12, 6, p);
-        outlinedPoly(dc, _leftGrip, p);
-        outlinedPoly(dc, _rightGrip, p);
-        outlinedRound(dc, 148, 306, 158, 72, 26, p);
-        // Re-cover the seams where the grips meet the body.
-        dc.setColor(p[3], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(tx(148), ty(306), ts(158), ts(72), ts(26));
-        dc.fillRectangle(tx(156), ty(360), ts(34), ts(18));
-        dc.fillRectangle(tx(264), ty(360), ts(34), ts(18));
+        // Outlines first, then fills, so the parts merge into one shape.
+        roundOutline(dc, 106, 304, 56, 10, 5, p);
+        roundOutline(dc, 292, 304, 56, 10, 5, p);
+        roundOutline(dc, 94, 344, 52, 54, 18, p);
+        roundOutline(dc, 308, 344, 52, 54, 18, p);
+        roundOutline(dc, 92, 314, 270, 68, 22, p);
+        roundFill(dc, 106, 304, 56, 10, 5, p);
+        roundFill(dc, 292, 304, 56, 10, 5, p);
+        roundFill(dc, 94, 344, 52, 54, 18, p);
+        roundFill(dc, 308, 344, 52, 54, 18, p);
+        roundFill(dc, 92, 314, 270, 68, 22, p);
 
-        // D-pad (left) and face buttons (right).
+        // Center screen.
+        dc.setColor(lerpColor(p[3], 0x000000, 0.5), Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(tx(170), ty(324), ts(114), ts(50), ts(6));
         dc.setColor(p[7], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(tx(160.5), ty(331), ts(7), ts(22), 1);
-        dc.fillRoundedRectangle(tx(153), ty(338.5), ts(22), ts(7), 1);
-        dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(tx(290), ty(333), ts(4));
-        dc.drawCircle(tx(290), ty(351), ts(4));
-        dc.drawCircle(tx(281), ty(342), ts(4));
-        dc.drawCircle(tx(299), ty(342), ts(4));
+        dc.drawRoundedRectangle(tx(170), ty(324), ts(114), ts(50), ts(6));
 
-        // Readouts, stacked: icons share one column and values share one left edge.
+        // D-pad and left stick.
+        dc.setColor(p[7], Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(tx(120.5), ty(330), ts(7), ts(20), 1);
+        dc.fillRoundedRectangle(tx(114), ty(336.5), ts(20), ts(7), 1);
+        dc.drawCircle(tx(136), ty(368), ts(10));
+        dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(tx(136), ty(368), ts(5));
+
+        // Face buttons and right stick.
+        dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(tx(330), ty(331), ts(4));
+        dc.drawCircle(tx(330), ty(349), ts(4));
+        dc.drawCircle(tx(321), ty(340), ts(4));
+        dc.drawCircle(tx(339), ty(340), ts(4));
+        dc.setColor(p[7], Graphics.COLOR_TRANSPARENT);
+        dc.drawCircle(tx(318), ty(368), ts(10));
+        dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(tx(318), ty(368), ts(5));
+
+        // Readouts on the screen: icons share one column, values share one left edge.
         var bat = System.getSystemStats().battery.toNumber();
-        drawBatteryIcon(dc, 197, 324, bat, p);
-        readout(dc, 219, 324, bat.format("%d"), "%", p);
+        drawBatteryIcon(dc, 189, 337, bat, p);
+        readout(dc, 205, 337, bat.format("%d"), "%", p);
 
         var hr = heartRate();
-        drawHeartIcon(dc, 197, 358, p);
-        readout(dc, 219, 360, hr == null ? "--" : hr.format("%d"), "", p);
+        drawHeartIcon(dc, 189, 361, p);
+        readout(dc, 205, 361, hr == null ? "--" : hr.format("%d"), "", p);
     }
 
     private function readout(dc as Dc, cx as Number, y as Number, value as String, unit as String, p as Array) as Void {
@@ -304,9 +332,9 @@ class GrizView extends WatchUi.WatchFace {
 
     private function drawHeartIcon(dc as Dc, x as Number, y as Number, p as Array) as Void {
         dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(tx(x - 3.5), ty(y - 2.3), ts(4.1));
-        dc.fillCircle(tx(x + 3.5), ty(y - 2.3), ts(4.1));
-        dc.fillPolygon([[tx(x - 7.4), ty(y - 1.1)], [tx(x + 7.4), ty(y - 1.1)], [tx(x), ty(y + 8)]]);
+        dc.fillCircle(tx(x - 3.5), ty(y - 3.3), ts(4.1));
+        dc.fillCircle(tx(x + 3.5), ty(y - 3.3), ts(4.1));
+        dc.fillPolygon([[tx(x - 7.4), ty(y - 2.1)], [tx(x + 7.4), ty(y - 2.1)], [tx(x), ty(y + 7)]]);
     }
 
     // ------------------------------------------------------------------- data
