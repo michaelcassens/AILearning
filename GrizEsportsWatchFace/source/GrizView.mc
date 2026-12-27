@@ -22,8 +22,8 @@ const PALETTES = [
     [0x000000, 0xE6E7EA, 0x8E9096, 0x1A1A1D, 0x8E9096, 0xC0476E, 0xE6E7EA, 0x8E9096, 0x1B1B21, 0x0B0B0D, 0x34343A]   // 2: Black and Silver
 ];
 
-const CK = 0.95;   // controller scale
-const CY = 346;    // controller vertical center on the 454 grid
+const CK = 1.1;   // controller scale
+const CY = 352;    // controller vertical center on the 454 grid
 
 class GrizView extends WatchUi.WatchFace {
 
@@ -58,8 +58,8 @@ class GrizView extends WatchUi.WatchFace {
             var face = ["RobotoCondensedBold", "RobotoCondensedRegular", "RobotoRegular"];
             var fTime = Graphics.getVectorFont({:face => face, :size => px(136)});
             var fAmpm = Graphics.getVectorFont({:face => face, :size => px(32)});
-            var fData = Graphics.getVectorFont({:face => face, :size => px(23)});
-            var fUnit = Graphics.getVectorFont({:face => face, :size => px(15)});
+            var fData = Graphics.getVectorFont({:face => face, :size => px(26)});
+            var fUnit = Graphics.getVectorFont({:face => face, :size => px(17)});
             var fDate = Graphics.getVectorFont({:face => face, :size => px(22)});
             if (fTime != null) { _fTime = fTime; }
             if (fAmpm != null) { _fAmpm = fAmpm; }
