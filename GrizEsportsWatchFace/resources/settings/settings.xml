@@ -1,0 +1,11 @@
+<resources>
+    <settings>
+        <setting propertyKey="@Properties.LogoColor" title="@Strings.LogoColorTitle">
+            <settingConfig type="list">
+                <listEntry value="0">@Strings.ColorMaroon</listEntry>
+                <listEntry value="1">@Strings.ColorOrange</listEntry>
+                <listEntry value="2">@Strings.ColorSilver</listEntry>
+            </settingConfig>
+        </setting>
+    </settings>
+</resources>

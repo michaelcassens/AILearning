@@ -1,0 +1,8 @@
+<resources>
+    <drawables>
+        <bitmap id="LauncherIcon" filename="launcher_icon.png"/>
+        <bitmap id="LogoMaroon" filename="logo_maroon.png"/>
+        <bitmap id="LogoOrange" filename="logo_orange.png"/>
+        <bitmap id="LogoSilver" filename="logo_silver.png"/>
+    </drawables>
+</resources>
