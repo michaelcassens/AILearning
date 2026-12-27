@@ -20,8 +20,8 @@ const PALETTES = [
     [0x000000, 0xE6E7EA, 0x8E9096, 0x1A1A1D, 0x8E9096, 0xC0476E, 0xE6E7EA, 0x8E9096]   // 2: Black and Silver
 ];
 
-const CK = 0.68;   // controller scale
-const CY = 338;    // controller vertical center on the 454 grid
+const CK = 0.85;   // controller scale
+const CY = 342;    // controller vertical center on the 454 grid
 
 class GrizView extends WatchUi.WatchFace {
 
@@ -51,8 +51,8 @@ class GrizView extends WatchUi.WatchFace {
             var face = ["RobotoCondensedBold", "RobotoCondensedRegular", "RobotoRegular"];
             var fTime = Graphics.getVectorFont({:face => face, :size => px(136)});
             var fAmpm = Graphics.getVectorFont({:face => face, :size => px(32)});
-            var fData = Graphics.getVectorFont({:face => face, :size => px(17)});
-            var fUnit = Graphics.getVectorFont({:face => face, :size => px(11)});
+            var fData = Graphics.getVectorFont({:face => face, :size => px(21)});
+            var fUnit = Graphics.getVectorFont({:face => face, :size => px(14)});
             var fDate = Graphics.getVectorFont({:face => face, :size => px(22)});
             if (fTime != null) { _fTime = fTime; }
             if (fAmpm != null) { _fAmpm = fAmpm; }
@@ -163,7 +163,7 @@ class GrizView extends WatchUi.WatchFace {
         var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
         var dateStr = Lang.format("$1$  $2$ $3$", [info.day_of_week, info.day.format("%d"), info.month]).toUpper();
         dc.setColor(p[2], Graphics.COLOR_TRANSPARENT);
-        dc.drawText(cx, px(288), _fDate, dateStr, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
+        dc.drawText(cx, px(284), _fDate, dateStr, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     // --------------------------------------------------------------- controller
