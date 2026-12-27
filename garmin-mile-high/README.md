@@ -6,7 +6,8 @@ affiliated with or endorsed by the Denver Broncos or the NFL.
 Colorways: Home Navy, Orange Crush, Road White, Royal Throwback, Midnight, Snowcap.
 Styles: analog or digital.
 
-**Not yet compiled or run on a watch or simulator.**
+**Status:** compiles with Connect IQ SDK 9.3.1 against a stand-in device file.
+Not yet built with a real watch profile or run on a watch or simulator.
 
 ## Build and install
 
