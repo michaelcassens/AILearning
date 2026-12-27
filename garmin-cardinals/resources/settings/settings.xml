@@ -1,0 +1,18 @@
+<settings>
+    <setting propertyKey="@Properties.Colorway" title="@Strings.ColorwayTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Red</listEntry>
+            <listEntry value="1">@Strings.Gray</listEntry>
+            <listEntry value="2">@Strings.Navy</listEntry>
+            <listEntry value="3">@Strings.Cream</listEntry>
+            <listEntry value="4">@Strings.Powder</listEntry>
+            <listEntry value="5">@Strings.Midnight</listEntry>
+        </settingConfig>
+    </setting>
+    <setting propertyKey="@Properties.Style" title="@Strings.StyleTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Analog</listEntry>
+            <listEntry value="1">@Strings.Digital</listEntry>
+        </settingConfig>
+    </setting>
+</settings>
