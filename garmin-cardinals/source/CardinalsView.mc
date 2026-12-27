@@ -19,19 +19,6 @@ class CardinalsView extends WatchUi.WatchFace {
         [0x000000, 0xFFFFFF, 0xAA0000]  // Midnight
     ];
 
-    // Two-tone dial, in the same order as WAYS: lower color, ink on it, trim.
-    private const LOWER = [
-        [0x000055, 0xFFFFFF, 0xFFFFFF],
-        [0xAA0000, 0xFFFFFF, 0xFFFFFF],
-        [0xAA0000, 0xFFFFFF, 0xFFFFFF],
-        [0xAA0000, 0xFFFFFF, 0x000055],
-        [0xAA0000, 0xFFFFFF, 0xFFFFFF],
-        [0xAA0000, 0xFFFFFF, 0xFFFFFF]
-    ];
-    private const SPLIT = 0.18; // of the radius, below center
-
-    private var _lowInk = 0;
-    private var _trim = 0;
     private var _asleep as Boolean = false;
 
     function initialize() {
@@ -72,13 +59,6 @@ class CardinalsView extends WatchUi.WatchFace {
 
         dc.setColor(ink, bg);
         dc.clear();
-        var lower = LOWER[readSetting("Colorway", LOWER.size())];
-        _lowInk = lower[1];
-        _trim = lower[2];
-        dc.setColor(lower[0], Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(0, cy + r * SPLIT, w, dc.getHeight());
-        dc.setColor(_trim, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(0, cy + r * SPLIT, w, r * 0.035);
         drawDial(dc, cx, cy, r, ink, accent);
 
         if (readSetting("Style", 2) == 0) {
@@ -117,7 +97,7 @@ class CardinalsView extends WatchUi.WatchFace {
     }
 
     private function drawDial(dc as Dc, cx, cy, r, ink, accent) as Void {
-        dc.setColor(_trim, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(accent, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(r / 25);
         dc.drawCircle(cx, cy, r - r / 30);
 
@@ -125,8 +105,7 @@ class CardinalsView extends WatchUi.WatchFace {
             var major = (i % 5 == 0);
             var from = point(cx, cy, i * 6, r * 0.90);
             var to = point(cx, cy, i * 6, r * (major ? 0.82 : 0.87));
-            var below = from[1] > cy + r * SPLIT;
-            dc.setColor(below ? _lowInk : (major ? accent : ink), Graphics.COLOR_TRANSPARENT);
+            dc.setColor(major ? accent : ink, Graphics.COLOR_TRANSPARENT);
             dc.setPenWidth(major ? r / 40 + 1 : 1);
             dc.drawLine(from[0], from[1], to[0], to[1]);
         }
@@ -199,20 +178,18 @@ class CardinalsView extends WatchUi.WatchFace {
         var numbers = ["12", "3", "", "9"]; // the ball sits at 6
         for (var i = 0; i < 4; i++) {
             var at = point(cx, cy, i * 90, r * 0.68);
-            text(dc, at[0], at[1], Graphics.FONT_MEDIUM, numbers[i], (i == 2) ? _lowInk : ink);
+            text(dc, at[0], at[1], Graphics.FONT_MEDIUM, numbers[i], ink);
         }
         drawBadge(dc, cx, cy - r * 0.34, r, 0.34, ink);
         drawBall(dc, cx, cy, r);
 
-        drawHand(dc, cx, cy, (clock.hour % 12) * 30 + clock.min / 2.0, r * 0.49, r * 0.090, bg);
-        drawHand(dc, cx, cy, clock.min * 6, r * 0.75, r * 0.065, bg);
         drawHand(dc, cx, cy, (clock.hour % 12) * 30 + clock.min / 2.0, r * 0.48, r * 0.070, ink);
         drawHand(dc, cx, cy, clock.min * 6, r * 0.74, r * 0.045, ink);
 
         // Seconds only while the watch is awake, when it redraws every second.
         if (!_asleep) {
             var tip = point(cx, cy, clock.sec * 6, r * 0.80);
-            dc.setColor(_trim, Graphics.COLOR_TRANSPARENT);
+            dc.setColor(accent, Graphics.COLOR_TRANSPARENT);
             dc.setPenWidth(r / 60 + 1);
             dc.drawLine(cx, cy, tip[0], tip[1]);
         }
