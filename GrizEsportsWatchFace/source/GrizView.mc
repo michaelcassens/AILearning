@@ -61,7 +61,7 @@ class GrizView extends WatchUi.WatchFace {
             if (fDate != null) { _fDate = fDate; }
         }
 
-        var lg = [136, 346, 138, 366, 148, 378, 168, 378, 178, 364, 178, 346];
+        var lg = [150, 352, 152, 384, 162, 396, 180, 396, 190, 382, 190, 352];
         _leftGrip = [];
         _rightGrip = [];
         for (var i = 0; i < lg.size(); i += 2) {
@@ -193,35 +193,35 @@ class GrizView extends WatchUi.WatchFace {
 
     private function drawController(dc as Dc, p as Array) as Void {
         // Shoulder bumpers, grips, then the body.
-        outlinedRound(dc, 150, 310, 40, 12, 6, p);
-        outlinedRound(dc, 264, 310, 40, 12, 6, p);
+        outlinedRound(dc, 164, 296, 34, 12, 6, p);
+        outlinedRound(dc, 256, 296, 34, 12, 6, p);
         outlinedPoly(dc, _leftGrip, p);
         outlinedPoly(dc, _rightGrip, p);
-        outlinedRound(dc, 132, 320, 190, 44, 22, p);
+        outlinedRound(dc, 148, 306, 158, 72, 26, p);
         // Re-cover the seams where the grips meet the body.
         dc.setColor(p[3], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(tx(132), ty(320), ts(190), ts(44), ts(22));
-        dc.fillRectangle(tx(144), ty(352), ts(30), ts(12));
-        dc.fillRectangle(tx(280), ty(352), ts(30), ts(12));
+        dc.fillRoundedRectangle(tx(148), ty(306), ts(158), ts(72), ts(26));
+        dc.fillRectangle(tx(156), ty(360), ts(34), ts(18));
+        dc.fillRectangle(tx(264), ty(360), ts(34), ts(18));
 
         // D-pad (left) and face buttons (right).
         dc.setColor(p[7], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(tx(147), ty(331), ts(7), ts(22), 1);
-        dc.fillRoundedRectangle(tx(139.5), ty(338.5), ts(22), ts(7), 1);
+        dc.fillRoundedRectangle(tx(160.5), ty(331), ts(7), ts(22), 1);
+        dc.fillRoundedRectangle(tx(153), ty(338.5), ts(22), ts(7), 1);
         dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(tx(304), ty(333), ts(4));
-        dc.drawCircle(tx(304), ty(351), ts(4));
-        dc.drawCircle(tx(295), ty(342), ts(4));
-        dc.drawCircle(tx(313), ty(342), ts(4));
+        dc.fillCircle(tx(290), ty(333), ts(4));
+        dc.drawCircle(tx(290), ty(351), ts(4));
+        dc.drawCircle(tx(281), ty(342), ts(4));
+        dc.drawCircle(tx(299), ty(342), ts(4));
 
-        // Readouts: icon on top, value below.
+        // Readouts, stacked: battery on top, heart rate below.
         var bat = System.getSystemStats().battery.toNumber();
-        drawBatteryIcon(dc, 199, 333, bat, p);
-        readout(dc, 199, 352, bat.format("%d"), "%", p);
+        drawBatteryIcon(dc, 203, 324, bat, p);
+        readout(dc, 238, 324, bat.format("%d"), "%", p);
 
         var hr = heartRate();
-        drawHeartIcon(dc, 257, 333, p);
-        readout(dc, 257, 352, hr == null ? "--" : hr.format("%d"), "", p);
+        drawHeartIcon(dc, 203, 359, p);
+        readout(dc, 238, 360, hr == null ? "--" : hr.format("%d"), "", p);
     }
 
     private function readout(dc as Dc, cx as Number, y as Number, value as String, unit as String, p as Array) as Void {
