@@ -7,6 +7,7 @@ import Toybox.SensorHistory;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
+import Toybox.Weather;
 import Toybox.WatchUi;
 
 class MileHighView extends WatchUi.WatchFace {
@@ -158,21 +159,34 @@ class MileHighView extends WatchUi.WatchFace {
     }
 
     private function hereLine() as String {
-        return "NOW " + elevationText(altitudeMeters());
+        return "ELEVATION " + elevationText(altitudeMeters());
     }
 
     // The Mile High City: 5,280 ft.
     private function denverLine() as String {
-        return "DENVER " + elevationText(1609.344);
+        return elevationText(1609.344);
     }
 
     private function batteryLine() as String {
-        var stats = System.getSystemStats();
-        var line = "BATT " + stats.battery.toNumber().toString() + "%";
-        if ((stats has :batteryInDays) && stats.batteryInDays != null) {
-            line += " " + stats.batteryInDays.toNumber().toString() + "D";
+        return "BATT " + System.getSystemStats().battery.toNumber().toString() + "%";
+    }
+
+    // Outdoor temperature from the watch's weather data, synced from the phone.
+    private function temperatureLine() as String {
+        var celsius = null;
+        if (Toybox has :Weather) {
+            var now = Weather.getCurrentConditions();
+            if (now != null) {
+                celsius = now.temperature;
+            }
         }
-        return line;
+        var fahrenheit = System.getDeviceSettings().temperatureUnits == System.UNIT_STATUTE;
+        var unit = fahrenheit ? "°F" : "°C";
+        if (celsius == null) {
+            return "--" + unit;
+        }
+        var value = Math.round(fahrenheit ? celsius * 1.8 + 32 : celsius * 1.0).toNumber();
+        return value.toString() + unit;
     }
 
     private function drawAnalog(dc as Dc, cx, cy, r, clock, ink, accent, bg) as Void {
@@ -181,11 +195,11 @@ class MileHighView extends WatchUi.WatchFace {
             var at = point(cx, cy, i * 90, r * 0.68);
             text(dc, at[0], at[1], Graphics.FONT_MEDIUM, numbers[i], ink);
         }
-        drawTeamName(dc, cx, cy - r * 0.32, r, ink);
-        text(dc, cx, cy - r * 0.13, Graphics.FONT_XTINY, batteryLine(), ink);
+        drawTeamName(dc, cx, cy - r * 0.36, r, ink);
+        text(dc, cx, cy - r * 0.18, Graphics.FONT_XTINY, denverLine(), ink);
         text(dc, cx, cy + r * 0.18, Graphics.FONT_XTINY, dateLine(), ink);
-        text(dc, cx, cy + r * 0.33, Graphics.FONT_XTINY, hereLine(), ink);
-        text(dc, cx, cy + r * 0.48, Graphics.FONT_XTINY, denverLine(), ink);
+        text(dc, cx, cy + r * 0.32, Graphics.FONT_XTINY, hereLine(), ink);
+        text(dc, cx, cy + r * 0.47, Graphics.FONT_XTINY, temperatureLine() + "  " + batteryLine(), ink);
 
         drawHand(dc, cx, cy, (clock.hour % 12) * 30 + clock.min / 2.0, r * 0.48, r * 0.070, ink);
         drawHand(dc, cx, cy, clock.min * 6, r * 0.74, r * 0.045, ink);
@@ -225,14 +239,15 @@ class MileHighView extends WatchUi.WatchFace {
     }
 
     private function drawDigital(dc as Dc, cx, cy, r, clock, ink, accent) as Void {
-        drawTeamName(dc, cx, cy - r * 0.58, r, ink);
-        text(dc, cx, cy - r * 0.22, Graphics.FONT_NUMBER_HOT, timeString(clock), ink);
+        drawTeamName(dc, cx, cy - r * 0.60, r, ink);
+        text(dc, cx, cy - r * 0.41, Graphics.FONT_XTINY, denverLine(), ink);
+        text(dc, cx, cy - r * 0.13, Graphics.FONT_NUMBER_HOT, timeString(clock), ink);
         dc.setColor(accent, Graphics.COLOR_TRANSPARENT);
-        dc.fillRectangle(cx - r * 0.35, cy + r * 0.04, r * 0.70, r * 0.035);
-        text(dc, cx, cy + r * 0.18, Graphics.FONT_XTINY, dateLine(), ink);
-        text(dc, cx, cy + r * 0.34, Graphics.FONT_XTINY, hereLine(), ink);
-        text(dc, cx, cy + r * 0.49, Graphics.FONT_XTINY, denverLine(), ink);
-        text(dc, cx, cy + r * 0.64, Graphics.FONT_XTINY, batteryLine(), ink);
+        dc.fillRectangle(cx - r * 0.35, cy + r * 0.11, r * 0.70, r * 0.035);
+        text(dc, cx, cy + r * 0.24, Graphics.FONT_XTINY, dateLine(), ink);
+        text(dc, cx, cy + r * 0.39, Graphics.FONT_XTINY, hereLine(), ink);
+        text(dc, cx, cy + r * 0.53, Graphics.FONT_XTINY, temperatureLine(), ink);
+        text(dc, cx, cy + r * 0.67, Graphics.FONT_XTINY, batteryLine(), ink);
     }
 
     private function drawAlwaysOn(dc as Dc, clock) as Void {

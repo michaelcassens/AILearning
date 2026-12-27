@@ -32,9 +32,11 @@ Edit Application.Properties data.
 Open the watch face list, choose Denver Broncos and open its settings. Press
 Colorway or Style to step to the next choice. The default is Home Navy digital.
 
-The face also shows the watch's current elevation, Denver's (5,280 ft) and
-battery percent with estimated days left. Elevation uses the watch's barometer,
-so calibrate the altimeter if it reads wrong.
+The face also shows Denver's elevation (5,280 ft) under the team name, the
+date, your current elevation, the current temperature and battery percent.
+Temperature is the outdoor weather synced from your phone, so it shows `--`
+until the watch has weather data. Elevation uses the watch's barometer, so
+calibrate the altimeter if it reads wrong.
 
 On a sideloaded face, the Garmin Connect phone app may not offer the settings.
 Use the on-watch menu instead. To change the default, edit `resources/settings/properties.xml` and rebuild.
