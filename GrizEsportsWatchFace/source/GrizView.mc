@@ -3,6 +3,7 @@ import Toybox.ActivityMonitor;
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
+import Toybox.Math;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
@@ -13,11 +14,12 @@ import Toybox.WatchUi;
 // game controller under it that holds battery % and heart rate.
 // Coordinates are authored on a 454 x 454 grid and scaled to the real screen.
 //
-// Palette order: background, time, date, controller body, controller outline, icons, values, muted
+// Palette order: background, time, date, controller body, controller outline, icons, values, muted,
+//                texture light, texture dark, pixel ring
 const PALETTES = [
-    [0x6D0029, 0xF4EFE9, 0xD9B8C4, 0x2B0011, 0xD0D1D6, 0xD0D1D6, 0xF4EFE9, 0xB7A0A8],  // 0: Maroon
-    [0xE06E0C, 0x141414, 0x4A2606, 0x16120E, 0x16120E, 0xF08A2C, 0xF4EFE9, 0xA9A6A2],  // 1: Orange
-    [0x000000, 0xE6E7EA, 0x8E9096, 0x1A1A1D, 0x8E9096, 0xC0476E, 0xE6E7EA, 0x8E9096]   // 2: Black and Silver
+    [0x6D0029, 0xF4EFE9, 0xD9B8C4, 0x2B0011, 0xD0D1D6, 0xD0D1D6, 0xF4EFE9, 0xB7A0A8, 0x7E0A35, 0x5B0022, 0x84103F],  // 0: Maroon
+    [0xE06E0C, 0x141414, 0x4A2606, 0x16120E, 0x16120E, 0xF08A2C, 0xF4EFE9, 0xA9A6A2, 0xEA7C1A, 0xCB610A, 0x4A2606],  // 1: Orange
+    [0x000000, 0xE6E7EA, 0x8E9096, 0x1A1A1D, 0x8E9096, 0xC0476E, 0xE6E7EA, 0x8E9096, 0x1B1B21, 0x0B0B0D, 0x34343A]   // 2: Black and Silver
 ];
 
 const CK = 0.95;   // controller scale
@@ -30,6 +32,11 @@ class GrizView extends WatchUi.WatchFace {
 
     private var _logo = null;
     private var _logoIndex as Number = -1;
+
+    // 8-bit background: blocks on a 16 px grid, stored as flat [x, y, x, y, ...] lists.
+    private var _texLight as Array = [];
+    private var _texDark as Array = [];
+    private var _ring as Array = [];
 
     private var _leftGrip as Array = [];
     private var _rightGrip as Array = [];
@@ -60,6 +67,8 @@ class GrizView extends WatchUi.WatchFace {
             if (fUnit != null) { _fUnit = fUnit; }
             if (fDate != null) { _fDate = fDate; }
         }
+
+        buildTexture();
 
         var lg = [150, 352, 152, 384, 162, 396, 180, 396, 190, 382, 190, 352];
         _leftGrip = [];
@@ -98,12 +107,55 @@ class GrizView extends WatchUi.WatchFace {
 
         dc.setColor(p[0], p[0]);
         dc.clear();
-        drawLogo(dc, ci);
+        fillBlocks(dc, _texLight, p[8]);
+        fillBlocks(dc, _texDark, p[9]);
+        fillBlocks(dc, _ring, p[10]);
+        drawLogo(dc, ci, p);
         drawTime(dc, p, timeStr, ampm);
         drawController(dc, p);
     }
 
     // ---------------------------------------------------------------- helpers
+
+    // Pixel-block texture: scattered lighter and darker blocks, plus a stepped pixel ring at the edge.
+    // Blocks are skipped where the logo plate sits.
+    private function buildTexture() as Void {
+        _texLight = [];
+        _texDark = [];
+        _ring = [];
+        for (var j = 0; j < 29; j++) {
+            for (var i = 0; i < 29; i++) {
+                var x = -5 + 16 * i;
+                var y = -5 + 16 * j;
+                var dx = x + 7.5 - 227.0;
+                var dy = y + 7.5 - 227.0;
+                var d = Math.sqrt(dx * dx + dy * dy);
+                if (d > 226.0) { continue; }
+                if (d >= 213.0) {
+                    _ring.add(px(x));
+                    _ring.add(px(y));
+                    continue;
+                }
+                if (x + 16 > 155 && x < 299 && y + 16 > 34 && y < 166) { continue; }
+                var v = (i * i * 31 + j * j * 17 + i * j * 13 + i * 7 + j * 11) % 53;
+                if (v < 3) {
+                    _texLight.add(px(x));
+                    _texLight.add(px(y));
+                } else if (v < 6) {
+                    _texDark.add(px(x));
+                    _texDark.add(px(y));
+                }
+            }
+        }
+    }
+
+    private function fillBlocks(dc as Dc, list as Array, color as Number) as Void {
+        var sz = px(15);
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        for (var k = 0; k < list.size(); k += 2) {
+            dc.fillRectangle(list[k], list[k + 1], sz, sz);
+        }
+    }
 
     private function px(v as Numeric) as Number {
         return (v * _s).toNumber();
@@ -129,7 +181,7 @@ class GrizView extends WatchUi.WatchFace {
     // ------------------------------------------------------------------- logo
 
     // Small logo picture (120 x 108), pre-drawn on the colorway's background color.
-    private function drawLogo(dc as Dc, ci as Number) as Void {
+    private function drawLogo(dc as Dc, ci as Number, p as Array) as Void {
         if (_logo == null || _logoIndex != ci) {
             _logo = null;
             if (ci == 1) {
@@ -141,6 +193,11 @@ class GrizView extends WatchUi.WatchFace {
             }
             _logoIndex = ci;
         }
+        // Framed plate so the logo picture (which has a solid background) sits cleanly on the texture.
+        dc.setColor(p[10], Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(px(163), px(42), px(128), px(116), px(8));
+        dc.setColor(p[0], Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(px(165), px(44), px(124), px(112), px(6));
         dc.drawScaledBitmap(px(167), px(46), px(120), px(108), _logo);
     }
 

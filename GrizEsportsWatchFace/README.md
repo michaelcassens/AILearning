@@ -1,6 +1,6 @@
 # Griz Esports (Garmin Fenix 8 Pro watch face)
 
-A solid colorway background, a small Griz Esports logo above the large 12-hour time (with leading zero,
+A colorway background with an 8-bit pixel-block texture and stepped pixel ring, a small Griz Esports logo above the large 12-hour time (with leading zero,
 e.g. 08:42 AM), the date below it, and a compact game controller that holds battery % and heart rate (bpm).
 
 ## Choices
