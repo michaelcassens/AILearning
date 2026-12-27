@@ -1,10 +1,10 @@
 # Griz Esports (Garmin Fenix 8 Pro watch face)
 
-A two-tone colorway background (stair-step split) with an 8-bit pixel-block texture and stepped pixel ring, a small Griz Esports logo above the large 12-hour time (with leading zero,
+A stepped, dithered gradient background (top color to bottom color) with an 8-bit pixel-block texture and stepped pixel ring, a small Griz Esports logo above the large 12-hour time (with leading zero,
 e.g. 08:42 AM), the date below it, and a wide Steam Deck-style handheld whose center screen shows battery % and heart rate (bpm).
 
 ## Choices
-- **Colorway:** Maroon over Black (white logo), Orange over Maroon (black logo) or Black over Charcoal (silver logo).
+- **Colorway:** Maroon to Black (white logo), Orange to Burnt Orange (black logo) or Black to Charcoal (silver logo).
   Change it in the watch face's Settings in the Connect IQ / Garmin Connect app, or **tap the watch face** to
   cycle through them (this works for sideloaded copies, which usually don't show settings in the phone app).
 

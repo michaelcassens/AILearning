@@ -14,23 +14,17 @@ import Toybox.WatchUi;
 // game controller under it that holds battery % and heart rate.
 // Coordinates are authored on a 454 x 454 grid and scaled to the real screen.
 //
-// Palette order: background, time, AM/PM, controller body, controller outline, icons, values, muted,
-//                texture light, texture dark, ring,
-//                lower date, lower background, lower texture light, lower texture dark, lower ring
-// The background is two-tone: the top color above the stair-step line, the lower color below it.
+// Palette order: top background, time, AM/PM, controller body, controller outline, icons, values, muted,
+//                (unused), (unused), ring, date, bottom background
+// The background is a stepped (pixel-banded, dithered) gradient from the top color to the bottom color.
 const PALETTES = [
-    // 0: Maroon over Black
-    [0x6D0029, 0xF4EFE9, 0xD9B8C4, 0x2B0011, 0xD0D1D6, 0xD0D1D6, 0xF4EFE9, 0xB7A0A8, 0x7E0A35, 0x5B0022, 0x84103F,
-     0xD9B8C4, 0x1C0009, 0x2A0010, 0x120005, 0x6A1033],
-    // 1: Orange over Maroon
-    [0xE06E0C, 0x141414, 0x4A2606, 0x16120E, 0x16120E, 0xF08A2C, 0xF4EFE9, 0xA9A6A2, 0xEA7C1A, 0xCB610A, 0xB85A0A,
-     0xF2C9A4, 0x6D0029, 0x7E0A35, 0x5B0022, 0x9C1649],
-    // 2: Black over Charcoal
-    [0x000000, 0xE6E7EA, 0x8E9096, 0x1A1A1D, 0x8E9096, 0xC0476E, 0xE6E7EA, 0x8E9096, 0x1B1B21, 0x0B0B0D, 0x34343A,
-     0xB4B6BC, 0x26262B, 0x2F2F35, 0x1D1D21, 0x4A4A52]
+    // 0: Maroon to Black
+    [0x6D0029, 0xF4EFE9, 0xD9B8C4, 0x2B0011, 0xD0D1D6, 0xD0D1D6, 0xF4EFE9, 0xB7A0A8, 0, 0, 0x84103F, 0xD9B8C4, 0x0C0004],
+    // 1: Orange to Burnt Orange
+    [0xE06E0C, 0x141414, 0x2A1204, 0x16120E, 0x16120E, 0xF08A2C, 0xF4EFE9, 0xA9A6A2, 0, 0, 0xB85A0A, 0x2A1204, 0x8A3606],
+    // 2: Black to Charcoal
+    [0x000000, 0xE6E7EA, 0x8E9096, 0x1A1A1D, 0x8E9096, 0xC0476E, 0xE6E7EA, 0x8E9096, 0, 0, 0x34343A, 0xB4B6BC, 0x2A2A30]
 ];
-
-const SPLIT_Y = 267;   // top of the lower color band (grid units)
 
 const CK = 1.0;   // controller scale
 const CY = 342;    // controller vertical center on the 454 grid
@@ -43,14 +37,14 @@ class GrizView extends WatchUi.WatchFace {
     private var _logo = null;
     private var _logoIndex as Number = -1;
 
-    // 8-bit background: blocks on a 16 px grid, stored as flat [x, y, x, y, ...] lists.
+    // 8-bit background: blocks on a 16 px grid. Block lists are flat [x, y, row, x, y, row, ...].
     private var _texLight as Array = [];
     private var _texDark as Array = [];
     private var _ring as Array = [];
-    private var _texLight2 as Array = [];
-    private var _texDark2 as Array = [];
-    private var _ring2 as Array = [];
-    private var _edge as Array = [];
+    // Gradient colors per block row (A = the row color, B = a slightly later step used for dithering).
+    private var _bandA as Array = [];
+    private var _bandB as Array = [];
+    private var _bandIndex as Number = -1;
 
     private var _fTime = Graphics.FONT_NUMBER_HOT;
     private var _fAmpm = Graphics.FONT_SMALL;
@@ -108,17 +102,16 @@ class GrizView extends WatchUi.WatchFace {
             return;
         }
 
+        if (_bandIndex != ci) {
+            buildBands(p);
+            _bandIndex = ci;
+        }
         dc.setColor(p[0], p[0]);
         dc.clear();
-        dc.setColor(p[12], p[12]);
-        dc.fillRectangle(0, px(SPLIT_Y), dc.getWidth(), dc.getHeight() - px(SPLIT_Y));
-        fillBlocks(dc, _edge, p[12]);
-        fillBlocks(dc, _texLight, p[8]);
-        fillBlocks(dc, _texDark, p[9]);
-        fillBlocks(dc, _ring, p[10]);
-        fillBlocks(dc, _texLight2, p[13]);
-        fillBlocks(dc, _texDark2, p[14]);
-        fillBlocks(dc, _ring2, p[15]);
+        drawGradient(dc);
+        fillBlocks(dc, _texLight, 1, 0);
+        fillBlocks(dc, _texDark, 2, 0);
+        fillBlocks(dc, _ring, 0, p[10]);
         drawLogo(dc, ci, p);
         drawTime(dc, p, timeStr, ampm);
         drawController(dc, p);
@@ -126,16 +119,12 @@ class GrizView extends WatchUi.WatchFace {
 
     // ---------------------------------------------------------------- helpers
 
-    // Pixel-block texture: scattered lighter and darker blocks, a stepped pixel ring at the edge, and a
-    // stair-step line where the two background tones meet. Blocks are skipped where the logo plate sits.
+    // Pixel-block texture: scattered lighter and darker blocks and a stepped pixel ring at the edge.
+    // Blocks are skipped where the logo plate sits.
     private function buildTexture() as Void {
         _texLight = [];
         _texDark = [];
         _ring = [];
-        _texLight2 = [];
-        _texDark2 = [];
-        _ring2 = [];
-        _edge = [];
         for (var j = 0; j < 29; j++) {
             for (var i = 0; i < 29; i++) {
                 var x = -5 + 16 * i;
@@ -144,39 +133,67 @@ class GrizView extends WatchUi.WatchFace {
                 var dy = y + 7.5 - 227.0;
                 var d = Math.sqrt(dx * dx + dy * dy);
                 if (d > 226.0) { continue; }
-                var lower = (y >= SPLIT_Y);
                 if (d >= 213.0) {
-                    if (lower) {
-                        _ring2.add(px(x));
-                        _ring2.add(px(y));
-                    } else {
-                        _ring.add(px(x));
-                        _ring.add(px(y));
-                    }
-                    continue;
-                }
-                if ((y + 16 == SPLIT_Y && i % 2 == 0) || (y + 32 == SPLIT_Y && i % 4 == 0)) {
-                    _edge.add(px(x));
-                    _edge.add(px(y));
+                    _ring.add(px(x));
+                    _ring.add(px(y));
+                    _ring.add(j);
                     continue;
                 }
                 if (x + 16 > 155 && x < 299 && y + 16 > 34 && y < 166) { continue; }
                 var v = (i * i * 31 + j * j * 17 + i * j * 13 + i * 7 + j * 11) % 53;
                 if (v < 3) {
-                    if (lower) { _texLight2.add(px(x)); _texLight2.add(px(y)); }
-                    else { _texLight.add(px(x)); _texLight.add(px(y)); }
+                    _texLight.add(px(x));
+                    _texLight.add(px(y));
+                    _texLight.add(j);
                 } else if (v < 6) {
-                    if (lower) { _texDark2.add(px(x)); _texDark2.add(px(y)); }
-                    else { _texDark.add(px(x)); _texDark.add(px(y)); }
+                    _texDark.add(px(x));
+                    _texDark.add(px(y));
+                    _texDark.add(j);
                 }
             }
         }
     }
 
-    private function fillBlocks(dc as Dc, list as Array, color as Number) as Void {
+    // Gradient colors for each block row.
+    private function buildBands(p as Array) as Void {
+        _bandA = [];
+        _bandB = [];
+        for (var j = 0; j < 29; j++) {
+            var t = (-5 + 16 * j + 8) / 454.0;
+            if (t < 0.0) { t = 0.0; }
+            _bandA.add(lerpColor(p[0], p[12], t));
+            var t2 = t + 10.0 / 454.0;
+            if (t2 > 1.0) { t2 = 1.0; }
+            _bandB.add(lerpColor(p[0], p[12], t2));
+        }
+    }
+
+    // The gradient: one band per row, with every other block stepped to the next shade (checker dither).
+    private function drawGradient(dc as Dc) as Void {
+        var w = dc.getWidth();
+        var sz = px(16);
+        for (var j = 0; j < 29; j++) {
+            var y = px(-5 + 16 * j);
+            dc.setColor(_bandA[j] as Number, Graphics.COLOR_TRANSPARENT);
+            dc.fillRectangle(0, y, w, sz + 1);
+            dc.setColor(_bandB[j] as Number, Graphics.COLOR_TRANSPARENT);
+            for (var i = (j + 1) % 2; i < 29; i += 2) {
+                dc.fillRectangle(px(-5 + 16 * i), y, sz, sz + 1);
+            }
+        }
+    }
+
+    // Blocks lighter or darker than their row color (mode 1 lighter, 2 darker) or a solid color (mode 0).
+    private function fillBlocks(dc as Dc, list as Array, mode as Number, color as Number) as Void {
         var sz = px(15);
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        for (var k = 0; k < list.size(); k += 2) {
+        for (var k = 0; k < list.size(); k += 3) {
+            if (mode == 1) {
+                dc.setColor(lerpColor(_bandA[list[k + 2]] as Number, 0xFFFFFF, 0.08), Graphics.COLOR_TRANSPARENT);
+            } else if (mode == 2) {
+                dc.setColor(lerpColor(_bandA[list[k + 2]] as Number, 0x000000, 0.28), Graphics.COLOR_TRANSPARENT);
+            } else {
+                dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+            }
             dc.fillRectangle(list[k], list[k + 1], sz, sz);
         }
     }
