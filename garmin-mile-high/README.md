@@ -1,0 +1,29 @@
+# Mile High: a Garmin watch face
+
+A Denver football inspired Connect IQ watch face with no logo. Fan-made, not
+affiliated with or endorsed by the Denver Broncos or the NFL.
+
+Colorways: Home Navy, Orange Crush, Road White, Royal Throwback, Midnight, Snowcap.
+Styles: analog or digital.
+
+**Not yet compiled or run on a watch or simulator.**
+
+## Build and install
+
+1. Install the Connect IQ SDK Manager from developer.garmin.com/connect-iq,
+   sign in, and download the latest SDK and your watch model.
+2. In VS Code, install the "Monkey C" extension and open this folder.
+3. Run "Monkey C: Generate a Developer Key" (first time only).
+4. Run "Monkey C: Build for Device" and pick your watch.
+5. Plug the watch into the computer by USB and copy the `.prg` file into
+   `GARMIN/APPS` on the watch. On a Mac, watches that use MTP need a file
+   transfer app.
+6. Unplug, then choose Mile High from the watch face list.
+
+To try it without a watch, use "Run Without Debugging" to open the simulator,
+and change colorway or style under File > Edit Persistent Storage >
+Edit Application.Properties data.
+
+On a sideloaded face, the Garmin Connect phone app may not offer the settings.
+To change the default, edit `resources/settings/properties.xml` and rebuild.
+Colorway is 0-5 in the order above. Style is 0 for analog, 1 for digital.
