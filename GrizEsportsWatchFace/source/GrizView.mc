@@ -141,7 +141,7 @@ class GrizView extends WatchUi.WatchFace {
             }
             _logoIndex = ci;
         }
-        dc.drawBitmap(px(167), px(46), _logo);
+        dc.drawScaledBitmap(px(167), px(46), px(120), px(108), _logo);
     }
 
     // ------------------------------------------------------------- digital time
