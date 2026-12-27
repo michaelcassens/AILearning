@@ -21,9 +21,17 @@ class CardinalsView extends WatchUi.WatchFace {
 
     // Bat outline as fractions of the dial radius: x from center, y from the bat's middle.
     private const BAT = [
-        [-0.70, -0.035], [-0.60, -0.035], [-0.46, -0.12], [0.70, -0.14],
-        [0.76, -0.09], [0.77, 0.00], [0.76, 0.09], [0.70, 0.14],
-        [-0.46, 0.12], [-0.60, 0.035], [-0.70, 0.035]
+        [-0.720, -0.030], [-0.560, -0.030], [-0.508, -0.032], [-0.457, -0.038],
+        [-0.405, -0.046], [-0.353, -0.057], [-0.302, -0.069], [-0.250, -0.082],
+        [-0.198, -0.096], [-0.147, -0.108], [-0.095, -0.119], [-0.043, -0.127],
+        [0.008, -0.133], [0.060, -0.135], [0.640, -0.140], [0.671, -0.135],
+        [0.700, -0.121], [0.725, -0.099], [0.744, -0.070], [0.756, -0.036],
+        [0.760, 0.000], [0.756, 0.036], [0.744, 0.070], [0.725, 0.099],
+        [0.700, 0.121], [0.671, 0.135], [0.640, 0.140], [0.060, 0.135],
+        [0.008, 0.133], [-0.043, 0.127], [-0.095, 0.119], [-0.147, 0.108],
+        [-0.198, 0.096], [-0.250, 0.082], [-0.302, 0.069], [-0.353, 0.057],
+        [-0.405, 0.046], [-0.457, 0.038], [-0.508, 0.032], [-0.560, 0.030],
+        [-0.720, 0.030]
     ];
     private const WOOD = 0xFFAA55;
     private const WOOD_INK = 0x000055;
@@ -155,15 +163,25 @@ class CardinalsView extends WatchUi.WatchFace {
         }
         dc.setColor(WOOD, Graphics.COLOR_TRANSPARENT);
         dc.fillPolygon(outline);
-        dc.fillRectangle(cx - r * 0.76, y - r * 0.08, r * 0.07, r * 0.16); // knob
+        dc.fillEllipse(cx - r * 0.73, y, r * 0.035, r * 0.075); // knob
+
+        // Grip tape on the handle and a shine along the barrel.
+        dc.setColor(0xAA5500, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(r / 90 + 1);
+        for (var i = 0; i < 4; i++) {
+            var x = cx + r * (-0.68 + 0.04 * i);
+            dc.drawLine(x, y + r * 0.030, x + r * 0.025, y - r * 0.030);
+        }
+        dc.setColor(0xFFFFAA, Graphics.COLOR_TRANSPARENT);
+        dc.drawLine(cx - r * 0.02, y - r * 0.095, cx + r * 0.66, y - r * 0.095);
 
         // Date, temperature and battery on the barrel. If a watch's font is too
         // wide for all three, the date moves under the bat.
         var font = Graphics.FONT_XTINY;
         var stats = temperatureLine() + "   " + batteryLine();
         var all = dateLine() + "   " + stats;
-        var middle = cx + r * 0.12;
-        if (dc.getTextWidthInPixels(all, font) <= r * 1.12) {
+        var middle = cx + r * 0.18;
+        if (dc.getTextWidthInPixels(all, font) <= r * 1.08) {
             text(dc, middle, y, font, all, WOOD_INK);
         } else {
             text(dc, middle, y, font, stats, WOOD_INK);
