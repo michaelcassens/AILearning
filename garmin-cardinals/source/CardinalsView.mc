@@ -19,23 +19,6 @@ class CardinalsView extends WatchUi.WatchFace {
         [0x000000, 0xFFFFFF, 0xAA0000]  // Midnight
     ];
 
-    // Bat outline as fractions of the dial radius: x from center, y from the bat's middle.
-    private const BAT = [
-        [-0.720, -0.030], [-0.560, -0.030], [-0.508, -0.032], [-0.457, -0.038],
-        [-0.405, -0.046], [-0.353, -0.057], [-0.302, -0.069], [-0.250, -0.082],
-        [-0.198, -0.096], [-0.147, -0.108], [-0.095, -0.119], [-0.043, -0.127],
-        [0.008, -0.133], [0.060, -0.135], [0.640, -0.140], [0.671, -0.135],
-        [0.700, -0.121], [0.725, -0.099], [0.744, -0.070], [0.756, -0.036],
-        [0.760, 0.000], [0.756, 0.036], [0.744, 0.070], [0.725, 0.099],
-        [0.700, 0.121], [0.671, 0.135], [0.640, 0.140], [0.060, 0.135],
-        [0.008, 0.133], [-0.043, 0.127], [-0.095, 0.119], [-0.147, 0.108],
-        [-0.198, 0.096], [-0.250, 0.082], [-0.302, 0.069], [-0.353, 0.057],
-        [-0.405, 0.046], [-0.457, 0.038], [-0.508, 0.032], [-0.560, 0.030],
-        [-0.720, 0.030]
-    ];
-    private const WOOD = 0xFFAA55;
-    private const WOOD_INK = 0x000055;
-
     private var _asleep as Boolean = false;
 
     function initialize() {
@@ -155,49 +138,50 @@ class CardinalsView extends WatchUi.WatchFace {
         return value.toString() + unit;
     }
 
-    private function drawBat(dc as Dc, cx, cy, r) as Void {
-        var y = cy + r * 0.32;
-        var outline = new [BAT.size()];
-        for (var i = 0; i < BAT.size(); i++) {
-            outline[i] = [cx + r * BAT[i][0], y + r * BAT[i][1]];
-        }
-        dc.setColor(WOOD, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon(outline);
-        dc.fillEllipse(cx - r * 0.73, y, r * 0.035, r * 0.075); // knob
+    // A baseball with the date, temperature and battery between the seams.
+    private function drawBall(dc as Dc, cx, cy, r) as Void {
+        var y = cy + r * 0.45;
+        dc.setColor(0xFFFFFF, Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(cx, y, r * 0.35);
+        dc.setColor(0xAAAAAA, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(r / 80 + 1);
+        dc.drawCircle(cx, y, r * 0.35);
 
-        // Grip tape on the handle and a shine along the barrel.
-        dc.setColor(0xAA5500, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(r / 90 + 1);
-        for (var i = 0; i < 4; i++) {
-            var x = cx + r * (-0.68 + 0.04 * i);
-            dc.drawLine(x, y + r * 0.030, x + r * 0.025, y - r * 0.030);
-        }
-        dc.setColor(0xFFFFAA, Graphics.COLOR_TRANSPARENT);
-        dc.drawLine(cx - r * 0.02, y - r * 0.095, cx + r * 0.66, y - r * 0.095);
+        drawSeam(dc, cx - r * 0.56, y, r, 90);
+        drawSeam(dc, cx + r * 0.56, y, r, 270);
 
-        // Date, temperature and battery on the barrel. If a watch's font is too
-        // wide for all three, the date moves under the bat.
         var font = Graphics.FONT_XTINY;
-        var stats = temperatureLine() + "   " + batteryLine();
-        var all = dateLine() + "   " + stats;
-        var middle = cx + r * 0.18;
-        if (dc.getTextWidthInPixels(all, font) <= r * 1.08) {
-            text(dc, middle, y, font, all, WOOD_INK);
-        } else {
-            text(dc, middle, y, font, stats, WOOD_INK);
-            var ink = WAYS[readSetting("Colorway", WAYS.size())][1];
-            text(dc, cx, y + r * 0.24, font, dateLine(), ink);
+        text(dc, cx, y - r * 0.16, font, dateLine(), 0x000055);
+        text(dc, cx, y, font, temperatureLine(), 0x000055);
+        text(dc, cx, y + r * 0.16, font, batteryLine(), 0x000055);
+    }
+
+    // Red seam with stitches: part of a circle, centred outside the ball, facing inward.
+    private function drawSeam(dc as Dc, x, y, r, facing) as Void {
+        dc.setColor(0xAA0000, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(r / 90 + 1);
+        var last = point(x, y, facing - 32, r * 0.34);
+        for (var i = -4; i <= 4; i++) {
+            var angle = facing + i * 8;
+            var at = point(x, y, angle, r * 0.34);
+            dc.drawLine(last[0], last[1], at[0], at[1]);
+            var inner = point(x, y, angle + 3, r * 0.31);
+            var outer = point(x, y, angle + 3, r * 0.37);
+            if (i < 4) {
+                dc.drawLine(inner[0], inner[1], outer[0], outer[1]);
+            }
+            last = at;
         }
     }
 
     private function drawAnalog(dc as Dc, cx, cy, r, clock, ink, accent, bg) as Void {
-        var numbers = ["12", "3", "6", "9"];
+        var numbers = ["12", "3", "", "9"]; // the ball sits at 6
         for (var i = 0; i < 4; i++) {
             var at = point(cx, cy, i * 90, r * 0.68);
             text(dc, at[0], at[1], Graphics.FONT_MEDIUM, numbers[i], ink);
         }
         drawBadge(dc, cx, cy - r * 0.34, r, 0.34, ink);
-        drawBat(dc, cx, cy, r);
+        drawBall(dc, cx, cy, r);
 
         drawHand(dc, cx, cy, (clock.hour % 12) * 30 + clock.min / 2.0, r * 0.48, r * 0.070, ink);
         drawHand(dc, cx, cy, clock.min * 6, r * 0.74, r * 0.045, ink);
@@ -239,7 +223,7 @@ class CardinalsView extends WatchUi.WatchFace {
     private function drawDigital(dc as Dc, cx, cy, r, clock, ink, accent, bg) as Void {
         drawBadge(dc, cx, cy - r * 0.57, r, 0.44, ink);
         text(dc, cx, cy - r * 0.10, Graphics.FONT_NUMBER_HOT, timeString(clock), ink);
-        drawBat(dc, cx, cy, r);
+        drawBall(dc, cx, cy, r);
     }
 
     private function drawAlwaysOn(dc as Dc, clock) as Void {

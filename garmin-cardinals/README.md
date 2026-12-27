@@ -3,7 +3,7 @@
 Made for the fēnix 9 family; other models are listed in `manifest.xml`.
 Fan-made, not affiliated with or endorsed by the St. Louis Cardinals or MLB.
 
-Time, with the date, temperature and battery on a baseball bat.
+Time, with the date, temperature and battery on a baseball.
 Colorways: Home Red, Road Gray, Navy, Cream Throwback, Powder Blue, Midnight.
 Styles: analog or digital (default), chosen in the watch face's settings on the watch.
 
