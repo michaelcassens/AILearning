@@ -1,18 +1,17 @@
 # Griz Esports (Garmin Fenix 8 Pro watch face)
 
-The dimmed Griz Esports logo sits in the background, the large 12-hour time (with leading zero, e.g. 08:42 AM)
-sits on top of it, and a game controller at the bottom holds three readouts:
-battery %, heart rate (bpm) and temperature (°F). A small date is at the top.
+A solid colorway background, a small Griz Esports logo above the large 12-hour time (with leading zero,
+e.g. 08:42 AM), the date below it, and a compact game controller that holds battery % and heart rate (bpm).
 
 ## Choices
-- **Logo color:** Maroon, Orange or Silver (dimmed brand colors on black).
+- **Colorway:** Maroon (white logo), Orange (black logo) or Black and Silver.
   Change it in the watch face's Settings in the Connect IQ / Garmin Connect app, or **tap the watch face** to
-  cycle through the three (this works for sideloaded copies, which usually don't show settings in the phone app).
+  cycle through them (this works for sideloaded copies, which usually don't show settings in the phone app).
 
 ## Logo
-The three `logo_*.png` files in `resources/drawables` are full-screen 454 x 454 pictures made from the
-Griz Esports logo files (logo dimmed, on black). They are not recolored by the code. The Griz logo is a registered
-University of Montana trademark, so check the university's brand guidelines before sharing the face outside UM.
+The three `logo_*.png` files in `resources/drawables` are small 120 x 108 pictures made from the Griz Esports
+logo files, drawn on each colorway's background color. The Griz logo is a registered University of Montana
+trademark, so check the university's brand guidelines before sharing the face outside UM.
 
 ## Build and install
 Same steps as the other faces: open this folder in VS Code with the Monkey C extension, set a developer key
@@ -23,5 +22,4 @@ Copy the built `.prg` into `GARMIN/APPS` on the watch to sideload.
 - Written without access to the SDK, so it has not been compiled yet. If the build reports an error, send it over.
 - Heart rate shows the live value, or the latest saved sample; `--` if the watch has none (for example, not worn).
   If it stays `--` while the watch is on your wrist, add the `SensorHistory` permission in `manifest.xml` and let me know.
-- Temperature comes from Garmin Weather (needs a recent phone sync) and shows `--` if unavailable.
 - In low-power mode the face shows only a dim time, to protect the AMOLED and save battery.

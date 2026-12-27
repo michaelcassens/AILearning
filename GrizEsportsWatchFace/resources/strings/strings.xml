@@ -1,7 +1,7 @@
 <resources>
     <string id="AppName">Griz Esports</string>
-    <string id="LogoColorTitle">Logo color</string>
-    <string id="ColorMaroon">Maroon</string>
-    <string id="ColorOrange">Orange</string>
-    <string id="ColorSilver">Silver</string>
+    <string id="LogoColorTitle">Colorway</string>
+    <string id="ColorMaroon">Maroon (white logo)</string>
+    <string id="ColorOrange">Orange (black logo)</string>
+    <string id="ColorSilver">Black and Silver</string>
 </resources>

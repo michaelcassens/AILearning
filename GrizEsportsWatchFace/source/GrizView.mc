@@ -3,23 +3,21 @@ import Toybox.ActivityMonitor;
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
-import Toybox.Math;
 import Toybox.System;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
 import Toybox.WatchUi;
-import Toybox.Weather;
 
 // Griz Esports: a Fenix 8 Pro (454 x 454 AMOLED) watch face.
-// The dimmed Griz Esports logo is a background picture (one per color); the time sits on top of it,
-// and battery %, heart rate and temperature (F) live on a game controller at the bottom.
+// A solid colorway background, a small Griz Esports logo above the time, and a compact
+// game controller under it that holds battery % and heart rate.
 // Coordinates are authored on a 454 x 454 grid and scaled to the real screen.
 //
-// Palette order: accent, text, muted text, controller body
+// Palette order: background, time, date, controller body, controller outline, icons, values, muted
 const PALETTES = [
-    [0xC0476E, 0xF2EEE8, 0xA9A6A2, 0x16120F],  // 0: Maroon
-    [0xE08A33, 0xF2EEE8, 0xA9A6A2, 0x16120F],  // 1: Orange
-    [0xB9BBC2, 0xF2EEE8, 0xA9A6A2, 0x16120F]   // 2: Silver
+    [0x6D0029, 0xF4EFE9, 0xD9B8C4, 0x2B0011, 0xD0D1D6, 0xD0D1D6, 0xF4EFE9, 0xB7A0A8],  // 0: Maroon
+    [0xE06E0C, 0x141414, 0x4A2606, 0x16120E, 0x16120E, 0xF08A2C, 0xF4EFE9, 0xA9A6A2],  // 1: Orange
+    [0x000000, 0xE6E7EA, 0x8E9096, 0x1A1A1D, 0x8E9096, 0xC0476E, 0xE6E7EA, 0x8E9096]   // 2: Black and Silver
 ];
 
 class GrizView extends WatchUi.WatchFace {
@@ -49,10 +47,10 @@ class GrizView extends WatchUi.WatchFace {
         if (Graphics has :getVectorFont) {
             var face = ["RobotoCondensedBold", "RobotoCondensedRegular", "RobotoRegular"];
             var fTime = Graphics.getVectorFont({:face => face, :size => px(136)});
-            var fAmpm = Graphics.getVectorFont({:face => face, :size => px(34)});
-            var fData = Graphics.getVectorFont({:face => face, :size => px(25)});
-            var fUnit = Graphics.getVectorFont({:face => face, :size => px(15)});
-            var fDate = Graphics.getVectorFont({:face => face, :size => px(21)});
+            var fAmpm = Graphics.getVectorFont({:face => face, :size => px(32)});
+            var fData = Graphics.getVectorFont({:face => face, :size => px(22)});
+            var fUnit = Graphics.getVectorFont({:face => face, :size => px(14)});
+            var fDate = Graphics.getVectorFont({:face => face, :size => px(22)});
             if (fTime != null) { _fTime = fTime; }
             if (fAmpm != null) { _fAmpm = fAmpm; }
             if (fData != null) { _fData = fData; }
@@ -60,7 +58,7 @@ class GrizView extends WatchUi.WatchFace {
             if (fDate != null) { _fDate = fDate; }
         }
 
-        var lg = [96, 374, 98, 396, 110, 408, 138, 408, 152, 394, 152, 374];
+        var lg = [136, 346, 138, 366, 148, 378, 168, 378, 178, 364, 178, 346];
         _leftGrip = [];
         _rightGrip = [];
         for (var i = 0; i < lg.size(); i += 2) {
@@ -95,10 +93,9 @@ class GrizView extends WatchUi.WatchFace {
             return;
         }
 
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        dc.setColor(p[0], p[0]);
         dc.clear();
         drawLogo(dc, ci);
-        drawRing(dc, p);
         drawTime(dc, p, timeStr, ampm);
         drawController(dc, p);
     }
@@ -113,21 +110,9 @@ class GrizView extends WatchUi.WatchFace {
         return [px(x), px(y)];
     }
 
-    // Text with a 2px black outline so it reads over the logo.
-    private function drawOutlined(dc as Dc, x as Number, y as Number, text as String, font, color as Number, just as Number) as Void {
-        var o = px(2);
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x - o, y - o, font, text, just);
-        dc.drawText(x + o, y - o, font, text, just);
-        dc.drawText(x - o, y + o, font, text, just);
-        dc.drawText(x + o, y + o, font, text, just);
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(x, y, font, text, just);
-    }
-
     // ------------------------------------------------------------------- logo
 
-    // The logo is pre-drawn (dim, on black) as a full-screen picture, one per color.
+    // Small logo picture (120 x 108), pre-drawn on the colorway's background color.
     private function drawLogo(dc as Dc, ci as Number) as Void {
         if (_logo == null || _logoIndex != ci) {
             _logo = null;
@@ -140,24 +125,7 @@ class GrizView extends WatchUi.WatchFace {
             }
             _logoIndex = ci;
         }
-        var off = (dc.getWidth() - px(454)) / 2;
-        dc.drawBitmap(off, off, _logo);
-    }
-
-    private function drawRing(dc as Dc, p as Array) as Void {
-        dc.setColor(lerpColor(0x000000, p[0], 0.55), Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawCircle(px(227), px(227), px(222));
-        dc.setPenWidth(1);
-    }
-
-    private function lerpColor(a as Number, b as Number, t as Numeric) as Number {
-        var ar = (a >> 16) & 0xFF; var ag = (a >> 8) & 0xFF; var ab = a & 0xFF;
-        var br = (b >> 16) & 0xFF; var bg = (b >> 8) & 0xFF; var bb = b & 0xFF;
-        var r = (ar + (br - ar) * t).toNumber();
-        var g = (ag + (bg - ag) * t).toNumber();
-        var bl = (ab + (bb - ab) * t).toNumber();
-        return (r << 16) | (g << 8) | bl;
+        dc.drawBitmap(px(167), px(46), _logo);
     }
 
     // ------------------------------------------------------------- digital time
@@ -166,24 +134,27 @@ class GrizView extends WatchUi.WatchFace {
         var cx = px(227);
         var J = Graphics.TEXT_JUSTIFY_LEFT | Graphics.TEXT_JUSTIFY_VCENTER;
 
-        var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
-        var dateStr = Lang.format("$1$  $2$ $3$", [info.day_of_week, info.day.format("%d"), info.month]).toUpper();
-        drawOutlined(dc, cx, px(30), dateStr, _fDate, p[2], Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
-
         // Time with a leading zero (08:42), AM/PM to the right.
         var wT = dc.getTextWidthInPixels(timeStr, _fTime);
         var wA = dc.getTextWidthInPixels(ampm, _fAmpm);
         var gap = px(8);
         var x0 = cx - (wT + gap + wA) / 2;
-        drawOutlined(dc, x0, px(150), timeStr, _fTime, p[1], J);
-        drawOutlined(dc, x0 + wT + gap, px(180), ampm, _fAmpm, p[0], J);
+        dc.setColor(p[1], Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0, px(218), _fTime, timeStr, J);
+        dc.setColor(p[2], Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x0 + wT + gap, px(246), _fAmpm, ampm, J);
+
+        var info = Gregorian.info(Time.now(), Time.FORMAT_MEDIUM);
+        var dateStr = Lang.format("$1$  $2$ $3$", [info.day_of_week, info.day.format("%d"), info.month]).toUpper();
+        dc.setColor(p[2], Graphics.COLOR_TRANSPARENT);
+        dc.drawText(cx, px(288), _fDate, dateStr, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 
     // --------------------------------------------------------------- controller
 
-    // Draws a filled polygon with a 2-3px accent outline.
+    // Filled polygon with an outline (outline color, then the body color on top).
     private function outlinedPoly(dc as Dc, pts as Array, p as Array) as Void {
-        dc.setColor(p[0], Graphics.COLOR_TRANSPARENT);
+        dc.setColor(p[4], Graphics.COLOR_TRANSPARENT);
         dc.fillPolygon(pts);
         dc.setPenWidth(px(5));
         var n = pts.size();
@@ -198,50 +169,46 @@ class GrizView extends WatchUi.WatchFace {
     }
 
     private function outlinedRound(dc as Dc, x as Number, y as Number, w as Number, h as Number, r as Number, p as Array) as Void {
-        var e = 3;
-        dc.setColor(p[0], Graphics.COLOR_TRANSPARENT);
+        var e = 2;
+        dc.setColor(p[4], Graphics.COLOR_TRANSPARENT);
         dc.fillRoundedRectangle(px(x - e), px(y - e), px(w + 2 * e), px(h + 2 * e), px(r + e));
         dc.setColor(p[3], Graphics.COLOR_TRANSPARENT);
         dc.fillRoundedRectangle(px(x), px(y), px(w), px(h), px(r));
     }
 
     private function drawController(dc as Dc, p as Array) as Void {
-        // Shoulder bumpers, grips, then the body (accent outline first, dark fill on top of each).
-        outlinedRound(dc, 108, 326, 64, 16, 8, p);
-        outlinedRound(dc, 282, 326, 64, 16, 8, p);
+        // Shoulder bumpers, grips, then the body.
+        outlinedRound(dc, 150, 310, 40, 12, 6, p);
+        outlinedRound(dc, 264, 310, 40, 12, 6, p);
         outlinedPoly(dc, _leftGrip, p);
         outlinedPoly(dc, _rightGrip, p);
-        outlinedRound(dc, 88, 336, 278, 58, 28, p);
+        outlinedRound(dc, 132, 320, 190, 44, 22, p);
         // Re-cover the seams where the grips meet the body.
         dc.setColor(p[3], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(px(88), px(336), px(278), px(58), px(28));
-        dc.fillRectangle(px(112), px(380), px(30), px(24));
-        dc.fillRectangle(px(312), px(380), px(30), px(24));
+        dc.fillRoundedRectangle(px(132), px(320), px(190), px(44), px(22));
+        dc.fillRectangle(px(144), px(352), px(30), px(12));
+        dc.fillRectangle(px(280), px(352), px(30), px(12));
 
         // D-pad (left) and face buttons (right).
-        dc.setColor(p[2], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(px(112.5), px(351), px(9), px(28), px(2));
-        dc.fillRoundedRectangle(px(103), px(360.5), px(28), px(9), px(2));
-        dc.setColor(p[0], Graphics.COLOR_TRANSPARENT);
+        dc.setColor(p[7], Graphics.COLOR_TRANSPARENT);
+        dc.fillRoundedRectangle(px(147), px(331), px(7), px(22), px(2));
+        dc.fillRoundedRectangle(px(139.5), px(338.5), px(22), px(7), px(2));
+        dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
-        dc.fillCircle(px(336), px(353), px(5));
-        dc.drawCircle(px(336), px(377), px(5));
-        dc.drawCircle(px(324), px(365), px(5));
-        dc.drawCircle(px(348), px(365), px(5));
+        dc.fillCircle(px(304), px(333), px(4));
+        dc.drawCircle(px(304), px(351), px(4));
+        dc.drawCircle(px(295), px(342), px(4));
+        dc.drawCircle(px(313), px(342), px(4));
         dc.setPenWidth(1);
 
         // Readouts: icon on top, value below.
         var bat = System.getSystemStats().battery.toNumber();
-        drawBatteryIcon(dc, 161, 350, bat, p);
-        readout(dc, 161, 374, bat.format("%d"), "%", p);
+        drawBatteryIcon(dc, 199, 333, bat, p);
+        readout(dc, 199, 352, bat.format("%d"), "%", p);
 
         var hr = heartRate();
-        drawHeartIcon(dc, 227, 350, p);
-        readout(dc, 227, 374, hr == null ? "--" : hr.format("%d"), "", p);
-
-        var temp = temperatureF();
-        drawThermoIcon(dc, 293, 350, p);
-        readout(dc, 293, 374, temp == null ? "--" : temp.format("%d"), "°F", p);
+        drawHeartIcon(dc, 257, 333, p);
+        readout(dc, 257, 352, hr == null ? "--" : hr.format("%d"), "", p);
     }
 
     private function readout(dc as Dc, cx as Number, y as Number, value as String, unit as String, p as Array) as Void {
@@ -250,36 +217,30 @@ class GrizView extends WatchUi.WatchFace {
         var wu = 0;
         if (unit.length() > 0) { wu = dc.getTextWidthInPixels(unit, _fUnit) + px(2); }
         var x = px(cx) - (wv + wu) / 2;
-        drawOutlined(dc, x, px(y), value, _fData, p[1], J);
+        dc.setColor(p[6], Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, px(y), _fData, value, J);
         if (unit.length() > 0) {
-            drawOutlined(dc, x + wv + px(2), px(y + 3), unit, _fUnit, p[2], J);
+            dc.setColor(p[7], Graphics.COLOR_TRANSPARENT);
+            dc.drawText(x + wv + px(2), px(y + 2), _fUnit, unit, J);
         }
     }
 
     private function drawBatteryIcon(dc as Dc, x as Number, y as Number, bat as Number, p as Array) as Void {
-        var l = x - 12;
-        var t = y - 7;
-        dc.setColor(p[0], Graphics.COLOR_TRANSPARENT);
+        var l = x - 11;
+        var t = y - 6;
+        dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(2);
-        dc.drawRoundedRectangle(px(l), px(t), px(21), px(13), px(3));
+        dc.drawRoundedRectangle(px(l), px(t), px(19), px(12), px(3));
         dc.setPenWidth(1);
-        dc.fillRectangle(px(l + 22.5), px(t + 4), px(2.5), px(5));
-        dc.fillRectangle(px(l + 3), px(t + 3), px(15.0 * bat / 100.0) + 1, px(7));
+        dc.fillRectangle(px(l + 20.5), px(t + 3.5), px(2.5), px(5));
+        dc.fillRectangle(px(l + 2.5), px(t + 2.5), px(14.0 * bat / 100.0) + 1, px(7));
     }
 
     private function drawHeartIcon(dc as Dc, x as Number, y as Number, p as Array) as Void {
-        dc.setColor(p[0], Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(px(x - 3.7), px(y - 2.5), px(4.4));
-        dc.fillCircle(px(x + 3.7), px(y - 2.5), px(4.4));
-        dc.fillPolygon([pt(x - 7.8, y - 1.2), pt(x + 7.8, y - 1.2), pt(x, y + 8.5)]);
-    }
-
-    private function drawThermoIcon(dc as Dc, x as Number, y as Number, p as Array) as Void {
-        dc.setColor(p[0], Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(2);
-        dc.drawRoundedRectangle(px(x - 2.5), px(y - 9), px(5), px(12), px(2.5));
-        dc.setPenWidth(1);
-        dc.fillCircle(px(x), px(y + 4.5), px(4.4));
+        dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
+        dc.fillCircle(px(x - 3.5), px(y - 2.3), px(4.1));
+        dc.fillCircle(px(x + 3.5), px(y - 2.3), px(4.1));
+        dc.fillPolygon([pt(x - 7.4, y - 1.1), pt(x + 7.4, y - 1.1), pt(x, y + 8)]);
     }
 
     // ------------------------------------------------------------------- data
@@ -302,23 +263,13 @@ class GrizView extends WatchUi.WatchFace {
         return null;
     }
 
-    private function temperatureF() as Number or Null {
-        if (Toybox has :Weather) {
-            var cc = Weather.getCurrentConditions();
-            if (cc != null && cc.temperature != null) {
-                return Math.round(cc.temperature * 9.0 / 5.0 + 32.0).toNumber();
-            }
-        }
-        return null;
-    }
-
     // ------------------------------------------------------- low power (AMOLED)
 
-    // Only a dim time, to protect the AMOLED and save battery.
+    // Only a dim time on black, to protect the AMOLED and save battery.
     private function drawSleep(dc as Dc, p as Array, timeStr as String) as Void {
         dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
         dc.clear();
-        dc.setColor(p[2], Graphics.COLOR_TRANSPARENT);
+        dc.setColor(0x8E9096, Graphics.COLOR_TRANSPARENT);
         dc.drawText(px(227), px(227), _fTime, timeStr, Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
     }
 }
