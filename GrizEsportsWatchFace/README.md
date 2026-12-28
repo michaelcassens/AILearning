@@ -9,6 +9,10 @@ e.g. 08:42 AM), the date below it, and a wide Steam Deck-style handheld whose ce
   even when settings and taps aren't available. Change it in the watch face's Settings in the Connect IQ / Garmin Connect app, or **tap the watch face** to
   cycle through them (this works for sideloaded copies, which usually don't show settings in the phone app).
 
+## On-watch customize
+Long-press the face and choose **Customize** to pick a colorway on the watch itself (built with `getSettingsView`,
+so it works for sideloaded copies). Tapping the face also cycles the colorways.
+
 ## Logo
 The Griz Esports logo is drawn in code as pixel-art blocks (60 x 54 grid of 2 px blocks, data in `LOGO_RUNS` in
 `GrizView.mc`), so it has no background and takes the colorway's logo color. It was traced from the supplied logo files.
