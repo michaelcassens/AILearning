@@ -283,51 +283,51 @@ class GrizView extends WatchUi.WatchFace {
     // A wide handheld (Steam Deck style): shoulder bumpers, a long body with grips, a center screen that
     // shows the readouts, d-pad and thumbstick on the left, buttons and thumbstick on the right.
     private function drawController(dc as Dc, p as Array) as Void {
-        // Outlines first, then fills, so the parts merge into one shape.
-        roundOutline(dc, 106, 304, 56, 10, 5, p);
-        roundOutline(dc, 292, 304, 56, 10, 5, p);
-        roundOutline(dc, 94, 344, 52, 54, 18, p);
-        roundOutline(dc, 308, 344, 52, 54, 18, p);
-        roundOutline(dc, 92, 312, 270, 74, 22, p);
-        roundFill(dc, 106, 304, 56, 10, 5, p);
-        roundFill(dc, 292, 304, 56, 10, 5, p);
-        roundFill(dc, 94, 344, 52, 54, 18, p);
-        roundFill(dc, 308, 344, 52, 54, 18, p);
-        roundFill(dc, 92, 312, 270, 74, 22, p);
+        // Outlines first, then fills, so the parts merge into one shape. Everything stays inside the pixel ring.
+        roundOutline(dc, 116, 298, 50, 10, 5, p);
+        roundOutline(dc, 288, 298, 50, 10, 5, p);
+        roundOutline(dc, 106, 340, 48, 50, 17, p);
+        roundOutline(dc, 300, 340, 48, 50, 17, p);
+        roundOutline(dc, 100, 306, 254, 74, 22, p);
+        roundFill(dc, 116, 298, 50, 10, 5, p);
+        roundFill(dc, 288, 298, 50, 10, 5, p);
+        roundFill(dc, 106, 340, 48, 50, 17, p);
+        roundFill(dc, 300, 340, 48, 50, 17, p);
+        roundFill(dc, 100, 306, 254, 74, 22, p);
 
         // Center screen.
         dc.setColor(lerpColor(p[3], 0x000000, 0.5), Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(tx(154), ty(318), ts(146), ts(62), ts(6));
+        dc.fillRoundedRectangle(tx(158), ty(312), ts(138), ts(62), ts(6));
         dc.setColor(p[7], Graphics.COLOR_TRANSPARENT);
-        dc.drawRoundedRectangle(tx(154), ty(318), ts(146), ts(62), ts(6));
+        dc.drawRoundedRectangle(tx(158), ty(312), ts(138), ts(62), ts(6));
 
         // D-pad and left stick.
         dc.setColor(p[7], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(tx(120.5), ty(330), ts(7), ts(20), 1);
-        dc.fillRoundedRectangle(tx(114), ty(336.5), ts(20), ts(7), 1);
-        dc.drawCircle(tx(136), ty(368), ts(10));
+        dc.fillRoundedRectangle(tx(124.5), ty(324), ts(7), ts(20), 1);
+        dc.fillRoundedRectangle(tx(118), ty(330.5), ts(20), ts(7), 1);
+        dc.drawCircle(tx(138), ty(361), ts(10));
         dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(tx(136), ty(368), ts(5));
+        dc.fillCircle(tx(138), ty(361), ts(5));
 
         // Face buttons and right stick.
         dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(tx(330), ty(331), ts(4));
-        dc.drawCircle(tx(330), ty(349), ts(4));
-        dc.drawCircle(tx(321), ty(340), ts(4));
-        dc.drawCircle(tx(339), ty(340), ts(4));
+        dc.fillCircle(tx(326), ty(325), ts(4));
+        dc.drawCircle(tx(326), ty(343), ts(4));
+        dc.drawCircle(tx(317), ty(334), ts(4));
+        dc.drawCircle(tx(335), ty(334), ts(4));
         dc.setColor(p[7], Graphics.COLOR_TRANSPARENT);
-        dc.drawCircle(tx(318), ty(368), ts(10));
+        dc.drawCircle(tx(316), ty(361), ts(10));
         dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(tx(318), ty(368), ts(5));
+        dc.fillCircle(tx(316), ty(361), ts(5));
 
         // Readouts on the screen: icons share one column, values share one left edge.
         var bat = System.getSystemStats().battery.toNumber();
-        drawBatteryIcon(dc, 177, 334, bat, p);
-        readout(dc, 199, 334, bat.format("%d"), "%", p);
+        drawBatteryIcon(dc, 179, 330, bat, p);
+        readout(dc, 200, 330, bat.format("%d"), "%", p);
 
         var hr = heartRate();
-        drawHeartIcon(dc, 177, 364, p);
-        readout(dc, 199, 364, hr == null ? "--" : hr.format("%d"), "", p);
+        drawHeartIcon(dc, 179, 358, p);
+        readout(dc, 200, 358, hr == null ? "--" : hr.format("%d"), "", p);
     }
 
     private function readout(dc as Dc, cx as Number, y as Number, value as String, unit as String, p as Array) as Void {
