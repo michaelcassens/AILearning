@@ -63,8 +63,8 @@ class GrizView extends WatchUi.WatchFace {
             var face = ["RobotoCondensedBold", "RobotoCondensedRegular", "RobotoRegular"];
             var fTime = Graphics.getVectorFont({:face => face, :size => px(136)});
             var fAmpm = Graphics.getVectorFont({:face => face, :size => px(32)});
-            var fData = Graphics.getVectorFont({:face => face, :size => px(24)});
-            var fUnit = Graphics.getVectorFont({:face => face, :size => px(16)});
+            var fData = Graphics.getVectorFont({:face => face, :size => px(27)});
+            var fUnit = Graphics.getVectorFont({:face => face, :size => px(18)});
             var fDate = Graphics.getVectorFont({:face => face, :size => px(22)});
             if (fTime != null) { _fTime = fTime; }
             if (fAmpm != null) { _fAmpm = fAmpm; }
@@ -293,18 +293,18 @@ class GrizView extends WatchUi.WatchFace {
         roundOutline(dc, 292, 304, 56, 10, 5, p);
         roundOutline(dc, 94, 344, 52, 54, 18, p);
         roundOutline(dc, 308, 344, 52, 54, 18, p);
-        roundOutline(dc, 92, 314, 270, 68, 22, p);
+        roundOutline(dc, 92, 312, 270, 74, 22, p);
         roundFill(dc, 106, 304, 56, 10, 5, p);
         roundFill(dc, 292, 304, 56, 10, 5, p);
         roundFill(dc, 94, 344, 52, 54, 18, p);
         roundFill(dc, 308, 344, 52, 54, 18, p);
-        roundFill(dc, 92, 314, 270, 68, 22, p);
+        roundFill(dc, 92, 312, 270, 74, 22, p);
 
         // Center screen.
         dc.setColor(lerpColor(p[3], 0x000000, 0.5), Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(tx(170), ty(324), ts(114), ts(50), ts(6));
+        dc.fillRoundedRectangle(tx(154), ty(318), ts(146), ts(62), ts(6));
         dc.setColor(p[7], Graphics.COLOR_TRANSPARENT);
-        dc.drawRoundedRectangle(tx(170), ty(324), ts(114), ts(50), ts(6));
+        dc.drawRoundedRectangle(tx(154), ty(318), ts(146), ts(62), ts(6));
 
         // D-pad and left stick.
         dc.setColor(p[7], Graphics.COLOR_TRANSPARENT);
@@ -327,12 +327,12 @@ class GrizView extends WatchUi.WatchFace {
 
         // Readouts on the screen: icons share one column, values share one left edge.
         var bat = System.getSystemStats().battery.toNumber();
-        drawBatteryIcon(dc, 189, 337, bat, p);
-        readout(dc, 205, 337, bat.format("%d"), "%", p);
+        drawBatteryIcon(dc, 177, 334, bat, p);
+        readout(dc, 199, 334, bat.format("%d"), "%", p);
 
         var hr = heartRate();
-        drawHeartIcon(dc, 189, 361, p);
-        readout(dc, 205, 361, hr == null ? "--" : hr.format("%d"), "", p);
+        drawHeartIcon(dc, 177, 364, p);
+        readout(dc, 199, 364, hr == null ? "--" : hr.format("%d"), "", p);
     }
 
     private function readout(dc as Dc, cx as Number, y as Number, value as String, unit as String, p as Array) as Void {
@@ -347,20 +347,25 @@ class GrizView extends WatchUi.WatchFace {
         }
     }
 
+    // Icons are drawn 1.3x the original size so they match the larger screen text.
     private function drawBatteryIcon(dc as Dc, x as Number, y as Number, bat as Number, p as Array) as Void {
-        var l = x - 11;
-        var t = y - 6;
+        var m = 1.3;
+        var w = 19.0 * m;
+        var h = 12.0 * m;
+        var l = x - w / 2.0;
+        var t = y - h / 2.0;
         dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
-        dc.drawRoundedRectangle(tx(l), ty(t), ts(19), ts(12), 2);
-        dc.fillRectangle(tx(l + 20.5), ty(t + 3.5), ts(2.5) + 1, ts(5));
-        dc.fillRectangle(tx(l + 2.5), ty(t + 2.5), ts(14.0 * bat / 100.0) + 1, ts(7));
+        dc.drawRoundedRectangle(tx(l), ty(t), ts(w), ts(h), 2);
+        dc.fillRectangle(tx(l + w + 1.5), ty(t + h * 0.3), ts(2.5 * m) + 1, ts(h * 0.4));
+        dc.fillRectangle(tx(l + 2.5 * m), ty(t + 2.5 * m), ts((w - 5.0 * m) * bat / 100.0) + 1, ts(h - 5.0 * m));
     }
 
     private function drawHeartIcon(dc as Dc, x as Number, y as Number, p as Array) as Void {
+        var m = 1.3;
         dc.setColor(p[5], Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(tx(x - 3.5), ty(y - 3.3), ts(4.1));
-        dc.fillCircle(tx(x + 3.5), ty(y - 3.3), ts(4.1));
-        dc.fillPolygon([[tx(x - 7.4), ty(y - 2.1)], [tx(x + 7.4), ty(y - 2.1)], [tx(x), ty(y + 7)]]);
+        dc.fillCircle(tx(x - 3.5 * m), ty(y - 3.0 * m), ts(4.1 * m));
+        dc.fillCircle(tx(x + 3.5 * m), ty(y - 3.0 * m), ts(4.1 * m));
+        dc.fillPolygon([[tx(x - 7.4 * m), ty(y - 1.8 * m)], [tx(x + 7.4 * m), ty(y - 1.8 * m)], [tx(x), ty(y + 7.2 * m)]]);
     }
 
     // ------------------------------------------------------------------- data
