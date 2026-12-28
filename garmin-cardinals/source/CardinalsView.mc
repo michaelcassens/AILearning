@@ -60,6 +60,9 @@ class CardinalsView extends WatchUi.WatchFace {
         dc.setColor(ink, bg);
         dc.clear();
         drawCity(dc, cx, cy, r, way[3], way[4]);
+        if (readSetting("Style", 2) == 1) {
+            drawBoat(dc, cx, cy, r, way[3], bg);
+        }
         drawSeam(dc, cx - r * 1.55, cy, r, 90, accent);
         drawSeam(dc, cx + r * 1.55, cy, r, 270, accent);
         var analog = readSetting("Style", 2) == 0;
@@ -149,8 +152,8 @@ class CardinalsView extends WatchUi.WatchFace {
         for (var row = 0; row < 2; row++) {
             for (var i = 0; i < 24; i++) {
                 var x = -0.66 + 0.055 * i;
-                var from = 0.150 + 0.040 * row + ((i % 2 == 0) ? 0.0 : 0.018);
-                var to = 0.150 + 0.040 * row + ((i % 2 == 0) ? 0.018 : 0.0);
+                var from = 0.205 + 0.030 * row + ((i % 2 == 0) ? 0.0 : 0.018);
+                var to = 0.205 + 0.030 * row + ((i % 2 == 0) ? 0.018 : 0.0);
                 dc.drawLine(cx + r * x, cy + r * from, cx + r * (x + 0.055), cy + r * to);
             }
         }
@@ -161,16 +164,55 @@ class CardinalsView extends WatchUi.WatchFace {
         var edge = Math.pow(Math.E, 2.4);
         var top = (edge + 1 / edge) / 2;
         var lastX = cx - r * 0.60;
-        var lastY = cy + r * 0.14;
+        var lastY = cy + r * 0.19;
         for (var i = 1; i <= 30; i++) {
             var u = i / 15.0 - 1;
             var e = Math.pow(Math.E, 2.4 * u);
             var height = (top - (e + 1 / e) / 2) / (top - 1);
             var x = cx + r * 0.60 * u;
-            var y = cy + r * (0.14 - 0.74 * height);
+            var y = cy + r * (0.19 - 0.74 * height);
             dc.drawLine(lastX, lastY, x, y);
             lastX = x;
             lastY = y;
+        }
+    }
+
+    // Paddlewheel riverboat, bow to the right. Fractions of the dial radius.
+    private const BOAT = [
+        [[-0.22, 0.150], [0.27, 0.150], [0.19, 0.215], [-0.19, 0.215]], // hull
+        [[-0.17, 0.108], [0.16, 0.108], [0.16, 0.142], [-0.17, 0.142]], // main deck
+        [[-0.12, 0.072], [0.07, 0.072], [0.07, 0.100], [-0.12, 0.100]], // upper deck
+        [[-0.04, 0.045], [0.02, 0.045], [0.02, 0.072], [-0.04, 0.072]], // pilot house
+        [[0.090, 0.020], [0.115, 0.020], [0.115, 0.108], [0.090, 0.108]], // stacks
+        [[0.135, 0.020], [0.160, 0.020], [0.160, 0.108], [0.135, 0.108]]
+    ];
+
+    private function drawBoat(dc as Dc, cx, cy, r, color as Number, bg as Number) as Void {
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        for (var i = 0; i < BOAT.size(); i++) {
+            var shape = BOAT[i];
+            var points = new [shape.size()];
+            for (var j = 0; j < shape.size(); j++) {
+                points[j] = [cx + r * shape[j][0], cy + r * shape[j][1]];
+            }
+            dc.fillPolygon(points);
+        }
+
+        // Paddle wheel at the stern.
+        var x = cx - r * 0.245;
+        var y = cy + r * 0.170;
+        dc.setPenWidth(r / 90 + 1);
+        dc.drawCircle(x, y, r * 0.052);
+        for (var i = 0; i < 4; i++) {
+            var from = point(x, y, i * 45, r * 0.052);
+            var to = point(x, y, i * 45 + 180, r * 0.052);
+            dc.drawLine(from[0], from[1], to[0], to[1]);
+        }
+
+        // Windows along the main deck.
+        dc.setColor(bg, Graphics.COLOR_TRANSPARENT);
+        for (var i = 0; i < 7; i++) {
+            dc.fillRectangle(cx + r * (-0.145 + 0.043 * i), cy + r * 0.117, r * 0.018, r * 0.017);
         }
     }
 
@@ -246,7 +288,7 @@ class CardinalsView extends WatchUi.WatchFace {
     private function drawDigital(dc as Dc, cx, cy, r, clock, ink, accent, bg) as Void {
         drawBadge(dc, cx, cy - r * 0.57, r, 0.44, ink);
         text(dc, cx, cy - r * 0.10, Graphics.FONT_NUMBER_HOT, timeString(clock), ink);
-        drawStats(dc, cx, cy + r * 0.30, r * 0.17, ink);
+        drawStats(dc, cx, cy + r * 0.34, r * 0.16, ink);
     }
 
     private function drawAlwaysOn(dc as Dc, clock) as Void {
