@@ -11,7 +11,7 @@ import Toybox.Weather;
 import Toybox.WatchUi;
 
 class CardinalsView extends WatchUi.WatchFace {
-    // Each row: leather, ink, seam, arch, river. All from the 64-color palette.
+    // Each row: leather, ink, seam, stadium, river. All from the 64-color palette.
     private const WAYS = [
         [0xFFFFFF, 0x000055, 0xAA0000, 0xAAAAAA, 0xAAAAFF], // Classic White
         [0xAAAAAA, 0x000055, 0xAA0000, 0xFFFFFF, 0xFFFFFF], // Road Gray
@@ -19,6 +19,38 @@ class CardinalsView extends WatchUi.WatchFace {
         [0xFFFFAA, 0x000055, 0xAA0000, 0xAAAAAA, 0xAAAAFF], // Cream Throwback
         [0xAAFFFF, 0x000055, 0xAA0000, 0xAAAAAA, 0x55FFFF], // Powder Blue
         [0x000000, 0xFFFFFF, 0xAA0000, 0x555555, 0x000055]  // Midnight
+    ];
+
+    // Busch Stadium outline as line paths, in fractions of the dial radius.
+    private const STADIUM = [
+        [[-0.600, -0.100], [-0.600, -0.400]],
+        [[-0.675, -0.500], [-0.525, -0.500], [-0.525, -0.400], [-0.675, -0.400], [-0.675, -0.500]],
+        [[-0.675, -0.450], [-0.525, -0.450]],
+        [[0.600, -0.100], [0.600, -0.400]],
+        [[0.525, -0.500], [0.675, -0.500], [0.675, -0.400], [0.525, -0.400], [0.525, -0.500]],
+        [[0.525, -0.450], [0.675, -0.450]],
+        [[-0.600, -0.210], [-0.450, -0.284], [-0.300, -0.338], [-0.150, -0.369], [0.000, -0.380], [0.150, -0.369], [0.300, -0.338], [0.450, -0.284], [0.600, -0.210]],
+        [[-0.600, -0.120], [-0.450, -0.194], [-0.300, -0.247], [-0.150, -0.279], [0.000, -0.290], [0.150, -0.279], [0.300, -0.247], [0.450, -0.194], [0.600, -0.120]],
+        [[-0.600, -0.210], [-0.600, -0.120]],
+        [[-0.450, -0.284], [-0.450, -0.194]],
+        [[-0.300, -0.338], [-0.300, -0.247]],
+        [[-0.150, -0.369], [-0.150, -0.279]],
+        [[0.000, -0.380], [0.000, -0.290]],
+        [[0.150, -0.369], [0.150, -0.279]],
+        [[0.300, -0.338], [0.300, -0.247]],
+        [[0.450, -0.284], [0.450, -0.194]],
+        [[0.600, -0.210], [0.600, -0.120]],
+        [[-0.680, 0.170], [-0.680, -0.100], [0.680, -0.100], [0.680, 0.170]],
+        [[-0.680, -0.055], [0.680, -0.055]],
+        [[-0.625, 0.170], [-0.625, 0.050], [-0.619, 0.028], [-0.602, 0.011], [-0.580, 0.005], [-0.557, 0.011], [-0.541, 0.028], [-0.535, 0.050], [-0.535, 0.170]],
+        [[-0.480, 0.170], [-0.480, 0.050], [-0.474, 0.028], [-0.457, 0.011], [-0.435, 0.005], [-0.412, 0.011], [-0.396, 0.028], [-0.390, 0.050], [-0.390, 0.170]],
+        [[-0.335, 0.170], [-0.335, 0.050], [-0.329, 0.028], [-0.312, 0.011], [-0.290, 0.005], [-0.268, 0.011], [-0.251, 0.028], [-0.245, 0.050], [-0.245, 0.170]],
+        [[-0.190, 0.170], [-0.190, 0.050], [-0.184, 0.028], [-0.168, 0.011], [-0.145, 0.005], [-0.123, 0.011], [-0.106, 0.028], [-0.100, 0.050], [-0.100, 0.170]],
+        [[-0.045, 0.170], [-0.045, 0.050], [-0.039, 0.028], [-0.023, 0.011], [-0.000, 0.005], [0.022, 0.011], [0.039, 0.028], [0.045, 0.050], [0.045, 0.170]],
+        [[0.100, 0.170], [0.100, 0.050], [0.106, 0.028], [0.123, 0.011], [0.145, 0.005], [0.168, 0.011], [0.184, 0.028], [0.190, 0.050], [0.190, 0.170]],
+        [[0.245, 0.170], [0.245, 0.050], [0.251, 0.028], [0.267, 0.011], [0.290, 0.005], [0.312, 0.011], [0.329, 0.028], [0.335, 0.050], [0.335, 0.170]],
+        [[0.390, 0.170], [0.390, 0.050], [0.396, 0.028], [0.412, 0.011], [0.435, 0.005], [0.457, 0.011], [0.474, 0.028], [0.480, 0.050], [0.480, 0.170]],
+        [[0.535, 0.170], [0.535, 0.050], [0.541, 0.028], [0.557, 0.011], [0.580, 0.005], [0.602, 0.011], [0.619, 0.028], [0.625, 0.050], [0.625, 0.170]]
     ];
 
     private var _asleep as Boolean = false;
@@ -147,8 +179,8 @@ class CardinalsView extends WatchUi.WatchFace {
         return value.toString() + unit;
     }
 
-    // Pale Gateway Arch and river, drawn first so everything sits on top.
-    private function drawCity(dc as Dc, cx, cy, r, arch as Number, river as Number) as Void {
+    // Pale Busch Stadium outline and river, drawn first so everything sits on top.
+    private function drawCity(dc as Dc, cx, cy, r, stadium as Number, river as Number) as Void {
         dc.setColor(river, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(r / 90 + 1);
         for (var row = 0; row < 2; row++) {
@@ -160,22 +192,15 @@ class CardinalsView extends WatchUi.WatchFace {
             }
         }
 
-        // The Arch: a flattened catenary, 0.74 of the radius tall.
-        dc.setColor(arch, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(r / 36 + 1);
-        var edge = Math.pow(Math.E, 2.4);
-        var top = (edge + 1 / edge) / 2;
-        var lastX = cx - r * 0.60;
-        var lastY = cy + r * 0.19;
-        for (var i = 1; i <= 30; i++) {
-            var u = i / 15.0 - 1;
-            var e = Math.pow(Math.E, 2.4 * u);
-            var height = (top - (e + 1 / e) / 2) / (top - 1);
-            var x = cx + r * 0.60 * u;
-            var y = cy + r * (0.19 - 0.74 * height);
-            dc.drawLine(lastX, lastY, x, y);
-            lastX = x;
-            lastY = y;
+        // Busch Stadium: light towers, upper deck and the arched brick front.
+        dc.setColor(stadium, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(r / 80 + 1);
+        for (var i = 0; i < STADIUM.size(); i++) {
+            var line = STADIUM[i];
+            for (var j = 1; j < line.size(); j++) {
+                dc.drawLine(cx + r * line[j - 1][0], cy + r * line[j - 1][1],
+                    cx + r * line[j][0], cy + r * line[j][1]);
+            }
         }
     }
 
@@ -190,6 +215,17 @@ class CardinalsView extends WatchUi.WatchFace {
     ];
 
     private function drawBoat(dc as Dc, cx, cy, r, color as Number, bg as Number) as Void {
+        // A gap around the boat keeps it clear of the stadium lines.
+        dc.setColor(bg, Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(r / 20 + 1);
+        for (var i = 0; i < BOAT.size(); i++) {
+            var edge = BOAT[i];
+            for (var j = 0; j < edge.size(); j++) {
+                var next = edge[(j + 1) % edge.size()];
+                dc.drawLine(cx + r * edge[j][0], cy + r * edge[j][1], cx + r * next[0], cy + r * next[1]);
+            }
+        }
+
         dc.setColor(color, Graphics.COLOR_TRANSPARENT);
         for (var i = 0; i < BOAT.size(); i++) {
             var shape = BOAT[i];
