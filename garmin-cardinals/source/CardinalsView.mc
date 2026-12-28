@@ -11,18 +11,19 @@ import Toybox.Weather;
 import Toybox.WatchUi;
 
 class CardinalsView extends WatchUi.WatchFace {
-    // Each row: leather, ink, seam, stadium, river. All from the 64-color palette.
+    // Each row: leather, ink, seam, stadium. All from the 64-color palette.
     private const WAYS = [
-        [0xFFFFFF, 0x000055, 0xAA0000, 0xAAAAAA, 0xAAAAFF], // Classic White
-        [0xAAAAAA, 0x000055, 0xAA0000, 0xFFFFFF, 0xFFFFFF], // Road Gray
-        [0x000055, 0xFFFFFF, 0xFF0000, 0x0055AA, 0x0055AA], // Navy
-        [0xFFFFAA, 0x000055, 0xAA0000, 0xAAAAAA, 0xAAAAFF], // Cream Throwback
-        [0xAAFFFF, 0x000055, 0xAA0000, 0xAAAAAA, 0x55FFFF], // Powder Blue
-        [0x000000, 0xFFFFFF, 0xAA0000, 0x555555, 0x000055]  // Midnight
+        [0xFFFFFF, 0x000055, 0xAA0000, 0xAAAAAA], // Classic White
+        [0xAAAAAA, 0x000055, 0xAA0000, 0xFFFFFF], // Road Gray
+        [0x000055, 0xFFFFFF, 0xFF0000, 0x0055AA], // Navy
+        [0xFFFFAA, 0x000055, 0xAA0000, 0xAAAAAA], // Cream Throwback
+        [0xAAFFFF, 0x000055, 0xAA0000, 0xAAAAAA], // Powder Blue
+        [0x000000, 0xFFFFFF, 0xAA0000, 0x555555]  // Midnight
     ];
 
     // Busch Stadium outline as line paths, in fractions of the dial radius.
     private const STADIUM = [
+        [[-0.680, 0.170], [0.680, 0.170]],
         [[-0.600, -0.100], [-0.600, -0.400]],
         [[-0.675, -0.500], [-0.525, -0.500], [-0.525, -0.400], [-0.675, -0.400], [-0.675, -0.500]],
         [[-0.675, -0.450], [-0.525, -0.450]],
@@ -93,10 +94,7 @@ class CardinalsView extends WatchUi.WatchFace {
 
         dc.setColor(ink, bg);
         dc.clear();
-        drawCity(dc, cx, cy, r, way[3], way[4]);
-        if (readSetting("Style", 2) == 1) {
-            drawBoat(dc, cx, cy, r, way[3], bg);
-        }
+        drawStadium(dc, cx, cy, r, way[3]);
         drawSeam(dc, cx - r * 1.55, cy, r, 90, accent);
         drawSeam(dc, cx + r * 1.55, cy, r, 270, accent);
         var analog = readSetting("Style", 2) == 0;
@@ -179,19 +177,8 @@ class CardinalsView extends WatchUi.WatchFace {
         return value.toString() + unit;
     }
 
-    // Pale Busch Stadium outline and river, drawn first so everything sits on top.
-    private function drawCity(dc as Dc, cx, cy, r, stadium as Number, river as Number) as Void {
-        dc.setColor(river, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(r / 90 + 1);
-        for (var row = 0; row < 2; row++) {
-            for (var i = 0; i < 24; i++) {
-                var x = -0.66 + 0.055 * i;
-                var from = 0.205 + 0.030 * row + ((i % 2 == 0) ? 0.0 : 0.018);
-                var to = 0.205 + 0.030 * row + ((i % 2 == 0) ? 0.018 : 0.0);
-                dc.drawLine(cx + r * x, cy + r * from, cx + r * (x + 0.055), cy + r * to);
-            }
-        }
-
+    // Pale Busch Stadium outline, drawn first so everything sits on top.
+    private function drawStadium(dc as Dc, cx, cy, r, stadium as Number) as Void {
         // Busch Stadium: light towers, upper deck and the arched brick front.
         dc.setColor(stadium, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(r / 80 + 1);
@@ -201,56 +188,6 @@ class CardinalsView extends WatchUi.WatchFace {
                 dc.drawLine(cx + r * line[j - 1][0], cy + r * line[j - 1][1],
                     cx + r * line[j][0], cy + r * line[j][1]);
             }
-        }
-    }
-
-    // Paddlewheel riverboat, bow to the right. Fractions of the dial radius.
-    private const BOAT = [
-        [[-0.22, 0.150], [0.27, 0.150], [0.19, 0.215], [-0.19, 0.215]], // hull
-        [[-0.17, 0.108], [0.16, 0.108], [0.16, 0.142], [-0.17, 0.142]], // main deck
-        [[-0.12, 0.072], [0.07, 0.072], [0.07, 0.100], [-0.12, 0.100]], // upper deck
-        [[-0.04, 0.045], [0.02, 0.045], [0.02, 0.072], [-0.04, 0.072]], // pilot house
-        [[0.090, 0.020], [0.115, 0.020], [0.115, 0.108], [0.090, 0.108]], // stacks
-        [[0.135, 0.020], [0.160, 0.020], [0.160, 0.108], [0.135, 0.108]]
-    ];
-
-    private function drawBoat(dc as Dc, cx, cy, r, color as Number, bg as Number) as Void {
-        // A gap around the boat keeps it clear of the stadium lines.
-        dc.setColor(bg, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(r / 20 + 1);
-        for (var i = 0; i < BOAT.size(); i++) {
-            var edge = BOAT[i];
-            for (var j = 0; j < edge.size(); j++) {
-                var next = edge[(j + 1) % edge.size()];
-                dc.drawLine(cx + r * edge[j][0], cy + r * edge[j][1], cx + r * next[0], cy + r * next[1]);
-            }
-        }
-
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        for (var i = 0; i < BOAT.size(); i++) {
-            var shape = BOAT[i];
-            var points = new [shape.size()];
-            for (var j = 0; j < shape.size(); j++) {
-                points[j] = [cx + r * shape[j][0], cy + r * shape[j][1]];
-            }
-            dc.fillPolygon(points);
-        }
-
-        // Paddle wheel at the stern.
-        var x = cx - r * 0.245;
-        var y = cy + r * 0.170;
-        dc.setPenWidth(r / 90 + 1);
-        dc.drawCircle(x, y, r * 0.052);
-        for (var i = 0; i < 4; i++) {
-            var from = point(x, y, i * 45, r * 0.052);
-            var to = point(x, y, i * 45 + 180, r * 0.052);
-            dc.drawLine(from[0], from[1], to[0], to[1]);
-        }
-
-        // Windows along the main deck.
-        dc.setColor(bg, Graphics.COLOR_TRANSPARENT);
-        for (var i = 0; i < 7; i++) {
-            dc.fillRectangle(cx + r * (-0.145 + 0.043 * i), cy + r * 0.117, r * 0.018, r * 0.017);
         }
     }
 
