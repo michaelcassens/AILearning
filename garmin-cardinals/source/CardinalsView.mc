@@ -1,3 +1,5 @@
+import Toybox.Activity;
+import Toybox.ActivityMonitor;
 import Toybox.Application;
 import Toybox.Graphics;
 import Toybox.Lang;
@@ -231,12 +233,60 @@ class CardinalsView extends WatchUi.WatchFace {
         }
     }
 
-    // Date, temperature and battery, one per line.
+    // Date, then temperature and battery, then heart rate and steps.
     private function drawStats(dc as Dc, cx, y, gap, color as Number) as Void {
         var font = Graphics.FONT_XTINY;
+        var side = gap * 1.6; // how far each column sits from the middle
         text(dc, cx, y, font, dateLine(), color);
-        text(dc, cx, y + gap, font, temperatureLine(), color);
-        text(dc, cx, y + gap * 2, font, batteryLine(), color);
+        text(dc, cx - side, y + gap, font, temperatureLine(), color);
+        text(dc, cx + side, y + gap, font, batteryLine(), color);
+
+        var row = y + gap * 2;
+        drawIconValue(dc, cx - side, row, gap, heartText(), true, color);
+        drawIconValue(dc, cx + side, row, gap, stepsText(), false, color);
+    }
+
+    // A small heart or pair of footprints followed by the number, centred on x.
+    private function drawIconValue(dc as Dc, x, y, gap, value as String, heart as Boolean, color as Number) as Void {
+        var font = Graphics.FONT_XTINY;
+        var size = gap * 0.55;
+        var width = dc.getTextWidthInPixels(value, font);
+        var left = x - (size * 1.4 + width) / 2;
+        var mid = left + size / 2;
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        if (heart) {
+            dc.fillCircle(mid - size * 0.23, y - size * 0.14, size * 0.27);
+            dc.fillCircle(mid + size * 0.23, y - size * 0.14, size * 0.27);
+            dc.fillPolygon([
+                [mid - size * 0.49, y - size * 0.06],
+                [mid + size * 0.49, y - size * 0.06],
+                [mid, y + size * 0.48]
+            ]);
+        } else {
+            dc.fillEllipse(mid - size * 0.24, y + size * 0.08, size * 0.17, size * 0.30);
+            dc.fillCircle(mid - size * 0.24, y + size * 0.50, size * 0.12);
+            dc.fillEllipse(mid + size * 0.24, y - size * 0.24, size * 0.17, size * 0.30);
+            dc.fillCircle(mid + size * 0.24, y + size * 0.18, size * 0.12);
+        }
+        text(dc, left + size * 1.4 + width / 2, y, font, value, color);
+    }
+
+    // Live heart rate, else the latest stored sample, else "--".
+    private function heartText() as String {
+        var info = Activity.getActivityInfo();
+        if (info != null && info.currentHeartRate != null) {
+            return info.currentHeartRate.toString();
+        }
+        var sample = ActivityMonitor.getHeartRateHistory(1, true).next();
+        if (sample != null && sample.heartRate != null && sample.heartRate != ActivityMonitor.INVALID_HR_SAMPLE) {
+            return sample.heartRate.toString();
+        }
+        return "--";
+    }
+
+    private function stepsText() as String {
+        var steps = ActivityMonitor.getInfo().steps;
+        return (steps == null) ? "--" : steps.toString();
     }
 
     private function drawAnalog(dc as Dc, cx, cy, r, clock, ink, accent, bg) as Void {

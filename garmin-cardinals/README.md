@@ -3,7 +3,7 @@
 Made for the fēnix 9 family; other models are listed in `manifest.xml`.
 Fan-made, not affiliated with or endorsed by the St. Louis Cardinals or MLB.
 
-The dial is a giant stitched baseball, with the time, date, temperature and battery, in front of the Gateway Arch and the river, with a paddlewheel riverboat in the digital style.
+The dial is a giant stitched baseball, with the time, date, temperature, battery, heart rate and steps, in front of the Gateway Arch and the river, with a paddlewheel riverboat in the digital style.
 Colorways: Classic White, Road Gray, Navy, Cream Throwback, Powder Blue, Midnight.
 Styles: analog or digital (default), chosen in the watch face's settings on the watch.
 
