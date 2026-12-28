@@ -3,7 +3,6 @@
     <iq:application entry="GrizApp" id="9c522377-3c10-4b55-a10a-9a4ef8d36760" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0" name="@Strings.AppName" type="watchface">
         <iq:products>
             <iq:product id="fenix8pro47mm"/>
-            <iq:product id="fenix8pro51mm"/>
             <iq:product id="fenix943mm"/>
             <iq:product id="fenix947mm"/>
             <iq:product id="fenix9pro43mm"/>

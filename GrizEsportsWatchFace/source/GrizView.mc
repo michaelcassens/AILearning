@@ -215,6 +215,15 @@ class GrizView extends WatchUi.WatchFace {
         return px(v * CK);
     }
 
+    private function lerpColor(a as Number, b as Number, t as Numeric) as Number {
+        var ar = (a >> 16) & 0xFF; var ag = (a >> 8) & 0xFF; var ab = a & 0xFF;
+        var br = (b >> 16) & 0xFF; var bg = (b >> 8) & 0xFF; var bb = b & 0xFF;
+        var r = (ar + (br - ar) * t).toNumber();
+        var g = (ag + (bg - ag) * t).toNumber();
+        var bl = (ab + (bb - ab) * t).toNumber();
+        return (r << 16) | (g << 8) | bl;
+    }
+
     private function pt(x as Numeric, y as Numeric) as Array {
         return [px(x), px(y)];
     }
