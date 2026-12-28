@@ -18,6 +18,11 @@ Same steps as the other faces: open this folder in VS Code with the Monkey C ext
 (**Monkey C: Generate a Developer Key**), then **Monkey C: Build for Device** and choose the Fenix 8 Pro 47mm or 51mm.
 Copy the built `.prg` into `GARMIN/APPS` on the watch to sideload.
 
+## Devices
+The manifest lists the Fenix 8 Pro, Fenix 9 family, Fenix 7, Epix 2, Forerunner 165/255/265/955/965, Venu 2/3 and Vivoactive 4/5.
+The layout scales to the screen size. If the build rejects a device (for example, because its API level is too old),
+remove its `<iq:product>` line from `manifest.xml`. On the non-AMOLED watches (Fenix 7, FR255, Vivoactive 4) colors are reduced to the screen's palette.
+
 ## Notes
 - Written without access to the SDK, so it has not been compiled yet. If the build reports an error, send it over.
 - Heart rate shows the live value, or the latest saved sample; `--` if the watch has none (for example, not worn).
