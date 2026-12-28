@@ -1,5 +1,5 @@
 <resources>
     <properties>
-        <property id="LogoColor" type="number">0</property>
+        <property id="LogoColor" type="number">3</property>
     </properties>
 </resources>

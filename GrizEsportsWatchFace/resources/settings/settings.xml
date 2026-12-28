@@ -5,6 +5,7 @@
                 <listEntry value="0">@Strings.ColorMaroon</listEntry>
                 <listEntry value="1">@Strings.ColorOrange</listEntry>
                 <listEntry value="2">@Strings.ColorSilver</listEntry>
+                <listEntry value="3">@Strings.ColorAuto</listEntry>
             </settingConfig>
         </setting>
     </settings>

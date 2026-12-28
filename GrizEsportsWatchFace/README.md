@@ -5,7 +5,8 @@ e.g. 08:42 AM), the date below it, and a wide Steam Deck-style handheld whose ce
 
 ## Choices
 - **Colorway:** Maroon to Black (white logo), Orange to Burnt Orange (black logo) or Black to Charcoal (silver logo).
-  Change it in the watch face's Settings in the Connect IQ / Garmin Connect app, or **tap the watch face** to
+  There is also **Auto (changes daily)**, the default, which picks a colorway by day of the week so the face varies
+  even when settings and taps aren't available. Change it in the watch face's Settings in the Connect IQ / Garmin Connect app, or **tap the watch face** to
   cycle through them (this works for sideloaded copies, which usually don't show settings in the phone app).
 
 ## Logo

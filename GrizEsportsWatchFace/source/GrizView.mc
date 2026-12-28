@@ -143,7 +143,12 @@ class GrizView extends WatchUi.WatchFace {
 
     function onUpdate(dc as Dc) as Void {
         var ci = Application.Properties.getValue("LogoColor");
-        if (ci == null || !(ci instanceof Number) || ci < 0 || ci >= PALETTES.size()) { ci = 0; }
+        if (ci == null || !(ci instanceof Number) || ci < 0 || ci > 3) { ci = 3; }
+        if (ci == 3) {
+            // Auto: the colorway changes with the day of the week (Sunday is 1).
+            var dow = Gregorian.info(Time.now(), Time.FORMAT_SHORT).day_of_week;
+            ci = dow % 3;
+        }
         var p = PALETTES[ci] as Array;
 
         var clock = System.getClockTime();

@@ -4,4 +4,5 @@
     <string id="ColorMaroon">Maroon (white logo)</string>
     <string id="ColorOrange">Orange (black logo)</string>
     <string id="ColorSilver">Black and Silver</string>
+    <string id="ColorAuto">Auto (changes daily)</string>
 </resources>
