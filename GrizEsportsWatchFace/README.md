@@ -9,9 +9,10 @@ e.g. 08:42 AM), the date below it, and a wide Steam Deck-style handheld whose ce
   cycle through them (this works for sideloaded copies, which usually don't show settings in the phone app).
 
 ## Logo
-The three `logo_*.png` files in `resources/drawables` are small 120 x 108 pictures made from the Griz Esports
-logo files, drawn on each colorway's background color. The Griz logo is a registered University of Montana
-trademark, so check the university's brand guidelines before sharing the face outside UM.
+The Griz Esports logo is drawn in code as pixel-art blocks (60 x 54 grid of 2 px blocks, data in `LOGO_RUNS` in
+`GrizView.mc`), so it has no background and takes the colorway's logo color. It was traced from the supplied logo files.
+The Griz logo is a registered University of Montana trademark, so check the university's brand guidelines
+(a pixelated version is a modification) before sharing the face outside UM.
 
 ## Build and install
 Same steps as the other faces: open this folder in VS Code with the Monkey C extension, set a developer key

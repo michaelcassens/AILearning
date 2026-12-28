@@ -15,15 +15,73 @@ import Toybox.WatchUi;
 // Coordinates are authored on a 454 x 454 grid and scaled to the real screen.
 //
 // Palette order: top background, time, AM/PM, controller body, controller outline, icons, values, muted,
-//                (unused), (unused), ring, date, bottom background
+//                (unused), (unused), ring, date, bottom background, logo
 // The background is a stepped (pixel-banded, dithered) gradient from the top color to the bottom color.
 const PALETTES = [
     // 0: Maroon to Black
-    [0x6D0029, 0xF4EFE9, 0xD9B8C4, 0x2B0011, 0xD0D1D6, 0xD0D1D6, 0xF4EFE9, 0xB7A0A8, 0, 0, 0x84103F, 0xD9B8C4, 0x0C0004],
+    [0x6D0029, 0xF4EFE9, 0xD9B8C4, 0x2B0011, 0xD0D1D6, 0xD0D1D6, 0xF4EFE9, 0xB7A0A8, 0, 0, 0x84103F, 0xD9B8C4, 0x0C0004, 0xF4EFE9],
     // 1: Orange to Burnt Orange
-    [0xE06E0C, 0x141414, 0x2A1204, 0x16120E, 0x16120E, 0xF08A2C, 0xF4EFE9, 0xA9A6A2, 0, 0, 0xB85A0A, 0x2A1204, 0x8A3606],
+    [0xE06E0C, 0x141414, 0x2A1204, 0x16120E, 0x16120E, 0xF08A2C, 0xF4EFE9, 0xA9A6A2, 0, 0, 0xB85A0A, 0x2A1204, 0x8A3606, 0x141414],
     // 2: Black to Charcoal
-    [0x000000, 0xE6E7EA, 0x8E9096, 0x1A1A1D, 0x8E9096, 0xC0476E, 0xE6E7EA, 0x8E9096, 0, 0, 0x34343A, 0xB4B6BC, 0x2A2A30]
+    [0x000000, 0xE6E7EA, 0x8E9096, 0x1A1A1D, 0x8E9096, 0xC0476E, 0xE6E7EA, 0x8E9096, 0, 0, 0x34343A, 0xB4B6BC, 0x2A2A30, 0xBFC1C6]
+];
+
+// Pixel-art Griz Esports logo: a 60 x 54 grid of 2 px blocks. Each row is a list of [start, length] runs.
+const LOGO_RUNS = [
+    [18, 5],
+    [16, 8],
+    [14, 11],
+    [13, 12, 45, 3],
+    [12, 14, 44, 6],
+    [11, 15, 43, 7],
+    [10, 7, 20, 6, 32, 3, 43, 6],
+    [9, 7, 21, 5, 31, 4],
+    [8, 7, 20, 6, 30, 6],
+    [7, 6, 20, 6, 30, 5],
+    [6, 7, 20, 5, 30, 5, 42, 4, 52, 2],
+    [5, 7, 30, 8, 41, 5, 49, 7],
+    [5, 6, 29, 9, 41, 4, 48, 8],
+    [4, 6, 21, 6, 29, 9, 40, 5, 48, 8],
+    [3, 6, 18, 9, 28, 4, 34, 4, 39, 5, 47, 3, 51, 4],
+    [3, 6, 15, 12, 28, 4, 33, 4, 39, 4, 47, 1, 51, 3],
+    [2, 6, 13, 13, 27, 4, 33, 3, 38, 5, 50, 3],
+    [2, 5, 12, 13, 27, 3, 32, 3, 38, 4, 49, 3],
+    [2, 5, 11, 11, 26, 4, 31, 4, 37, 5, 48, 3],
+    [1, 6, 11, 11, 25, 4, 30, 4, 37, 4, 46, 7],
+    [1, 5, 11, 3, 15, 6, 25, 4, 30, 4, 36, 5, 44, 10],
+    [1, 5, 14, 7, 24, 4, 30, 4, 35, 6, 42, 15],
+    [0, 6, 14, 6, 24, 4, 29, 17, 50, 8],
+    [0, 6, 13, 7, 23, 4, 29, 15, 48, 11],
+    [0, 5, 12, 7, 23, 4, 30, 5, 37, 5, 47, 12],
+    [0, 6, 11, 7, 22, 4, 31, 2, 45, 9, 56, 4],
+    [0, 6, 9, 8, 22, 2, 44, 5, 50, 3, 56, 4],
+    [1, 15, 33, 16, 50, 3, 56, 4],
+    [1, 14, 27, 19, 47, 13],
+    [2, 12, 22, 19, 42, 3, 46, 2, 49, 3, 53, 7],
+    [3, 9, 19, 21, 41, 6, 48, 3, 52, 7],
+    [5, 5, 15, 29, 45, 1, 47, 11],
+    [12, 38, 51, 6],
+    [10, 34, 45, 4, 50, 4],
+    [7, 32, 40, 8],
+    [5, 31, 41, 6],
+    [3, 30, 43, 1],
+    [2, 29],
+    [0, 30],
+    [15, 13],
+    [18, 9],
+    [20, 5],
+    [21, 3],
+    [22, 1],
+    [],
+    [],
+    [],
+    [],
+    [12, 4, 18, 3, 22, 4, 28, 4, 34, 9, 44, 3],
+    [12, 2, 17, 2, 22, 2, 25, 1, 27, 2, 31, 2, 34, 1, 37, 1, 40, 2, 43, 2],
+    [12, 4, 17, 3, 22, 4, 27, 1, 32, 1, 34, 4, 40, 2, 44, 2],
+    [12, 4, 19, 2, 22, 3, 27, 1, 32, 1, 34, 4, 40, 2, 45, 2],
+    [12, 2, 19, 2, 22, 1, 27, 2, 31, 2, 34, 1, 36, 2, 40, 2, 44, 1, 46, 2],
+    [12, 4, 17, 3, 22, 1, 28, 4, 34, 1, 37, 1, 40, 1, 44, 3]
 ];
 
 const CK = 1.0;   // controller scale
@@ -33,9 +91,6 @@ class GrizView extends WatchUi.WatchFace {
 
     private var _s as Float = 1.0;
     private var _sleeping as Boolean = false;
-
-    private var _logo = null;
-    private var _logoIndex as Number = -1;
 
     // 8-bit background: blocks on a 16 px grid. Block lists are flat [x, y, row, x, y, row, ...].
     private var _texLight as Array = [];
@@ -112,7 +167,7 @@ class GrizView extends WatchUi.WatchFace {
         fillBlocks(dc, _texLight, 1, 0);
         fillBlocks(dc, _texDark, 2, 0);
         fillBlocks(dc, _ring, 0, p[10]);
-        drawLogo(dc, ci, p);
+        drawLogo(dc, p);
         drawTime(dc, p, timeStr, ampm);
         drawController(dc, p);
     }
@@ -120,8 +175,7 @@ class GrizView extends WatchUi.WatchFace {
     // ---------------------------------------------------------------- helpers
 
     // Pixel-block texture: scattered lighter and darker blocks and a stepped pixel ring at the edge.
-    // Blocks are skipped where the logo picture sits.
-    private function buildTexture() as Void {
+        private function buildTexture() as Void {
         _texLight = [];
         _texDark = [];
         _ring = [];
@@ -139,7 +193,6 @@ class GrizView extends WatchUi.WatchFace {
                     _ring.add(j);
                     continue;
                 }
-                if (x + 16 > 167 && x < 287 && y + 16 > 46 && y < 154) { continue; }
                 var v = (i * i * 31 + j * j * 17 + i * j * 13 + i * 7 + j * 11) % 53;
                 if (v < 3) {
                     _texLight.add(px(x));
@@ -230,20 +283,19 @@ class GrizView extends WatchUi.WatchFace {
 
     // ------------------------------------------------------------------- logo
 
-    // Small logo picture (120 x 108) with the gradient background baked in, so it blends with the screen.
-    private function drawLogo(dc as Dc, ci as Number, p as Array) as Void {
-        if (_logo == null || _logoIndex != ci) {
-            _logo = null;
-            if (ci == 1) {
-                _logo = WatchUi.loadResource(Rez.Drawables.LogoOrange);
-            } else if (ci == 2) {
-                _logo = WatchUi.loadResource(Rez.Drawables.LogoSilver);
-            } else {
-                _logo = WatchUi.loadResource(Rez.Drawables.LogoMaroon);
+    // The logo is drawn as pixel-art blocks, so it has no background and takes any color.
+    private function drawLogo(dc as Dc, p as Array) as Void {
+        dc.setColor(p[13], Graphics.COLOR_TRANSPARENT);
+        for (var r = 0; r < LOGO_RUNS.size(); r++) {
+            var row = LOGO_RUNS[r] as Array;
+            var y0 = px(46 + 2 * r);
+            var h = px(46 + 2 * (r + 1)) - y0;
+            for (var k = 0; k < row.size(); k += 2) {
+                var x0 = px(167 + 2 * row[k]);
+                var w = px(167 + 2 * (row[k] + row[k + 1])) - x0;
+                dc.fillRectangle(x0, y0, w, h);
             }
-            _logoIndex = ci;
         }
-        dc.drawScaledBitmap(px(167), px(46), px(120), px(108), _logo);
     }
 
     // ------------------------------------------------------------- digital time
