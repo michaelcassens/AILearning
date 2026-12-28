@@ -120,7 +120,7 @@ class GrizView extends WatchUi.WatchFace {
     // ---------------------------------------------------------------- helpers
 
     // Pixel-block texture: scattered lighter and darker blocks and a stepped pixel ring at the edge.
-    // Blocks are skipped where the logo plate sits.
+    // Blocks are skipped where the logo picture sits.
     private function buildTexture() as Void {
         _texLight = [];
         _texDark = [];
@@ -139,7 +139,7 @@ class GrizView extends WatchUi.WatchFace {
                     _ring.add(j);
                     continue;
                 }
-                if (x + 16 > 155 && x < 299 && y + 16 > 34 && y < 166) { continue; }
+                if (x + 16 > 167 && x < 287 && y + 16 > 46 && y < 154) { continue; }
                 var v = (i * i * 31 + j * j * 17 + i * j * 13 + i * 7 + j * 11) % 53;
                 if (v < 3) {
                     _texLight.add(px(x));
@@ -230,7 +230,7 @@ class GrizView extends WatchUi.WatchFace {
 
     // ------------------------------------------------------------------- logo
 
-    // Small logo picture (120 x 108), pre-drawn on the colorway's background color.
+    // Small logo picture (120 x 108) with the gradient background baked in, so it blends with the screen.
     private function drawLogo(dc as Dc, ci as Number, p as Array) as Void {
         if (_logo == null || _logoIndex != ci) {
             _logo = null;
@@ -243,11 +243,6 @@ class GrizView extends WatchUi.WatchFace {
             }
             _logoIndex = ci;
         }
-        // Framed plate so the logo picture (which has a solid background) sits cleanly on the texture.
-        dc.setColor(p[10], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(px(163), px(42), px(128), px(116), px(8));
-        dc.setColor(p[0], Graphics.COLOR_TRANSPARENT);
-        dc.fillRoundedRectangle(px(165), px(44), px(124), px(112), px(6));
         dc.drawScaledBitmap(px(167), px(46), px(120), px(108), _logo);
     }
 
