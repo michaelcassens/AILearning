@@ -1,0 +1,10 @@
+<settings>
+    <setting propertyKey="@Properties.Change" title="@Strings.ChangeTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Wrist</listEntry>
+            <listEntry value="1">@Strings.One</listEntry>
+            <listEntry value="2">@Strings.Five</listEntry>
+            <listEntry value="3">@Strings.Hour</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

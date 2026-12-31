@@ -1,0 +1,10 @@
+<drawables>
+    <bitmap id="LauncherIcon" filename="launcher_icon.png"/>
+    <bitmap id="orion" filename="orion.png" packingFormat="jpg"/>
+    <bitmap id="galactic_center" filename="galactic_center.png" packingFormat="jpg"/>
+    <bitmap id="carina" filename="carina.png" packingFormat="jpg"/>
+    <bitmap id="magellanic_cloud" filename="magellanic_cloud.png" packingFormat="jpg"/>
+    <bitmap id="abell_3128" filename="abell_3128.png" packingFormat="jpg"/>
+    <bitmap id="fornax_a" filename="fornax_a.png" packingFormat="jpg"/>
+    <bitmap id="star_forming_region" filename="star_forming_region.png" packingFormat="jpg"/>
+</drawables>
