@@ -52,6 +52,9 @@ class RomanView extends WatchUi.WatchFace {
 
         shadowed(dc, cx, cy - r * 0.48, Graphics.FONT_NUMBER_MEDIUM, timeString(clock));
 
+        // Picture name, set by picture() above.
+        shadowed(dc, cx, cy + r * 0.24, Graphics.FONT_XTINY, Pictures.NAMES[_shown]);
+
         var gap = r * 0.17;
         var row = cy + r * 0.45;
         shadowed(dc, cx - r * 0.27, row, Graphics.FONT_XTINY, temperatureLine());

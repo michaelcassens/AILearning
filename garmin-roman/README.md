@@ -1,7 +1,8 @@
 # Roman Sky: a Garmin watch face
 
 For the fēnix 9 Pro 47mm. It rotates through the seven first images from NASA's
-Nancy Grace Roman Space Telescope (released 7 December 2026), with the time,
+Nancy Grace Roman Space Telescope (released 7 December 2026), with each
+picture's name, the time,
 temperature, heart rate, steps and battery.
 
 In the watch face's settings on the watch, choose when the picture changes:
