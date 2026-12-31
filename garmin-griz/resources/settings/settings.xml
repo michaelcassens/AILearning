@@ -1,0 +1,11 @@
+<settings>
+    <setting propertyKey="@Properties.Colorway" title="@Strings.ColorwayTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.Maroon</listEntry>
+            <listEntry value="1">@Strings.Silver</listEntry>
+            <listEntry value="2">@Strings.White</listEntry>
+            <listEntry value="3">@Strings.Black</listEntry>
+            <listEntry value="4">@Strings.Copper</listEntry>
+        </settingConfig>
+    </setting>
+</settings>
