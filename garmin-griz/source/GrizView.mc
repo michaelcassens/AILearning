@@ -26,6 +26,9 @@ class GrizView extends WatchUi.WatchFace {
     ];
 
     private var _asleep as Boolean = false;
+    // The shiny dial never changes, so it is drawn once per colorway and reused.
+    private var _backdrop as BufferedBitmap?;
+    private var _backdropWay as Number = -1;
 
     function initialize() {
         WatchFace.initialize();
@@ -59,12 +62,13 @@ class GrizView extends WatchUi.WatchFace {
         var cy = dc.getHeight() / 2;
         var r = (cx < cy) ? cx : cy;
 
-        dc.setColor(way[4], way[4]);
-        dc.clear();
-        dc.setColor(way[0], Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(cx, cy, r * 0.85);
-        drawBezel(dc, cx, cy, r, way[5], accent);
-        drawMarkers(dc, cx, cy, r, ink, accent);
+        if (_backdrop == null || _backdropWay != Colorway.current()) {
+            var bitmap = Graphics.createBufferedBitmap({ :width => dc.getWidth(), :height => dc.getHeight() }).get() as BufferedBitmap;
+            drawBackdrop(bitmap.getDc(), cx, cy, r, way);
+            _backdrop = bitmap;
+            _backdropWay = Colorway.current();
+        }
+        dc.drawBitmap(0, 0, _backdrop);
 
         text(dc, cx, cy - r * 0.55, Graphics.FONT_XTINY, "MONTANA", ink);
         text(dc, cx, cy - r * 0.41, Graphics.FONT_SMALL, "GRIZ", accent);
@@ -105,14 +109,87 @@ class GrizView extends WatchUi.WatchFace {
         return [cx + distance * Math.sin(a), cy - distance * Math.cos(a)];
     }
 
+    // Mixes a color toward white (amount above 0) or black (amount below 0).
+    private function shade(color as Number, amount) as Number {
+        var target = amount > 0 ? 255 : 0;
+        var t = amount.abs();
+        if (t > 1) {
+            t = 1;
+        }
+        var red = (color >> 16) & 0xFF;
+        var green = (color >> 8) & 0xFF;
+        var blue = color & 0xFF;
+        red = (red + (target - red) * t).toNumber();
+        green = (green + (target - green) * t).toNumber();
+        blue = (blue + (target - blue) * t).toNumber();
+        return (red << 16) | (green << 8) | blue;
+    }
+
+    // Brushed sunray metal: thin wedges, brightest toward the light and opposite it.
+    private function sunray(dc as Dc, x, y, radius, color as Number, high, low, step as Number) as Void {
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(false);
+        }
+        for (var a = 0; a < 360; a += step) {
+            var c = Math.cos(Math.toRadians(2 * (a - 40)));
+            var light = c > 0 ? high * c * c * c : -low * c * c;
+            light += ((a / step) % 2 == 0) ? 0.025 : -0.025;
+            dc.setColor(shade(color, light), Graphics.COLOR_TRANSPARENT);
+            dc.fillPolygon([[x, y], point(x, y, a, radius), point(x, y, a + step + 0.6, radius)]);
+        }
+        if (dc has :setAntiAlias) {
+            dc.setAntiAlias(true);
+        }
+    }
+
+    private function drawBackdrop(dc as Dc, cx, cy, r, way) as Void {
+        var light = isLight(way[0]);
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_BLACK);
+        dc.clear();
+        sunray(dc, cx, cy, r + 1, way[4], 0.22, 0.35, 3);
+        sunray(dc, cx, cy, r * 0.85, way[0], light ? 0.75 : 0.30, light ? 0.16 : 0.45, 2);
+        drawBezel(dc, cx, cy, r, way[5], way[3]);
+        drawMarkers(dc, cx, cy, r, way[2], way[3]);
+
+        var spots = [[cx - r * 0.46, cy + r * 0.02], [cx + r * 0.46, cy + r * 0.02], [cx, cy + r * 0.48]];
+        for (var i = 0; i < spots.size(); i++) {
+            drawSubdialFace(dc, spots[i][0], spots[i][1], r, way);
+        }
+
+        // A soft reflection across the top of the crystal.
+        if (dc has :setFill) {
+            var glare = [];
+            for (var a = -62; a <= 62; a += 8) {
+                glare.add(point(cx, cy, a, r * 0.97));
+            }
+            for (var a = 62; a >= -62; a -= 8) {
+                glare.add(point(cx, cy + r * 0.20, a, r * 0.97));
+            }
+            dc.setFill(Graphics.createColor(22, 255, 255, 255));
+            dc.fillPolygon(glare);
+        }
+    }
+
+    private function isLight(color as Number) as Boolean {
+        return ((color >> 8) & 0xFF) > 0x80;
+    }
+
     private function drawBezel(dc as Dc, cx, cy, r, color as Number, accent as Number) as Void {
         for (var i = 0; i < SCALE.size(); i++) {
             var at = point(cx, cy, SCALE[i][1], r * 0.92);
             text(dc, at[0], at[1], Graphics.FONT_XTINY, SCALE[i][0], color);
         }
-        dc.setColor(accent, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(r / 70 + 1);
-        dc.drawCircle(cx, cy, r * 0.85);
+        polishedRing(dc, cx, cy, r * 0.85, r / 45 + 1, accent);
+    }
+
+    private function polishedRing(dc as Dc, x, y, radius, width as Number, color as Number) as Void {
+        dc.setPenWidth(width);
+        dc.setColor(shade(color, -0.35), Graphics.COLOR_TRANSPARENT);
+        dc.drawCircle(x, y, radius);
+        // drawArc counts degrees counterclockwise from 3 o'clock.
+        dc.setColor(shade(color, 0.55), Graphics.COLOR_TRANSPARENT);
+        dc.drawArc(x, y, radius, Graphics.ARC_COUNTER_CLOCKWISE, 20, 90);
+        dc.drawArc(x, y, radius, Graphics.ARC_COUNTER_CLOCKWISE, 200, 270);
     }
 
     private function drawMarkers(dc as Dc, cx, cy, r, ink as Number, accent as Number) as Void {
@@ -120,8 +197,36 @@ class GrizView extends WatchUi.WatchFace {
             var major = (i % 5 == 0);
             var from = point(cx, cy, i * 6, r * 0.83);
             var to = point(cx, cy, i * 6, r * (major ? 0.72 : 0.79));
-            dc.setColor(major ? accent : ink, Graphics.COLOR_TRANSPARENT);
-            dc.setPenWidth(major ? r / 30 : 1);
+            if (!major) {
+                dc.setColor(ink, Graphics.COLOR_TRANSPARENT);
+                dc.setPenWidth(1);
+                dc.drawLine(from[0], from[1], to[0], to[1]);
+                continue;
+            }
+            // Raised marker: shadow, metal, then a bright ridge.
+            dc.setColor(0x101010, Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(r / 26);
+            dc.drawLine(from[0] + 3, from[1] + 3, to[0] + 3, to[1] + 3);
+            dc.setColor(accent, Graphics.COLOR_TRANSPARENT);
+            dc.drawLine(from[0], from[1], to[0], to[1]);
+            dc.setColor(shade(accent, 0.65), Graphics.COLOR_TRANSPARENT);
+            dc.setPenWidth(r / 90);
+            dc.drawLine(from[0], from[1], to[0], to[1]);
+        }
+    }
+
+    // The fixed part of a subdial, drawn into the backdrop.
+    private function drawSubdialFace(dc as Dc, x, y, r, way) as Void {
+        var size = r * 0.24;
+        var light = isLight(way[1]);
+        sunray(dc, x, y, size, way[1], light ? 0.70 : 0.22, light ? 0.12 : 0.35, 6);
+        polishedRing(dc, x, y, size, r / 55 + 1, way[3]);
+        dc.setColor(way[2], Graphics.COLOR_TRANSPARENT);
+        dc.setPenWidth(1);
+        for (var i = 0; i <= 10; i++) {
+            var degrees = -135 + i * 27;
+            var from = point(x, y, degrees, size * 0.92);
+            var to = point(x, y, degrees, size * 0.80);
             dc.drawLine(from[0], from[1], to[0], to[1]);
         }
     }
@@ -131,18 +236,6 @@ class GrizView extends WatchUi.WatchFace {
         var size = r * 0.24;
         var ink = way[2];
         var accent = way[3];
-        dc.setColor(way[1], Graphics.COLOR_TRANSPARENT);
-        dc.fillCircle(x, y, size);
-        dc.setColor(accent, Graphics.COLOR_TRANSPARENT);
-        dc.setPenWidth(r / 100 + 1);
-        dc.drawCircle(x, y, size);
-        dc.setColor(ink, Graphics.COLOR_TRANSPARENT);
-        for (var i = 0; i <= 10; i++) {
-            var degrees = -135 + i * 27;
-            var from = point(x, y, degrees, size * 0.96);
-            var to = point(x, y, degrees, size * 0.82);
-            dc.drawLine(from[0], from[1], to[0], to[1]);
-        }
 
         if (share < 0) {
             share = 0.0;
@@ -184,17 +277,21 @@ class GrizView extends WatchUi.WatchFace {
         }
     }
 
+    // A faceted hand: one long half catches the light, the other sits in shade.
     private function hand(dc as Dc, cx, cy, degrees, length, half, color as Number) as Void {
         var side = point(0, 0, degrees + 90, half);
         var tail = point(cx, cy, degrees + 180, length * 0.14);
         var tip = point(cx, cy, degrees, length);
-        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
-        dc.fillPolygon([
-            [tail[0] + side[0], tail[1] + side[1]],
-            [tip[0] + side[0] * 0.3, tip[1] + side[1] * 0.3],
-            [tip[0] - side[0] * 0.3, tip[1] - side[1] * 0.3],
-            [tail[0] - side[0], tail[1] - side[1]]
-        ]);
+        for (var i = 0; i < 2; i++) {
+            var f = (i == 0) ? 1 : -1;
+            dc.setColor(shade(color, (i == 0) ? 0.45 : -0.22), Graphics.COLOR_TRANSPARENT);
+            dc.fillPolygon([
+                tail,
+                [tail[0] + side[0] * f, tail[1] + side[1] * f],
+                [tip[0] + side[0] * 0.3 * f, tip[1] + side[1] * 0.3 * f],
+                tip
+            ]);
+        }
     }
 
     private function drawHands(dc as Dc, cx, cy, r, clock, way) as Void {
